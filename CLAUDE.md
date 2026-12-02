@@ -122,6 +122,9 @@ And: **Solos & Sundowners**, Tue 15 Dec 2026, 5.30 PM onwards, People's Beach Sh
 Benaulim: Elvis Lobo solo (guitar, loopers), a meditative sunset gig, his first at People's, supported by Ouro
 premium spiced cashew feni. In `/gigs.js` as `tickets:"free"` (added 26 Nov; owner to confirm entry). Thumbnail
 `gigs/img/solos-and-sundowners.jpg` from the owner's 4:5 poster.
+And: **5th Rock Revival**, Sat 16 Jan 2027, Domingos Gazebo, Varca: 3 bands, 1 hour each, only classic rock
+(postponed from August after the owner's accident). Added 2 Dec 2026 as `tickets:"gate"` with no time or price
+(owner gave none; enquiries movingartsp@gmail.com). Thumbnail `gigs/img/rock-revival.jpg` from the 4:5 poster.
 Only 22 Nov is booked online. Its slide has `.bb-star`: a pink "★ GIG OF THE YEAR ★"
 kicker and a pulsing glow while it's showing.
 
