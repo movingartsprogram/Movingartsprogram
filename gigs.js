@@ -146,6 +146,18 @@ window.MAP_GIGS = [
     tickets: "free",
     price: "Free entry · 5.30 PM onwards",
     images: ["/gigs/img/solos-and-sundowners.jpg"]
+  },
+  {
+    id: "rock-revival-5",
+    name: "5th Rock Revival",
+    date: "2027-01-16", time: "",
+    venue: "Domingos Gazebo", area: "Varca", board: "Varca",
+    who: "3 bands · classic rock",
+    lineup: [],
+    blurb: "Back after being postponed in August. Three bands, one hour each, only classic rock. Tie up your seat belts: Ooh let me get it back, let me get it back... Curated with WHOLE LOTTA LOVE by Moving Arts Program.",
+    tickets: "gate",
+    price: "Enquiries: movingartsp@gmail.com",
+    images: ["/gigs/img/rock-revival.jpg"]
   }
 ];
 
