@@ -120,7 +120,12 @@ And: **Space Odyssey**, Thu 3 Dec 2026, Saltamontes, Anjuna: space-themed party,
 (confirmed by the owner 5 Nov). Pictures `space-odyssey.jpg` + `elvis-lobo-guitar.jpg`.
 And: **Solos & Sundowners**, Tue 15 Dec 2026, 5.30 PM onwards, People's Beach Shack, Waadi / Trinity Beach,
 Benaulim: Elvis Lobo solo (guitar, loopers), a meditative sunset gig, his first at People's, supported by Ouro
-premium spiced cashew feni. In `/gigs.js` as `tickets:"free"` (added 26 Nov; owner to confirm entry). Thumbnail
+premium spiced cashew feni. In `/gigs.js` as `tickets:"free"` (added 26 Nov; free entry confirmed by the owner 3 Dec).
+**Booking page FREE GIG mode (3 Dec 2026, owner asked):** `FREE_GIG` / `FREE_ON` in the `<head>` of `gig-bookings/index.html`
+show Solos & Sundowners (poster `gig-bookings/solos-and-sundowners-poster.jpg`, for now upscaled from the thumbnail) with a big
+FREE ENTRY box instead of the booking form, until `until` (15 Dec, India date). In that mode the Sheet isn't asked and nothing
+can be booked; `?t=` ticket links and "Your tickets on this phone" are unchanged. After `until` the page goes back to the Sheet.
+Share preview and JSON-LD now describe Solos & Sundowners; `current-event-poster.jpg` (Bombay Rock Xchange) is kept. Thumbnail
 `gigs/img/solos-and-sundowners.jpg` from the owner's 4:5 poster.
 And: **5th Rock Revival**, Sat 16 Jan 2027, Domingos Gazebo, Varca: 3 bands, 1 hour each, only classic rock
 (postponed from August after the owner's accident). Added 2 Dec 2026 as `tickets:"gate"` with no time or price
