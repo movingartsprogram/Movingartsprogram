@@ -150,14 +150,16 @@ window.MAP_GIGS = [
   {
     id: "rock-revival-5",
     name: "5th Rock Revival",
-    date: "2027-01-16", time: "",
+    date: "2027-01-16", time: "19:00",
     venue: "Domingos Gazebo", area: "Varca", board: "Varca",
-    who: "3 bands · classic rock",
-    lineup: [],
-    blurb: "Back after being postponed in August. Three bands, one hour each, only classic rock. Tie up your seat belts: Ooh let me get it back, let me get it back... Curated with WHOLE LOTTA LOVE by Moving Arts Program.",
-    tickets: "gate",
-    price: "Enquiries: movingartsp@gmail.com",
-    images: ["/gigs/img/rock-revival.jpg"]
+    who: "W. Express Highway",
+    lineup: [{name: "Western Express Highway", role: "headliner"}, {name: "Cream π", role: "band"}],
+    blurb: "Back after being postponed in August. Three bands, one hour each, only classic rock: Western Express Highway, Cream π and one more band to be announced. Tie up your seat belts: Ooh let me get it back, let me get it back... Curated with WHOLE LOTTA LOVE by Moving Arts Program. Booking 2 or more? You get a table.",
+    tickets: "online",
+    price: "Tickets from 16 Dec: early bird ₹399 (first 75, till 31 Dec) · ₹599 (1–15 Jan) · ₹800 on the day",
+    lowPrice: 399, highPrice: 800, onSale: "2026-12-16",
+    images: ["/gigs/img/rock-revival.jpg"],
+    info: "/rock-revival/"
   }
 ];
 

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Moving Arts Program//Gigs//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rock-revival-5-2027@movingartsprogram.com
+DTSTAMP:20261205T000000Z
+SEQUENCE:0
+DTSTART:20270116T133000Z
+DTEND:20270116T173000Z
+SUMMARY:5th Rock Revival — Moving Arts Program
+LOCATION:Domingos Gazebo\, Pedda Road\, Varca\, Goa 403721
+DESCRIPTION:7 PM onwards. Bring your QR ticket — one per person. Gig info: https://movingartsprogram.com/rock-revival/
+URL:https://movingartsprogram.com/rock-revival/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:5th Rock Revival tonight — 7 PM onwards
+TRIGGER:-PT5H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
