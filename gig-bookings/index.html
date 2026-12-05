@@ -603,7 +603,7 @@ var NEXT_SALE = {
   opens: "TICKETS OPEN WED 16 DEC",
   prices: [["EARLY BIRD", "₹399", "first 75 · till 31 Dec"], ["GENERAL", "₹599", "1–15 Jan"], ["ON THE DAY", "₹800", "online & at the gate"]],
   poster: "/gigs/img/rock-revival.jpg",
-  info: "/gigs/#rock-revival-5"
+  info: "/rock-revival/"
 };
 var FREE_ON = (function(){
   if(!FREE_GIG.until || /[?&]t=[A-Za-z0-9]+/.test(location.search)) return false;
@@ -913,10 +913,10 @@ var FREE_ON = (function(){
 
           <!-- Add to calendar: plain links, no booking logic. UPDATE WITH EACH NEW GIG. -->
           <div class="cal-row">
-            <a class="cta cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=5th+Rock+Revival+%E2%80%94+Moving+Arts+Program&amp;dates=20270116T133000Z/20270116T173000Z&amp;location=Domingos+Gazebo%2C+Pedda+Road%2C+Varca%2C+Goa+403721&amp;details=7+PM+onwards.+Bring+your+QR+ticket+%E2%80%94+one+per+person.+https%3A%2F%2Fmovingartsprogram.com%2Fgigs%2F%23rock-revival-5" target="_blank" rel="noopener noreferrer" onclick="mapTrack('add_to_calendar',{from:'ticket',type:'google'})">📅 GOOGLE CALENDAR</a>
+            <a class="cta cal-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=5th+Rock+Revival+%E2%80%94+Moving+Arts+Program&amp;dates=20270116T133000Z/20270116T173000Z&amp;location=Domingos+Gazebo%2C+Pedda+Road%2C+Varca%2C+Goa+403721&amp;details=7+PM+onwards.+Bring+your+QR+ticket+%E2%80%94+one+per+person.+https%3A%2F%2Fmovingartsprogram.com%2Frock-revival%2F" target="_blank" rel="noopener noreferrer" onclick="mapTrack('add_to_calendar',{from:'ticket',type:'google'})">📅 GOOGLE CALENDAR</a>
             <a class="cta cal-btn" href="/gig-bookings/rock-revival-5.ics" download onclick="mapTrack('add_to_calendar',{from:'ticket',type:'ics'})">📅 APPLE / OTHER</a>
           </div>
-          <p class="small">7 PM onwards. <a href="/gigs/#rock-revival-5" style="color:var(--phos)">Gig info</a></p>
+          <p class="small">7 PM onwards. <a href="/rock-revival/" style="color:var(--phos)">Parking, food &amp; FAQ</a></p>
 
           <p class="thanks-note" id="thanksNote">🎶 Thank you so much for supporting live music — booking your seat means the world to us.</p>
 
@@ -2366,7 +2366,7 @@ if(FREE_ON){
       });
       nx.appendChild(tb);
       nx.appendChild(el("p", "next-tables", "Booking 2 or more? You get a table number with your tickets."));
-      var ia = el("a", "cta cta-block", "ℹ️ GIG INFO"); ia.href = NEXT_SALE.info;
+      var ia = el("a", "cta cta-block", "ℹ️ GIG INFO & FAQ"); ia.href = NEXT_SALE.info;
       ia.addEventListener("click", function(){ mapTrack("next_sale_info", {gig: "rock-revival-5"}); });
       nx.appendChild(ia);
       box.parentNode.insertBefore(nx, box.nextSibling);

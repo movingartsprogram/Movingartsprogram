@@ -158,7 +158,8 @@ window.MAP_GIGS = [
     tickets: "online",
     price: "Tickets from 16 Dec: early bird ₹399 (first 75, till 31 Dec) · ₹599 (1–15 Jan) · ₹800 on the day",
     lowPrice: 399, highPrice: 800, onSale: "2026-12-16",
-    images: ["/gigs/img/rock-revival.jpg"]
+    images: ["/gigs/img/rock-revival.jpg"],
+    info: "/rock-revival/"
   }
 ];
 
