@@ -433,6 +433,8 @@ input[type=range].wa-vol::-moz-range-thumb{
 /* soft pulse replaces hard blink on secondary text (blink discipline) */
 @keyframes wa-pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
 .blink-pink{display:block;color:var(--mag);font-family:'VT323',monospace;font-size:15px;line-height:1.15;animation:wa-pulse 2.6s ease-in-out infinite;text-decoration:none;}
+.page-more,.page-more:visited{color:var(--phos);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(124,252,0,.5);}
+.page-more:hover,.page-more:focus-visible{color:#b8ff66;text-shadow:0 0 6px rgba(124,252,0,.6);}
 .blink-green{display:block;color:var(--phos);font-family:'VT323',monospace;font-size:15px;line-height:1.15;animation:wa-pulse 2.6s ease-in-out infinite;text-decoration:none;}
 a.blink-pink:hover,a.blink-green:hover{opacity:1;animation:none;text-shadow:0 0 6px currentColor;}
 
@@ -1183,7 +1185,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
         <p>No cookie-cutter cover bands, no generic playlists — just real musicians, matched to your crowd and your vibe, the MAP way.</p>
         <p>Tell us your date, your space, and your people. We'll take it from there.</p>
         <a class="cta" href="https://wa.me/919849690077?text=Hi%20MAP!%20I%27d%20like%20to%20talk%20about%20a%20customised%20private%20gig." target="_blank" rel="noopener noreferrer">MESSAGE US ON WHATSAPP</a>
-        <p><a href="/private-gigs/" onclick="mapTrack('private_gig_page_click',{from:'home'})">More about private gigs &rarr;</a></p>
+        <p><a class="page-more" href="/private-gigs/" onclick="mapTrack('private_gig_page_click',{from:'home'})">More about private gigs &rarr;</a></p>
         <div class="page-home-end"><button type="button" class="wa-btn" onclick="showPage('home')" aria-label="Home" title="Home">⌂</button></div>
       </div>
 
