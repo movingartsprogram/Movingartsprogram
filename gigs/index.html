@@ -302,8 +302,12 @@ details p{margin:0 0 10px;}
     <p class="kicker">Rock, Bollywood, vinyl nights, electronic sets and listening sessions, curated by Moving Arts Program across Goa. Artists get paid. MAP keeps nothing.</p>
 
     <section id="upcoming" aria-label="Upcoming gigs">
-      <div id="gigList"></div>
-      <noscript><p>Upcoming gigs need JavaScript to show. Book online at <a href="/gig-bookings/">movingartsprogram.com/gig-bookings</a>.</p></noscript>
+      <!-- The list below is a plain-HTML copy for search engines and AI crawlers that don't run JavaScript.
+           Don't edit it by hand: after changing /gigs.js run  node tools/prerender-gigs.js
+           The script on this page replaces it on load, so visitors always see the live list. -->
+      <div id="gigList"><!-- GIGS:START -->
+<article class="gig" id="solos-and-sundowners"><div class="pic"><img src="/gigs/img/solos-and-sundowners.jpg" width="480" height="600" loading="lazy" decoding="async" alt="Solos &amp; Sundowners, live music in Goa"></div><div><h2>SOLOS &amp; SUNDOWNERS</h2><p class="when">TUE 15 DEC · 5:30 PM · People's Beach Shack, Benaulim, Goa </p><p class="who">Elvis Lobo (guitar &amp; loopers)</p><p>The Boss goes solo at sunset, for the first time at People's: Elvis Lobo with his loopers and a little magic, layering sound as the sun slips into the sea. Not the same ol' rock, a sunset to meditate on. Waadi / Trinity Beach, Benaulim, with Ouro, premium spiced cashew feni.</p><p>Free entry · 5.30 PM onwards</p><p class="gate">🤘 FREE ENTRY</p></div></article><article class="gig" id="rock-revival-5"><div class="pic"><img src="/gigs/img/rock-revival.jpg" width="480" height="600" loading="lazy" decoding="async" alt="5th Rock Revival, live music in Goa"></div><div><h2>5TH ROCK REVIVAL</h2><p class="when">SAT 16 JAN · 7 PM · Domingos Gazebo, Varca, Goa </p><p class="who">Western Express Highway (headliner) · Cream π (band)</p><p>Back after being postponed in August. Three bands, one hour each, only classic rock: Western Express Highway, Cream π and one more band to be announced. Tie up your seat belts: Ooh let me get it back, let me get it back... Curated with WHOLE LOTTA LOVE by Moving Arts Program. Booking 2 or more? You get a table.</p><p>Tickets from 16 Dec: early bird ₹399 (first 75, till 31 Dec) · ₹599 (1–15 Jan) · ₹800 on the day</p><a class="btn" href="/gig-bookings/">🎫 BOOK TICKETS</a><a class="btn ghost" href="/rock-revival/">GIG INFO &amp; FAQ</a></div></article>
+<!-- GIGS:END --></div>
       <p id="gigNone" hidden>No gigs announced right now. Join the <a href="https://whatsapp.com/channel/0029Va7sKkgGpLHWyrns8J1c" target="_blank" rel="noopener noreferrer">MAP Community on WhatsApp</a> to hear about the next one first.</p>
     </section>
 
@@ -318,7 +322,7 @@ details p{margin:0 0 10px;}
         <li>The Outcasts</li>
         <li>Vinyl Resurrection with Bobby</li>
       </ul>
-      <p>Want MAP to play your event? Tap "Customised Private Gigs" on the <a href="/">home page</a>. Meet <a href="/elvis-lobo/">Elvis Lobo, The Boss</a>, or follow the <a href="https://whatsapp.com/channel/0029Va7sKkgGpLHWyrns8J1c" target="_blank" rel="noopener noreferrer">MAP Community channel</a> for every new gig.</p>
+      <p>Want MAP to play your event? See <a href="/private-gigs/">customised private gigs</a>. Meet <a href="/elvis-lobo/">Elvis Lobo, The Boss</a>, or follow the <a href="https://whatsapp.com/channel/0029Va7sKkgGpLHWyrns8J1c" target="_blank" rel="noopener noreferrer">MAP Community channel</a> for every new gig.</p>
     </section>
 
     <div class="foot">
@@ -330,11 +334,15 @@ details p{margin:0 0 10px;}
   </div>
 </div>
 
+<!-- GIGS-LD:START -->
+<script type="application/ld+json" id="gigsLd">{"@context":"https://schema.org","@graph":[{"@type":"ItemList","name":"Upcoming live music in Goa","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"MusicEvent","@id":"https://movingartsprogram.com/gigs/#solos-and-sundowners","name":"Solos & Sundowners","startDate":"2026-12-15T17:30:00+05:30","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"The Boss goes solo at sunset, for the first time at People's: Elvis Lobo with his loopers and a little magic, layering sound as the sun slips into the sea. Not the same ol' rock, a sunset to meditate on. Waadi / Trinity Beach, Benaulim, with Ouro, premium spiced cashew feni.","image":["https://movingartsprogram.com/gigs/img/solos-and-sundowners.jpg"],"url":"https://movingartsprogram.com/gigs/#solos-and-sundowners","location":{"@type":"Place","name":"People's Beach Shack","address":{"@type":"PostalAddress","addressLocality":"Benaulim","addressRegion":"Goa","addressCountry":"IN"}},"performer":[{"@type":"PerformingGroup","name":"Elvis Lobo"}],"organizer":{"@type":"Organization","name":"Moving Arts Program","url":"https://movingartsprogram.com/"},"isAccessibleForFree":true,"offers":{"@type":"Offer","url":"https://movingartsprogram.com/gigs/#solos-and-sundowners","availability":"https://schema.org/InStock","price":0,"priceCurrency":"INR","validFrom":"2026-12-15T00:00:00+05:30"}}},{"@type":"ListItem","position":2,"item":{"@type":"MusicEvent","@id":"https://movingartsprogram.com/gigs/#rock-revival-5","name":"5th Rock Revival","startDate":"2027-01-16T19:00:00+05:30","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","description":"Back after being postponed in August. Three bands, one hour each, only classic rock: Western Express Highway, Cream π and one more band to be announced. Tie up your seat belts: Ooh let me get it back, let me get it back... Curated with WHOLE LOTTA LOVE by Moving Arts Program. Booking 2 or more? You get a table.","image":["https://movingartsprogram.com/gigs/img/rock-revival.jpg"],"url":"https://movingartsprogram.com/gigs/#rock-revival-5","location":{"@type":"Place","name":"Domingos Gazebo","address":{"@type":"PostalAddress","addressLocality":"Varca","addressRegion":"Goa","addressCountry":"IN"}},"performer":[{"@type":"PerformingGroup","name":"Western Express Highway"},{"@type":"PerformingGroup","name":"Cream π"}],"organizer":{"@type":"Organization","name":"Moving Arts Program","url":"https://movingartsprogram.com/"},"isAccessibleForFree":false,"offers":{"@type":"AggregateOffer","url":"https://movingartsprogram.com/gig-bookings/","availability":"https://schema.org/InStock","priceCurrency":"INR","lowPrice":399,"highPrice":800,"validFrom":"2026-12-16T00:00:00+05:30"}}}]}]}</script>
+<!-- GIGS-LD:END -->
 <script src="/gigs.js"></script>
 <script>
 /* Builds the gig list and the Google event data from /gigs.js. Past gigs drop off by themselves. */
 (function(){
   var list = document.getElementById("gigList");
+  list.textContent = "";   /* drop the plain-HTML copy; build the live list */
   var gigs = window.MAP_GIGS_UPCOMING ? window.MAP_GIGS_UPCOMING() : [];
   if(!gigs.length){ document.getElementById("gigNone").hidden = false; return; }
   var SITE = "https://movingartsprogram.com";
@@ -394,12 +402,13 @@ details p{margin:0 0 10px;}
     if(g.lowPrice) ev.offers = {"@type": "AggregateOffer", "url": g.tickets === "online" ? SITE + "/gig-bookings/" : SITE + "/gigs/#" + g.id, "availability": "https://schema.org/InStock", "priceCurrency": "INR", "lowPrice": g.lowPrice, "highPrice": g.highPrice || g.lowPrice, "validFrom": (g.onSale || g.date) + "T00:00:00+05:30"};
     events.push(ev);
   });
-  var ld = document.createElement("script"); ld.type = "application/ld+json";
+  var ld = document.getElementById("gigsLd");   /* the plain-HTML copy's event data, if any: replace it */
+  if(!ld){ ld = document.createElement("script"); ld.type = "application/ld+json"; ld.id = "gigsLd"; }
   ld.textContent = JSON.stringify({"@context": "https://schema.org", "@graph": [{
     "@type": "ItemList", "name": "Upcoming live music in Goa",
     "itemListElement": events.map(function(e, k){ return {"@type": "ListItem", "position": k + 1, "item": e}; })
   }]});
-  document.head.appendChild(ld);
+  if(!ld.parentNode) document.head.appendChild(ld);
   /* jump to a gig when arriving from the home billboard (/gigs/#id) */
   if(location.hash){ var t = document.getElementById(location.hash.slice(1)); if(t) t.scrollIntoView(); }
 })();
