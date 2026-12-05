@@ -125,7 +125,8 @@ premium spiced cashew feni. In `/gigs.js` as `tickets:"free"` (added 26 Nov; fre
 show Solos & Sundowners (poster `gig-bookings/solos-and-sundowners-poster.jpg`, for now upscaled from the thumbnail) with a big
 FREE ENTRY box instead of the booking form, until `until` (15 Dec, India date). In that mode the Sheet isn't asked and nothing
 can be booked; `?t=` ticket links and "Your tickets on this phone" are unchanged. After `until` the page goes back to the Sheet.
-Share preview and JSON-LD now describe Solos & Sundowners; `current-event-poster.jpg` (Bombay Rock Xchange) is kept.
+Share preview and JSON-LD now describe Solos & Sundowners; `current-event-poster.jpg` (Bombay Rock Xchange) is kept. Thumbnail
+`gigs/img/solos-and-sundowners.jpg` from the owner's 4:5 poster.
 **Rock Revival tickets (5 Dec 2026, owner):** event code `RR5` in the Sheet (Event tab + 3 rows on the Tiers tab: EARLY BIRD ₹399, max 75, 16–31 Dec;
 GENERAL ₹599, 1–15 Jan; ON THE DAY ₹800, 16 Jan). The owner sets the Sheet by running a one-off standalone Apps Script ("Rock Revival setup",
 not in this repo because it holds the Sheet ID). Until 15 Dec the booking page shows Solos & Sundowners plus a `NEXT_SALE` box
@@ -133,11 +134,10 @@ not in this repo because it holds the Sheet ID). Until 15 Dec the booking page s
 Share preview, JSON-LD (second MusicEvent), ticket-screen calendar links (`gig-bookings/rock-revival-5.ics`) and `SLOW` (v29, until 16 Jan)
 already describe Rock Revival. `current-event-poster.jpg` is now the Rock Revival line-up image (v29) until the owner sends the ticket poster
 (swap the file; no version bump needed only if done before 16 Dec). The Bombay Rock Xchange poster moved to `gig-bookings/bombay-rock-xchange-poster.jpg`
-(used by `/bombay-rock-xchange/` and `/scratch/`). Still to do: a `/rock-revival/` info page (ask parking, food, ages, refunds); the ticket screen links to `/gigs/#rock-revival-5` for now. Thumbnail
-`gigs/img/solos-and-sundowners.jpg` from the owner's 4:5 poster.
+(used by `/bombay-rock-xchange/` and `/scratch/`). Still to do: a `/rock-revival/` info page (ask parking, food, ages, refunds); the ticket screen links to `/gigs/#rock-revival-5` for now.
 And: **5th Rock Revival**, Sat 16 Jan 2027, Domingos Gazebo, Varca: 3 bands, 1 hour each, only classic rock
-(postponed from August after the owner's accident). Added 2 Dec 2026 as `tickets:"gate"` with no time or price
-(owner gave none; enquiries movingartsp@gmail.com). Thumbnail `gigs/img/rock-revival.jpg` from the 4:5 poster.
+(postponed from August after the owner's accident). Added 2 Dec 2026; since 5 Dec `tickets:"online"`, 7 PM onwards,
+Western Express Highway (headliner) + Cream π + 1 band to be announced (see "Rock Revival tickets" above). Thumbnail `gigs/img/rock-revival.jpg` from the 4:5 poster.
 Only 22 Nov is booked online. Its slide has `.bb-star`: a pink "★ GIG OF THE YEAR ★"
 kicker and a pulsing glow while it's showing.
 
