@@ -376,6 +376,7 @@ details p{margin:0 0 10px;}
 .post-name{font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:.04em;color:var(--vu);overflow-wrap:anywhere;}
 .post-time{font-size:15px;color:var(--phos-dim);white-space:nowrap;}
 .post-body{font-size:19px;line-height:1.35;color:#e6f7e6;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 6px;}
+.post-body a{color:var(--vu);text-decoration:underline;text-underline-offset:3px;}
 .post-act{display:flex;gap:8px;}
 .post-act button{font-family:'VT323',monospace;font-size:17px;color:var(--phos);background:rgba(124,252,0,.05);border:1px solid var(--phos-line);
   border-radius:var(--r-pill);padding:3px 11px;cursor:pointer;}
@@ -639,7 +640,7 @@ details p{margin:0 0 10px;}
             <span class="wall-count" id="wCount">0 / 600</span>
             <button type="submit" class="btn pink">POST TO THE WALL</button>
           </div>
-          <p class="wall-rules">Be kind. No links and no phone numbers: this page is public. MAP can hide any post.</p>
+          <p class="wall-rules">Be kind. MAP reads every post before it goes up. Links only to music sites (YouTube, Spotify, Apple Music, SoundCloud, Bandcamp, archive.org, relisten.net). No phone numbers: this page is public.</p>
           <p class="wall-msg" id="wMsgOut" role="status" aria-live="polite"></p>
         </form>
         <div class="wall-list" id="wallList" aria-live="polite"></div>
@@ -857,7 +858,7 @@ details p{margin:0 0 10px;}
    WALL_URL empty = the wall shows "opening soon" and nothing is sent.
    ?demo=1 = a local preview with sample posts (nothing is sent). */
 (function(){
-  var WALL_URL = "";
+  var WALL_URL = "https://script.google.com/macros/s/AKfycbyKmCdeKLSxBamn1Aaj_JA7RvU21wW9lq39Lm_qlgVPiMJW2c50dtzV9UWLEGql4vgq/exec";
   var DEMO = /[?&]demo=1/.test(location.search);
   var box = document.getElementById('wallBox'), form = document.getElementById('wallForm'),
       list = document.getElementById('wallList'), more = document.getElementById('wallMore'),
@@ -906,10 +907,33 @@ details p{margin:0 0 10px;}
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
 
   var all = [], shown = 15, isOpen = true;
+  var SITES = ['youtube.com', 'youtu.be', 'spotify.com', 'music.apple.com', 'soundcloud.com', 'archive.org', 'relisten.net', 'bandcamp.com'];
+  var LINK_RE = /(https?:\/\/[^\s]+|www\.[^\s]+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|in|ru|xyz|io|be|fm|co|me|info|biz|app|link|ly|gl|tv|site|online|shop|top|cc|to|gg)\b[^\s]*)/gi;
+  function hostOf(u){ var m = String(u).replace(/^https?:\/\//i, '').match(/^([^\/?#:\s]+)/); return m ? m[1].toLowerCase().replace(/^www\./, '').replace(/[.,;!)]+$/, '') : ''; }
+  function siteOk(h){ return SITES.some(function(s){ return h === s || h.slice(-(s.length + 1)) === '.' + s; }); }
+  function links(text){ var f = String(text).match(LINK_RE); if(!f) return 'none'; return f.every(function(u){ return siteOk(hostOf(u)); }) ? 'ok' : 'bad'; }
+  /* message text with music links made clickable (built with DOM nodes, never innerHTML) */
+  function body(text){
+    var pEl = el('p', 'post-body'), last = 0, m; LINK_RE.lastIndex = 0;
+    while((m = LINK_RE.exec(text))){
+      var raw = m[0].replace(/[.,;!)]+$/, ''), h = hostOf(raw);
+      pEl.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if(siteOk(h)){
+        var a = el('a', '', raw.length > 48 ? raw.slice(0, 45) + '…' : raw);
+        a.href = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+        a.target = '_blank'; a.rel = 'nofollow ugc noopener noreferrer';
+        a.addEventListener('click', function(){ mapTrack('dead_wall_link', {site: h}); });
+        pEl.appendChild(a);
+      } else pEl.appendChild(document.createTextNode(raw));
+      last = m.index + raw.length;
+    }
+    pEl.appendChild(document.createTextNode(text.slice(last)));
+    return pEl;
+  }
   function postEl(p, isReply){
     var d = el('article', 'post'), h = el('div', 'post-h');
     h.appendChild(el('span', 'post-name', p.name)); h.appendChild(el('time', 'post-time', ago(p.t)));
-    d.appendChild(h); d.appendChild(el('p', 'post-body', p.msg));
+    d.appendChild(h); d.appendChild(body(p.msg));
     var act = el('div', 'post-act'), r = el('button', '', '\uD83C\uDF39 ' + (p.roses || 0));
     r.type = 'button'; r.setAttribute('aria-label', 'Throw a rose (' + (p.roses || 0) + ')');
     r.setAttribute('aria-pressed', roses[p.id] ? 'true' : 'false');
@@ -947,18 +971,19 @@ details p{margin:0 0 10px;}
     call({action:'list'}, function(d){
       if(!d || !d.ok){ list.innerHTML = ''; list.appendChild(el('p', 'wall-msg err', 'Could not load the wall. Check your internet and try again.')); return; }
       all = d.posts || []; isOpen = d.open !== false;
+      if(d.sites && d.sites.length) SITES = d.sites;
       if(!isOpen) form.hidden = true;
       render();
     });
   }
 
-  var ERR = {short:'Please write your name and a message.', links:'Links are not allowed on the wall.', phone:'Please don\'t post phone numbers: this page is public.',
+  var ERR = {short:'Please write your name and a message.', links:'Only links to music sites are allowed (YouTube, Spotify, Apple Music, SoundCloud, Bandcamp, archive.org, relisten.net).', busy:'The wall is very busy right now. Please try again in a while.', phone:'Please don\'t post phone numbers: this page is public.',
              slow:'Easy there! Wait a few seconds before posting again.', limit:'That\'s enough posts from this phone for today. Come back tomorrow!',
              closed:'The wall is closed for new posts right now.', net:'Could not reach the wall. Check your internet and try again.', server:'Something went wrong. Please try again.'};
   function check(name, msg){
     if(name.trim().length < 2 || msg.trim().length < 2) return 'short';
-    if(/https?:\/\/|www\.|\.(com|net|org|in|ru|xyz|io)\b/i.test(name + ' ' + msg)) return 'links';
-    if(/(\+?\d[\d\s().-]{8,}\d)/.test(name + ' ' + msg)) return 'phone';
+    if(links(name) !== 'none' || links(msg) === 'bad') return 'links';
+    if(/(\+?\d[\d\s().-]{8,}\d)/.test((name + ' ' + msg).replace(LINK_RE, ' '))) return 'phone';
     return '';
   }
   function send(f, re, outEl, done){
@@ -972,7 +997,7 @@ details p{margin:0 0 10px;}
       b.disabled = false;
       if(!d || !d.ok){ outEl.className = 'wall-msg err'; outEl.textContent = ERR[(d && d.error) || 'server'] || ERR.server; return; }
       outEl.className = 'wall-msg ok';
-      outEl.textContent = d.live === false ? 'Thanks! Your post will appear once MAP has seen it.' : 'Posted. Thanks, Deadhead! \uD83C\uDF39';
+      outEl.textContent = d.live === false ? 'Thanks! MAP reads every post first; yours will appear soon. \uD83C\uDF39' : 'Posted. Thanks, Deadhead! \uD83C\uDF39';
       f.querySelector('[name=msg]').value = ''; if(f === form) cnt.textContent = '0 / 600';
       mapTrack('dead_wall_post', {reply: re ? 'yes' : 'no'});
       load(); if(done) done();
