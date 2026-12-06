@@ -398,6 +398,22 @@ input[type=range].wa-vol::-moz-range-thumb{
 .wa-feni-btn .feni-name{font-size:18px;font-weight:600;letter-spacing:3px;line-height:1;}
 .wa-feni-btn .feni-top{font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:2.5px;color:var(--phos);text-shadow:0 0 6px rgba(124,252,0,.85);}
 .wa-feni-btn .feni-sub{font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:2.5px;text-transform:uppercase;color:var(--mag);text-shadow:0 0 6px rgba(255,47,176,.85);}
+/* Feni Trail + Grateful Dead side by side, equal size */
+.wa-duo-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.wa-duo-row .wa-feni-btn{padding:9px 6px;min-height:58px;min-width:0;text-align:center;}
+.wa-duo-row .feni-name{font-size:14px;letter-spacing:1.2px;white-space:nowrap;}
+.wa-duo-row .feni-top,.wa-duo-row .feni-sub{font-size:8px;letter-spacing:1.4px;white-space:nowrap;}
+.wa-toggle.wa-dead-btn{background:linear-gradient(180deg,#5a2a3e 0%,#2a1622 100%);animation-name:wa-rose-glow;gap:2px;}
+.wa-dead-btn .dead-icon{display:block;line-height:0;height:18px;margin-top:-3px;}
+.wa-dead-btn .dead-icon svg{height:18px;width:auto;filter:drop-shadow(0 0 4px rgba(224,40,79,.7));}
+.wa-dead-btn .feni-sub{color:var(--vu);text-shadow:0 0 6px rgba(255,225,53,.75);}
+@keyframes wa-rose-glow{
+  0%,100%{text-shadow:0 0 10px rgba(255,120,150,.9);
+    box-shadow:0 5px 9px rgba(0,0,0,.42), var(--clay-face-sm), 0 0 14px rgba(224,40,79,.75), 0 0 30px rgba(224,40,79,.32);}
+  50%{text-shadow:0 0 3px rgba(255,120,150,.4);
+    box-shadow:0 5px 9px rgba(0,0,0,.42), var(--clay-face-sm), 0 0 5px rgba(224,40,79,.3);}
+}
+@media (max-width:350px){.wa-duo-row .feni-name{font-size:12.5px;letter-spacing:.8px;}.wa-duo-row .feni-top,.wa-duo-row .feni-sub{font-size:7.5px;letter-spacing:1px;}}
 @keyframes wa-white-glow{
   0%,100%{text-shadow:0 0 10px rgba(255,255,255,.95);
     box-shadow:0 5px 9px rgba(0,0,0,.42), var(--clay-face-sm), 0 0 14px rgba(255,255,255,.75), 0 0 32px rgba(255,255,255,.35);}
@@ -972,8 +988,9 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
         <button type="button" class="wa-toggle on wa-support-btn" onclick="showPage('money')">Support the Music</button>
       </div>
 
-      <div class="wa-book-row">
+      <div class="wa-book-row wa-duo-row">
         <a class="wa-toggle wa-feni-btn" href="/the-feni-trail/" title="The Feni Trail — a private weekend, only on invite"><span class="feni-top">A FARM EXPERIENCE</span><span class="feni-name">THE FENI TRAIL</span><span class="feni-sub">only on invite</span></a>
+        <a class="wa-toggle wa-feni-btn wa-dead-btn" href="/grateful-dead/" title="Grateful Dead Tribute Festival — India's first, every 14 February in Goa"><span class="dead-icon" aria-hidden="true"><svg viewBox="0 0 64 26" width="58" height="24"><g fill="#e0284f"><path d="M9 6c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z"/><path d="M55 6c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z"/></g><g fill="none" stroke="#8a0f2c" stroke-width="1.1" stroke-linecap="round"><path d="M9 8.2c-1.6 0-2.8 1.2-2.8 2.8M9 8.2c1.6 0 2.8 1.2 2.8 2.8M7.6 11.4c.4 1 1.8 1 2.4.2"/><path d="M55 8.2c-1.6 0-2.8 1.2-2.8 2.8M55 8.2c1.6 0 2.8 1.2 2.8 2.8M53.6 11.4c.4 1 1.8 1 2.4.2"/></g><g fill="none" stroke="#3fae3f" stroke-width="1.6" stroke-linecap="round"><path d="M9 16v8M9 20l3-2"/><path d="M55 16v8M55 20l-3-2"/></g><path fill="#f4efe4" d="M32 1C25.4 1 20.5 5.6 20.5 11.6c0 3.4 1.6 6 4 7.6v3.2c0 1.2 1 2.1 2.1 2.1h10.8c1.2 0 2.1-1 2.1-2.1v-3.2c2.4-1.6 4-4.2 4-7.6C43.5 5.6 38.6 1 32 1z"/><g fill="#14141a"><ellipse cx="27.4" cy="12.2" rx="3.3" ry="3.6"/><ellipse cx="36.6" cy="12.2" rx="3.3" ry="3.6"/><path d="M32 15.6l-1.8 3h3.6z"/><rect x="27.6" y="20.6" width="1.3" height="3" rx=".5"/><rect x="30.1" y="20.6" width="1.3" height="3" rx=".5"/><rect x="32.6" y="20.6" width="1.3" height="3" rx=".5"/><rect x="35.1" y="20.6" width="1.3" height="3" rx=".5"/></g><path fill="#2f6bff" d="M33.6 2.2l-3.4 5.2h2.6l-2.2 4.4 4.6-5.6h-2.6z" opacity=".9"/></svg></span><span class="feni-name">GRATEFUL DEAD</span><span class="feni-sub">tribute festival</span></a>
       </div>
     </div>
   </div>
@@ -1055,6 +1072,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
         <p>Every February 14th in Goa, Deadheads gather to celebrate the life and music of the Dead. With the 2025 and 2026 editions complete, the ritual is established. This is not a museum tribute, but a living continuation of their legacy.</p>
         <h3>WHO TAKES THE STAGE</h3>
         <p>Performers include Pune's Space &amp; Co., Delhi's Dirty Class, and Goa's own Elvis Lobo, anchoring the stage with live, open jam culture.</p>
+        <p><a class="page-more" href="/grateful-dead/" onclick="mapTrack('dead_page_click',{from:'home_section'})">Photos, posters &amp; Dead trivia &rarr;</a></p>
         <a class="blink-pink" href="mailto:movingartsp@gmail.com?subject=Ideas%20for%20the%20Dead%20Tribute">Write to us, help us improve, we welcome ideas and feedbacks</a>
         <div class="page-home-end"><button type="button" class="wa-btn" onclick="showPage('home')" aria-label="Home" title="Home">⌂</button></div>
       </div>
@@ -1915,6 +1933,8 @@ document.addEventListener("click", function(e){
     mapTrack("media_button", {label: txt, map_page: current});
   } else if(el.matches(".wa-book-btn")){
     mapTrack("booking_page_click", {map_page: current});
+  } else if(el.matches(".wa-dead-btn")){
+    mapTrack("dead_page_click", {from: "panel", map_page: current});
   } else if(el.matches(".wa-feni-btn")){
     mapTrack("feni_trail_click", {map_page: current});
   } else if(el.matches(".wa-toggle")){
