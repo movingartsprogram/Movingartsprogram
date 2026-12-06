@@ -231,6 +231,10 @@ section{padding-top:22px;}
 .jump a{font-size:17px;line-height:1;text-decoration:none;color:var(--phos);border:1px solid var(--phos-line);
   border-radius:var(--r-pill);padding:6px 11px;background:rgba(124,252,0,.05);}
 .jump a:hover{background:rgba(124,252,0,.14);}
+.jump a.wall-chip{flex:1 1 100%;text-align:center;font-size:clamp(26px,8.5vw,34px);padding:14px 18px;margin:12px 0 6px;color:#fff;border:2px solid var(--mag);
+  background:rgba(255,47,176,.16);text-shadow:0 0 10px rgba(255,47,176,.9);box-shadow:0 0 12px 3px rgba(255,47,176,.75),0 0 36px 12px rgba(255,47,176,.35);animation:halo 2.6s ease-in-out infinite;}
+.jump a.wall-chip:hover{background:rgba(255,47,176,.3);}
+@keyframes halo{50%{box-shadow:0 0 18px 6px rgba(255,47,176,.95),0 0 56px 20px rgba(255,47,176,.45);}}
 
 /* NEXT EDITION */
 .next{display:grid;gap:14px;align-items:center;border:1px solid var(--mag);border-radius:var(--r-md);
@@ -257,14 +261,19 @@ section{padding-top:22px;}
 .ed.up .no{color:var(--mag);}
 
 /* POSTERS */
-.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.prow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--mag) transparent;-webkit-overflow-scrolling:touch;}
+.prow .tile{flex:0 0 auto;width:auto;height:250px;position:relative;scroll-snap-align:start;}
+.prow .tile picture{display:block;height:100%;}
+.prow .tile img{height:100%;width:auto;}
+.prow-h{margin:16px 0 6px;color:var(--vu);}
+.prow-hint{margin:0;font-size:15px;color:#bfe3bf;}
+@media (min-width:700px){.prow .tile{height:320px;}}
 .tile{display:block;padding:0;border:1px solid var(--phos-line);border-radius:var(--r-sm);background:#000;overflow:hidden;cursor:zoom-in;
   position:relative;width:100%;text-align:left;font:inherit;color:inherit;}
 .tile img{display:block;width:100%;height:auto;transition:transform .35s ease,filter .35s ease;}
 .tile:hover img{transform:scale(1.035);filter:saturate(1.15);}
 .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:16px;line-height:1.15;color:#fff;
   background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));}
-.posters .tile img{aspect-ratio:9/14;object-fit:cover;object-position:top;}
 
 /* GALLERY */
 .tabs{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap;}
@@ -460,7 +469,7 @@ details p{margin:0 0 10px;}
     </div>
 
     <nav class="jump" aria-label="On this page">
-      <a href="#story">The story</a><a href="#next">3rd edition</a><a href="#gurubar">Guru Bar</a><a href="#editions">Editions</a><a href="#posters">Posters</a><a href="#gallery">Photos</a><a href="#watch">Watch</a><a href="#band">The Dead</a><a href="#trivia">Trivia</a><a href="#wall">Deadhead Wall</a><a href="#faq">FAQ</a>
+      <a href="#story">The story</a><a href="#next">3rd edition</a><a href="#gurubar">Guru Bar</a><a href="#editions">Editions</a><a href="#posters">Posters</a><a href="#gallery">Photos</a><a href="#watch">Watch</a><a href="#band">The Dead</a><a href="#trivia">Trivia</a><a href="#wall" class="wall-chip">&#127801; Deadhead Wall</a><a href="#faq">FAQ</a>
     </nav>
 
     <div class="tie" role="presentation"></div>
@@ -526,11 +535,27 @@ details p{margin:0 0 10px;}
 
     <section id="posters">
       <h2><span class="sk" aria-hidden="true">&#128128;</span> POSTERS &amp; PROMOTIONS</h2>
-      <div class="posters">
+      <p class="prow-hint">Swipe sideways &rarr; tap any poster to open it</p>
+      <h3 class="prow-h">1st edition &middot; 20 April 2025</h3>
+      <div class="prow">
         <button type="button" class="tile" data-lb="posters" data-full="img/poster-2025" data-cap="2025 · the 1st festival art"><picture><source type="image/webp" srcset="img/poster-2025-t.webp"><img src="img/poster-2025-t.jpg" width="540" height="540" loading="lazy" decoding="async" alt="Skull crowned with red roses: Grateful Dead Tribute Festival art, 2025"></picture><span class="cap">2025 · the 1st festival art</span></button>
-        <button type="button" class="tile" data-lb="posters" data-full="img/poster-2025-bus" data-cap="2025 · the 1st edition poster: the bus"><picture><source type="image/webp" srcset="img/poster-2025-bus-t.webp"><img src="img/poster-2025-bus-t.jpg" width="540" height="540" loading="lazy" decoding="async" alt="Comic-style poster of the 1st Grateful Dead Tribute Festival, 20 April 2025: a flower-painted hippie van full of cartoon Deadheads, with Space &amp; Co. and Elvis Lobo, Guru Bar, Goa"></picture><span class="cap">2025 · the 1st edition poster</span></button>
+        <button type="button" class="tile" data-lb="posters" data-full="img/poster-2025-bus-full" data-cap="2025 · the 1st edition poster: the bus"><picture><source type="image/webp" srcset="img/poster-2025-bus-full-t.webp"><img src="img/poster-2025-bus-full-t.jpg" width="341" height="560" loading="lazy" decoding="async" alt="Comic-style poster of the 1st Grateful Dead Tribute Festival, 20 April 2025, 4.20 PM: a flower-painted hippie van full of cartoon Deadheads, with Space &amp; Co., Elvis Lobo and Dirty Class, Guru Bar, Goa"></picture><span class="cap">2025 · the bus poster</span></button>
+        <button type="button" class="tile" data-lb="posters" data-full="img/poster-2025-grateful-night" data-cap="2025 · &quot;A Grateful Night&quot;, 4/20 at 4.20 PM"><picture><source type="image/webp" srcset="img/poster-2025-grateful-night-t.webp"><img src="img/poster-2025-grateful-night-t.jpg" width="406" height="560" loading="lazy" decoding="async" alt="Poster: A Grateful Night, the Grateful Dead tribute concert at Guru Bar Goa, Sunday 20 April 2025, 4.20 PM, with Elvis Lobo, Space and Co. and Dirty Class"></picture><span class="cap">2025 · &quot;A Grateful Night&quot;</span></button>
+      </div>
+      <h3 class="prow-h">2nd edition &middot; 14 February 2026</h3>
+      <div class="prow">
         <button type="button" class="tile" data-lb="posters" data-full="img/poster-2026" data-cap="2026 · &quot;Our love will not fade away&quot;"><picture><source type="image/webp" srcset="img/poster-2026-t.webp"><img src="img/poster-2026-t.jpg" width="304" height="540" loading="lazy" decoding="async" alt="Poster: 2nd Annual Grateful Dead Tribute Festival, 14 Feb, Guru Bar, with Dirty Class"></picture><span class="cap">2026 · &quot;Our love will not fade away&quot;</span></button>
+        <button type="button" class="tile" data-lb="posters" data-full="img/poster-2026-bears" data-cap="2026 · 14 February, the 2nd Annual"><picture><source type="image/webp" srcset="img/poster-2026-bears-t.webp"><img src="img/poster-2026-bears-t.jpg" width="390" height="560" loading="lazy" decoding="async" alt="Poster: 14 February, 2nd Annual Grateful Dead tribute at Guru Bar, with dancing bears and a rose"></picture><span class="cap">2026 · the 2nd Annual</span></button>
+        <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-venue" data-cap="2026 · the venue announcement: Guru Bar"><picture><source type="image/webp" srcset="img/promo-2026-venue-t.webp"><img src="img/promo-2026-venue-t.jpg" width="445" height="560" loading="lazy" decoding="async" alt="Venue announcement: Guru Bar, jamming since 1967, Grateful Dead tribute on 14 Feb by Space &amp; Co. (Pune) and Dirty Class (Delhi), Musica Live x MAP"></picture><span class="cap">2026 · venue announcement</span></button>
+        <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-skeletons" data-cap="2026 · &quot;Skeletons from the Closet&quot; promo"><picture><source type="image/webp" srcset="img/promo-2026-skeletons-t.webp"><img src="img/promo-2026-skeletons-t.jpg" width="447" height="560" loading="lazy" decoding="async" alt="Promo for the 14 Feb Grateful Dead tribute at Guru Bar with the Skeletons from the Closet album art, Space &amp; Co. and Dirty Class"></picture><span class="cap">2026 · skeletons promo</span></button>
         <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-first-in-india" data-cap="2026 · &quot;The first-ever in India&quot;"><picture><source type="image/webp" srcset="img/promo-2026-first-in-india-t.webp"><img src="img/promo-2026-first-in-india-t.jpg" width="304" height="540" loading="lazy" decoding="async" alt="Promo: a Google answer saying the first-ever Grateful Dead tribute festival in India took place on 20 April 2025 at Guru Bar, Anjuna, Goa"></picture><span class="cap">2026 · &quot;The first-ever in India&quot;</span></button>
+        <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-thank-you" data-cap="2026 · &quot;Thank you Deadheads&quot;, the morning after"><picture><source type="image/webp" srcset="img/promo-2026-thank-you-t.webp"><img src="img/promo-2026-thank-you-t.jpg" width="370" height="560" loading="lazy" decoding="async" alt="Thank You Deadheads card from Musica Live, MAP and Guru Bar after the Valentine&#39;s night Grateful Dead tribute with Elvis Lobo, Space and Co. and Dirty Class"></picture><span class="cap">2026 · &quot;Thank you Deadheads&quot;</span></button>
+      </div>
+      <h3 class="prow-h">Deadhead art</h3>
+      <div class="prow">
+        <button type="button" class="tile" data-lb="posters" data-full="img/art-steal-your-face-mural" data-cap="Steal Your Face mural with dancing bears and a rose"><picture><source type="image/webp" srcset="img/art-steal-your-face-mural-t.webp"><img src="img/art-steal-your-face-mural-t.jpg" width="791" height="560" loading="lazy" decoding="async" alt="Hand-painted Steal Your Face mural with a rose, dancing bears, terrapins and a skeleton, paints on the table"></picture><span class="cap">Steal Your Face mural</span></button>
+        <button type="button" class="tile" data-lb="posters" data-full="img/art-steal-your-face-mushroom" data-cap="Steal Your Face, painted with a mushroom"><picture><source type="image/webp" srcset="img/art-steal-your-face-mushroom-t.webp"><img src="img/art-steal-your-face-mushroom-t.jpg" width="755" height="560" loading="lazy" decoding="async" alt="Hand-painted Steal Your Face skull with a red mushroom, ringed in rainbow stripes"></picture><span class="cap">Steal Your Face, mushroom</span></button>
+        <button type="button" class="tile" data-lb="posters" data-full="img/art-bike" data-cap="A Deadhead&#39;s ride: Steal Your Face on the tank, at sunset by a Goa church"><picture><source type="image/webp" srcset="img/art-bike-t.webp"><img src="img/art-bike-t.jpg" width="448" height="560" loading="lazy" decoding="async" alt="Motorbike with a Steal Your Face and lightning bolt painted on the tank, at sunset in front of a white Goa church"></picture><span class="cap">A Deadhead&#39;s ride</span></button>
       </div>
     </section>
 
