@@ -69,7 +69,7 @@ function setup() {
   SETTING_ROWS.forEach(function (row) {
     if (have.indexOf(row[0].toLowerCase()) === -1) s.appendRow(row);
   });
-  // Version 2 safety upgrade: switch an older wall to "approve first" once.
+  /* Version 2 safety upgrade: switch an older wall to "approve first" once. */
   var props = PropertiesService.getScriptProperties();
   if (!props.getProperty("v2")) { setSetting_("Auto publish", "No"); props.setProperty("v2", "1"); }
   if (!String(setting_("Admin key", "")).trim()) setSetting_("Admin key", Utilities.getUuid().replace(/-/g, ""));
@@ -119,7 +119,7 @@ function siteOk_(host, sites) {
   for (var i = 0; i < sites.length; i++) if (host === sites[i] || host.slice(-(sites[i].length + 1)) === "." + sites[i]) return true;
   return false;
 }
-function checkLinks_(text, sites) {         // returns "none" | "ok" | "bad"
+function checkLinks_(text, sites) {         /* returns "none" | "ok" | "bad" */
   var found = String(text).match(LINK_RE);
   if (!found) return "none";
   for (var i = 0; i < found.length; i++) if (!siteOk_(hostOf_(found[i]), sites)) return "bad";
@@ -134,7 +134,7 @@ function badWord_(text, words) {
 /* ---------- web app ---------- */
 function doGet(e) {
   var p = (e && e.parameter) || {}, cb = p.callback;
-  if (p.action === "mod") return mod_(p);                       // email buttons (HTML page)
+  if (p.action === "mod") return mod_(p);                       /* email buttons (HTML page) */
   try {
     if (p.action === "post") return out_(post_(p), cb);
     if (p.action === "rose") return out_(rose_(p), cb);
@@ -163,10 +163,10 @@ function post_(p) {
   if (!yes_(setting_("Open", "Yes"))) return { ok: false, error: "closed" };
   var name = clean_(p.name, MAX_NAME).replace(/\n/g, " "), msg = clean_(p.msg, MAX_MSG);
   var dev = clean_(p.dev, 40), re = clean_(p.re, 20);
-  if (p.hp) return { ok: true, live: false };                       // honeypot field: bots fill it
+  if (p.hp) return { ok: true, live: false };                       /* honeypot field: bots fill it */
   if (name.length < 2 || msg.length < 2) return { ok: false, error: "short" };
   var sites = list_csv_(setting_("Allowed link sites", DEFAULT_SITES));
-  if (checkLinks_(name, []) !== "none") return { ok: false, error: "links" };   // no links in names
+  if (checkLinks_(name, []) !== "none") return { ok: false, error: "links" };   /* no links in names */
   var links = checkLinks_(msg, sites);
   if (links === "bad") return { ok: false, error: "links" };
   if (/(\+?\d[\d\s().-]{8,}\d)/.test((name + " " + msg).replace(LINK_RE, " "))) return { ok: false, error: "phone" };
@@ -197,10 +197,10 @@ function post_(p) {
     if (links === "ok") note.push("has a link");
     var live = yes_(setting_("Auto publish", "No")) && !note.length;
     var id = Utilities.getUuid().slice(0, 8);
-    row = [id, now, "'" + name, "'" + msg, re, 0, live ? "Yes" : "No", dev, note.join(", ")];  // leading ' keeps "=..." as text
+    row = [id, now, "'" + name, "'" + msg, re, 0, live ? "Yes" : "No", dev, note.join(", ")];  /* leading ' keeps "=..." as text */
     sh.appendRow(row);
   } finally { lock.releaseLock(); }
-  try { alert_(row, replyTo, live); } catch (err) {}                // never let an email problem break posting
+  try { alert_(row, replyTo, live); } catch (err) {}                /* never let an email problem break posting */
   return { ok: true, id: row[0], live: live };
 }
 
@@ -254,7 +254,7 @@ function mod_(p) {
   var key = String(setting_("Admin key", "")).trim(), msg;
   if (!key || String(p.key || "") !== key) msg = "That button has expired or is not valid.";
   else if (p["do"] === "approve" && p.confirm !== "1") {
-    // Approving takes a second tap, so an email scanner that opens links can never approve a post by itself.
+    /* Approving takes a second tap, so an email scanner that opens links can never approve a post by itself. */
     msg = 'Put this post on the wall?<form method="get" action="' + esc_(ScriptApp.getService().getUrl()) + '" target="_top" style="margin-top:20px">' +
       '<input type="hidden" name="action" value="mod"><input type="hidden" name="do" value="approve">' +
       '<input type="hidden" name="id" value="' + esc_(p.id) + '"><input type="hidden" name="key" value="' + esc_(p.key) + '">' +
