@@ -271,9 +271,40 @@ section{padding-top:22px;}
 .tabs button{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.4;color:var(--phos);background:rgba(124,252,0,.05);
   border:1px solid var(--phos-line);border-radius:var(--r-pill);padding:9px 12px;cursor:pointer;}
 .tabs button[aria-selected="true"]{color:#0a1f0a;background:var(--phos);box-shadow:0 0 12px rgba(124,252,0,.45);}
-.grid{columns:2 150px;column-gap:8px;}
-.grid .tile{break-inside:avoid;margin:0 0 8px;}
-.grid[hidden]{display:none;}
+.reel[hidden]{display:none;}
+/* the projector: one big photo, its own glow behind it */
+.stage{position:relative;aspect-ratio:3/2;max-height:72vh;width:100%;border-radius:var(--r-sm);overflow:hidden;background:#000;
+  border:1px solid var(--phos-line);box-shadow:0 0 0 1px rgba(255,47,176,.15),0 10px 40px rgba(0,0,0,.6);touch-action:pan-y;}
+.stage .glow{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) saturate(1.5) brightness(.55);transform:scale(1.05);}
+.stage .shot{all:unset;position:absolute;inset:0;cursor:zoom-in;display:block;}
+.stage .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .45s ease,transform 6s ease-out;}
+.stage.fade .shot img{opacity:0;}
+.stage.kb .shot img{transform:scale(1.04);}
+.stage .nav{all:unset;position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(0,0,0,.55);border:1px solid var(--phos-line);color:var(--phos);font-size:20px;cursor:pointer;z-index:2;}
+.stage .nav:hover,.stage .nav:focus-visible{background:var(--phos);color:#0a1f0a;}
+.stage .pv{left:8px;} .stage .nx{right:8px;}
+.stage .ctr{position:absolute;top:8px;left:8px;z-index:2;font-family:'Press Start 2P',monospace;font-size:9px;color:var(--vu);
+  background:rgba(0,0,0,.6);padding:6px 8px;border-radius:var(--r-pill);}
+.stage .play{all:unset;position:absolute;top:6px;right:8px;z-index:2;font-family:'Press Start 2P',monospace;font-size:8px;line-height:1;cursor:pointer;
+  color:#fff;background:rgba(255,47,176,.85);padding:7px 10px;border-radius:var(--r-pill);}
+.stage .play:focus-visible{outline:2px solid var(--vu);}
+.stage .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--mag);z-index:2;box-shadow:0 0 8px var(--mag);}
+.stage.run .bar{animation:gdbar var(--dur,4.5s) linear;}
+@keyframes gdbar{from{width:0}to{width:100%}}
+.stage .zoom{position:absolute;right:8px;bottom:10px;z-index:2;font-size:14px;color:#fff;background:rgba(0,0,0,.55);border-radius:var(--r-pill);padding:4px 9px;pointer-events:none;}
+.reel-cap{min-height:2.4em;margin:8px 2px 6px;font-size:17px;line-height:1.2;color:#fff;}
+/* the film strip */
+.film{position:relative;background:#0b0b0b;border-radius:6px;padding:12px 0;border:1px solid #1d1d1d;}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:5px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,225,53,.28) 6px 12px);}
+.film::before{top:3px;} .film::after{bottom:3px;}
+.strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.strip::-webkit-scrollbar{display:none;}
+.strip .tile{flex:0 0 auto;width:auto;height:64px;scroll-snap-align:center;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s;}
+.strip .tile img{height:100%;width:auto;}
+.strip .tile.on{opacity:1;border-color:var(--mag);box-shadow:0 0 0 1px var(--mag);}
+.strip .tile:hover{opacity:.9;}
 .gal-note{font-size:16px;color:var(--phos-dim);margin:4px 0 0;}
 
 /* VIDEO */
@@ -371,10 +402,11 @@ details p{margin:0 0 10px;}
 .lb .count{position:absolute;top:18px;left:14px;font-family:'Press Start 2P',monospace;font-size:9px;color:var(--phos);}
 
 @media (min-width:620px){
+  .strip .tile{height:84px;}
+  .stage .nav{width:50px;height:50px;}
   .next{grid-template-columns:260px 1fr;}
   .editions{grid-template-columns:repeat(3,minmax(0,1fr));}
   .posters{grid-template-columns:repeat(4,minmax(0,1fr));}
-  .grid{columns:3 180px;}
   .band{grid-template-columns:repeat(3,minmax(0,1fr));}
   .band .tile:first-child{grid-column:span 2;grid-row:span 2;}
   .band .tile:first-child img{aspect-ratio:auto;height:100%;}
@@ -382,7 +414,6 @@ details p{margin:0 0 10px;}
   .btn-row{grid-template-columns:1fr 1fr;}
   .hero-over{padding:90px 24px 20px;}
 }
-@media (min-width:900px){ .grid{columns:4 180px;} }
 @media (max-width:480px){
   body{padding:8px 6px 24px;}
   .shell{padding:8px;border-radius:var(--r-md);}
@@ -508,7 +539,7 @@ details p{margin:0 0 10px;}
         <button type="button" role="tab" id="tab-2026" aria-controls="g-2026" aria-selected="true">2026 &middot; 2ND</button>
         <button type="button" role="tab" id="tab-2025" aria-controls="g-2025" aria-selected="false">2025 &middot; 1ST</button>
       </div>
-      <div class="grid" id="g-2026" role="tabpanel" aria-labelledby="tab-2026">
+      <div class="reel" id="g-2026" role="tabpanel" aria-labelledby="tab-2026"><div class="film"><div class="strip">
         <button type="button" class="tile" data-lb="2026" data-full="img/2026-48" data-cap="A packed floor in front of the stage · 2nd edition, 14 Feb 2026"><picture><source type="image/webp" srcset="img/2026-48-t.webp"><img src="img/2026-48-t.jpg" width="520" height="347" loading="lazy" decoding="async" alt="A packed floor in front of the stage, 2nd Grateful Dead Tribute Festival 2026, Guru Bar, Goa"></picture></button>
         <button type="button" class="tile" data-lb="2026" data-full="img/2026-06" data-cap="Guitar in front of the 2nd Annual banner · 2nd edition, 14 Feb 2026"><picture><source type="image/webp" srcset="img/2026-06-t.webp"><img src="img/2026-06-t.jpg" width="402" height="520" loading="lazy" decoding="async" alt="Guitar in front of the 2nd Annual banner, 2nd Grateful Dead Tribute Festival 2026, Guru Bar, Goa"></picture></button>
         <button type="button" class="tile" data-lb="2026" data-full="img/2026-14" data-cap="Long hair, long jams · 2nd edition, 14 Feb 2026"><picture><source type="image/webp" srcset="img/2026-14-t.webp"><img src="img/2026-14-t.jpg" width="347" height="520" loading="lazy" decoding="async" alt="Long hair, long jams, 2nd Grateful Dead Tribute Festival 2026, Guru Bar, Goa"></picture></button>
@@ -533,8 +564,8 @@ details p{margin:0 0 10px;}
         <button type="button" class="tile" data-lb="2026" data-full="img/2026-79" data-cap="Singing the Dead · 2nd edition, 14 Feb 2026"><picture><source type="image/webp" srcset="img/2026-79-t.webp"><img src="img/2026-79-t.jpg" width="347" height="520" loading="lazy" decoding="async" alt="Singing the Dead, 2nd Grateful Dead Tribute Festival 2026, Guru Bar, Goa"></picture></button>
         <button type="button" class="tile" data-lb="2026" data-full="img/2026-22" data-cap="Ouro feni at the bar · 2nd edition, 14 Feb 2026"><picture><source type="image/webp" srcset="img/2026-22-t.webp"><img src="img/2026-22-t.jpg" width="347" height="520" loading="lazy" decoding="async" alt="Ouro feni at the bar, 2nd Grateful Dead Tribute Festival 2026, Guru Bar, Goa"></picture></button>
         <button type="button" class="tile" data-lb="2026" data-full="img/2026-83" data-cap="Ouro at Guru Bar · 2nd edition, 14 Feb 2026"><picture><source type="image/webp" srcset="img/2026-83-t.webp"><img src="img/2026-83-t.jpg" width="347" height="520" loading="lazy" decoding="async" alt="Ouro at Guru Bar, 2nd Grateful Dead Tribute Festival 2026, Guru Bar, Goa"></picture></button>
-      </div>
-      <div class="grid" id="g-2025" role="tabpanel" aria-labelledby="tab-2025" hidden>
+      </div></div></div>
+      <div class="reel" id="g-2025" role="tabpanel" aria-labelledby="tab-2025" hidden><div class="film"><div class="strip">
         <button type="button" class="tile" data-lb="2025" data-full="img/2025-01" data-cap="Full band on the painted-van stage · 1st edition, 20 Apr 2025"><picture><source type="image/webp" srcset="img/2025-01-t.webp"><img src="img/2025-01-t.jpg" width="520" height="347" loading="lazy" decoding="async" alt="Full band on the painted-van stage, Grateful Dead Tribute Festival 2025, Guru Bar, Goa"></picture></button>
         <button type="button" class="tile" data-lb="2025" data-full="img/2025-10" data-cap="The band under the neon palms · 1st edition, 20 Apr 2025"><picture><source type="image/webp" srcset="img/2025-10-t.webp"><img src="img/2025-10-t.jpg" width="520" height="347" loading="lazy" decoding="async" alt="The band under the neon palms, Grateful Dead Tribute Festival 2025, Guru Bar, Goa"></picture></button>
         <button type="button" class="tile" data-lb="2025" data-full="img/2025-46" data-cap="Full line-up with a guest singer · 1st edition, 20 Apr 2025"><picture><source type="image/webp" srcset="img/2025-46-t.webp"><img src="img/2025-46-t.jpg" width="520" height="347" loading="lazy" decoding="async" alt="Full line-up with a guest singer, Grateful Dead Tribute Festival 2025, Guru Bar, Goa"></picture></button>
@@ -553,8 +584,8 @@ details p{margin:0 0 10px;}
         <button type="button" class="tile" data-lb="2025" data-full="img/2025-31" data-cap="Guru Bar from above · 1st edition, 20 Apr 2025"><picture><source type="image/webp" srcset="img/2025-31-t.webp"><img src="img/2025-31-t.jpg" width="520" height="347" loading="lazy" decoding="async" alt="Guru Bar from above, Grateful Dead Tribute Festival 2025, Guru Bar, Goa"></picture></button>
         <button type="button" class="tile" data-lb="2025" data-full="img/2025-32" data-cap="Guitar against the stacks · 1st edition, 20 Apr 2025"><picture><source type="image/webp" srcset="img/2025-32-t.webp"><img src="img/2025-32-t.jpg" width="347" height="520" loading="lazy" decoding="async" alt="Guitar against the stacks, Grateful Dead Tribute Festival 2025, Guru Bar, Goa"></picture></button>
         <button type="button" class="tile" data-lb="2025" data-full="img/2025-38" data-cap="Guitar solo · 1st edition, 20 Apr 2025"><picture><source type="image/webp" srcset="img/2025-38-t.webp"><img src="img/2025-38-t.jpg" width="347" height="520" loading="lazy" decoding="async" alt="Guitar solo, Grateful Dead Tribute Festival 2025, Guru Bar, Goa"></picture></button>
-      </div>
-      <p class="gal-note">Photos: Guru Bar, Goa. Tap any photo to open it big.</p>
+      </div></div></div>
+      <p class="gal-note">Photos: Guru Bar, Goa. Swipe or tap the arrows; tap the big photo to see it full screen.</p>
     </section>
 
     <section id="watch">
@@ -733,6 +764,67 @@ details p{margin:0 0 10px;}
   lb.querySelector('.prev').addEventListener('click', function(){ show(idx - 1); });
   lb.querySelector('.next-b').addEventListener('click', function(){ show(idx + 1); });
   lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+
+  /* projector carousel: one per edition */
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reels = [];
+  document.querySelectorAll('.reel').forEach(function(reel){
+    var tiles = Array.prototype.slice.call(reel.querySelectorAll('.tile')), strip = reel.querySelector('.strip'), cur = 0, timer = null, touched = false, seen = false;
+    var st = document.createElement('div'); st.className = 'stage';
+    st.innerHTML = '<img class="glow" alt="" aria-hidden="true"><button type="button" class="shot" aria-label="Open this photo full screen"><picture><source type="image/webp"><img alt=""></picture></button>' +
+      '<span class="ctr" aria-live="polite"></span><button type="button" class="play"></button>' +
+      '<button type="button" class="nav pv" aria-label="Previous photo">&#9664;</button><button type="button" class="nav nx" aria-label="Next photo">&#9654;</button>' +
+      '<span class="zoom" aria-hidden="true">&#10530;</span><span class="bar"></span>';
+    var cap = document.createElement('p'); cap.className = 'reel-cap';
+    reel.insertBefore(cap, reel.firstChild); reel.insertBefore(st, cap);
+    var glow = st.querySelector('.glow'), pic = st.querySelector('picture'), big = pic.querySelector('img'), srcEl = pic.querySelector('source'),
+        ctr = st.querySelector('.ctr'), play = st.querySelector('.play'), DUR = 4500;
+    function load(i){ var t = tiles[i]; return t.getAttribute('data-full'); }
+    function go(i, user){
+      cur = (i + tiles.length) % tiles.length;
+      var t = tiles[cur], f = load(cur);
+      st.classList.add('fade');
+      var pre = new Image();
+      pre.onload = pre.onerror = function(){
+        srcEl.srcset = f + '.webp'; big.src = f + '.jpg'; big.alt = t.querySelector('img').alt;
+        glow.src = t.querySelector('img').currentSrc || t.querySelector('img').src;
+        st.classList.remove('fade');
+        if(!calm){ st.classList.remove('kb'); void st.offsetWidth; st.classList.add('kb'); }
+      };
+      pre.src = f + '.jpg';
+      var nx = tiles[(cur + 1) % tiles.length]; (new Image()).src = nx.getAttribute('data-full') + '.jpg';
+      cap.textContent = t.getAttribute('data-cap') || '';
+      ctr.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(tiles.length).padStart(2, '0');
+      tiles.forEach(function(x, n){ x.classList.toggle('on', n === cur); x.setAttribute('aria-current', n === cur ? 'true' : 'false'); });
+      strip.scrollTo({left: t.offsetLeft - strip.clientWidth / 2 + t.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth'});
+      if(user){ touched = true; stop(); }
+      else if(timer){ restartBar(); }
+    }
+    function restartBar(){ st.classList.remove('run'); void st.offsetWidth; st.classList.add('run'); }
+    function start(){ if(timer || calm) return; st.style.setProperty('--dur', DUR + 'ms'); restartBar();
+      timer = setInterval(function(){ go(cur + 1); }, DUR); play.textContent = '❚❚ PAUSE'; }
+    function stop(){ clearInterval(timer); timer = null; st.classList.remove('run'); play.textContent = '▶ SLIDESHOW'; }
+    play.addEventListener('click', function(){ if(timer){ touched = true; stop(); } else { touched = false; calm = false; start(); } mapTrack('dead_gallery_play', {on: !!timer}); });
+    st.querySelector('.pv').addEventListener('click', function(){ go(cur - 1, true); });
+    st.querySelector('.nx').addEventListener('click', function(){ go(cur + 1, true); });
+    st.querySelector('.shot').addEventListener('click', function(){ stop(); touched = true; open(tiles[cur]); });
+    strip.addEventListener('click', function(e){ var t = e.target.closest('.tile'); if(!t) return; e.stopPropagation(); go(tiles.indexOf(t), true); });
+    var x0 = null, y0 = 0;
+    st.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+    st.addEventListener('touchend', function(e){ if(x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){ go(cur + (dx < 0 ? 1 : -1), true); } });
+    st.addEventListener('keydown', function(e){ if(e.key === 'ArrowLeft'){ go(cur - 1, true); e.preventDefault(); } else if(e.key === 'ArrowRight'){ go(cur + 1, true); e.preventDefault(); } });
+    stop();
+    var r = {reel: reel, wake: function(){ if(!seen){ seen = true; go(cur); } if(!touched && !reel.hidden) start(); }, sleep: stop};
+    reels.push(r);
+  });
+  if('IntersectionObserver' in window){
+    var gal = document.getElementById('gallery'), inView = false;
+    new IntersectionObserver(function(en){ inView = en[0].isIntersecting;
+      reels.forEach(function(r){ if(inView && !r.reel.hidden) r.wake(); else r.sleep(); }); }, {rootMargin: '200px 0px'}).observe(gal);
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ reels.forEach(function(r){ if(!r.reel.hidden && inView) r.wake(); else r.sleep(); }); }); });
+    document.querySelectorAll('a[data-year]').forEach(function(a){ a.addEventListener('click', function(){ setTimeout(function(){ reels.forEach(function(r){ if(!r.reel.hidden) r.wake(); else r.sleep(); }); }, 50); }); });
+  } else { reels.forEach(function(r){ r.wake(); }); }
   document.addEventListener('keydown', function(e){
     if(!lb.classList.contains('on')) return;
     if(e.key === 'Escape') close();
