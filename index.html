@@ -799,32 +799,14 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
       ]
     },
     {
-      "@type": "MusicEvent",
+      "@type": "Service",
       "name": "Grateful Dead Tribute Festival",
-      "url": "https://movingartsprogram.com/#page-dead",
-      "description": "India's premier Grateful Dead tribute festival, held every February 14th in Goa at Guru Bar. Live open-jam performances from Space & Co. (Pune), Dirty Class (Delhi), and Goan guitarist Elvis Lobo, celebrating the Dead's music and legacy.",
-      "image": "https://movingartsprogram.com/dead-tribute-poster.jpg",
-      "startDate": "2027-02-14T18:00:00+05:30",
-      "endDate": "2027-02-15T01:00:00+05:30",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "location": { "@type": "Place", "name": "Guru Bar",
-        "address": { "@type": "PostalAddress", "streetAddress": "H.no. 721, St Anthony Prais Waddo",
-          "addressLocality": "Anjuna", "addressRegion": "Goa", "postalCode": "403509", "addressCountry": "IN" } },
-      "organizer": { "@id": "https://movingartsprogram.com/#organization" },
-      "performer": [
-        { "@type": "MusicGroup", "name": "Space & Co." },
-        { "@type": "MusicGroup", "name": "Dirty Class" },
-        { "@id": "https://movingartsprogram.com/#elvis-lobo" }
-      ],
-      "offers": {
-        "@type": "Offer",
-        "price": 500,
-        "priceCurrency": "INR",
-        "availability": "https://schema.org/InStock",
-        "validFrom": "2026-07-28T00:00:00+05:30",
-        "url": "https://movingartsprogram.com/#page-dead"
-      }
+      "serviceType": "Annual live music festival",
+      "url": "https://movingartsprogram.com/grateful-dead/",
+      "description": "India's first and only Grateful Dead tribute festival, at Guru Bar, Anjuna, Goa: open jams celebrating the Dead's music and spirit. Editions in April 2025 and February 2026; the 3rd comes in 2027, dates to be announced.",
+      "image": "https://movingartsprogram.com/grateful-dead/img/poster-2026.jpg",
+      "provider": { "@id": "https://movingartsprogram.com/#organization" },
+      "areaServed": { "@type": "Place", "name": "Goa, India" }
     },
     {
       "@type": "Service",
@@ -990,7 +972,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
 
       <div class="wa-book-row wa-duo-row">
         <a class="wa-toggle wa-feni-btn" href="/the-feni-trail/" title="The Feni Trail — a private weekend, only on invite"><span class="feni-top">A FARM EXPERIENCE</span><span class="feni-name">THE FENI TRAIL</span><span class="feni-sub">only on invite</span></a>
-        <a class="wa-toggle wa-feni-btn wa-dead-btn" href="/grateful-dead/" title="Grateful Dead Tribute Festival — India's first, every 14 February in Goa"><span class="dead-icon" aria-hidden="true"><svg viewBox="0 0 64 26" width="58" height="24"><g fill="#e0284f"><path d="M9 6c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z"/><path d="M55 6c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z"/></g><g fill="none" stroke="#8a0f2c" stroke-width="1.1" stroke-linecap="round"><path d="M9 8.2c-1.6 0-2.8 1.2-2.8 2.8M9 8.2c1.6 0 2.8 1.2 2.8 2.8M7.6 11.4c.4 1 1.8 1 2.4.2"/><path d="M55 8.2c-1.6 0-2.8 1.2-2.8 2.8M55 8.2c1.6 0 2.8 1.2 2.8 2.8M53.6 11.4c.4 1 1.8 1 2.4.2"/></g><g fill="none" stroke="#3fae3f" stroke-width="1.6" stroke-linecap="round"><path d="M9 16v8M9 20l3-2"/><path d="M55 16v8M55 20l-3-2"/></g><path fill="#f4efe4" d="M32 1C25.4 1 20.5 5.6 20.5 11.6c0 3.4 1.6 6 4 7.6v3.2c0 1.2 1 2.1 2.1 2.1h10.8c1.2 0 2.1-1 2.1-2.1v-3.2c2.4-1.6 4-4.2 4-7.6C43.5 5.6 38.6 1 32 1z"/><g fill="#14141a"><ellipse cx="27.4" cy="12.2" rx="3.3" ry="3.6"/><ellipse cx="36.6" cy="12.2" rx="3.3" ry="3.6"/><path d="M32 15.6l-1.8 3h3.6z"/><rect x="27.6" y="20.6" width="1.3" height="3" rx=".5"/><rect x="30.1" y="20.6" width="1.3" height="3" rx=".5"/><rect x="32.6" y="20.6" width="1.3" height="3" rx=".5"/><rect x="35.1" y="20.6" width="1.3" height="3" rx=".5"/></g><path fill="#2f6bff" d="M33.6 2.2l-3.4 5.2h2.6l-2.2 4.4 4.6-5.6h-2.6z" opacity=".9"/></svg></span><span class="feni-name">GRATEFUL DEAD</span><span class="feni-sub">tribute festival</span></a>
+        <a class="wa-toggle wa-feni-btn wa-dead-btn" href="/grateful-dead/" title="Grateful Dead Tribute Festival — India's first and only, in Goa"><span class="dead-icon" aria-hidden="true"><svg viewBox="0 0 64 26" width="58" height="24"><g fill="#e0284f"><path d="M9 6c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z"/><path d="M55 6c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z"/></g><g fill="none" stroke="#8a0f2c" stroke-width="1.1" stroke-linecap="round"><path d="M9 8.2c-1.6 0-2.8 1.2-2.8 2.8M9 8.2c1.6 0 2.8 1.2 2.8 2.8M7.6 11.4c.4 1 1.8 1 2.4.2"/><path d="M55 8.2c-1.6 0-2.8 1.2-2.8 2.8M55 8.2c1.6 0 2.8 1.2 2.8 2.8M53.6 11.4c.4 1 1.8 1 2.4.2"/></g><g fill="none" stroke="#3fae3f" stroke-width="1.6" stroke-linecap="round"><path d="M9 16v8M9 20l3-2"/><path d="M55 16v8M55 20l-3-2"/></g><path fill="#f4efe4" d="M32 1C25.4 1 20.5 5.6 20.5 11.6c0 3.4 1.6 6 4 7.6v3.2c0 1.2 1 2.1 2.1 2.1h10.8c1.2 0 2.1-1 2.1-2.1v-3.2c2.4-1.6 4-4.2 4-7.6C43.5 5.6 38.6 1 32 1z"/><g fill="#14141a"><ellipse cx="27.4" cy="12.2" rx="3.3" ry="3.6"/><ellipse cx="36.6" cy="12.2" rx="3.3" ry="3.6"/><path d="M32 15.6l-1.8 3h3.6z"/><rect x="27.6" y="20.6" width="1.3" height="3" rx=".5"/><rect x="30.1" y="20.6" width="1.3" height="3" rx=".5"/><rect x="32.6" y="20.6" width="1.3" height="3" rx=".5"/><rect x="35.1" y="20.6" width="1.3" height="3" rx=".5"/></g><path fill="#2f6bff" d="M33.6 2.2l-3.4 5.2h2.6l-2.2 4.4 4.6-5.6h-2.6z" opacity=".9"/></svg></span><span class="feni-name">GRATEFUL DEAD</span><span class="feni-sub">tribute festival</span></a>
       </div>
     </div>
   </div>
@@ -1064,12 +1046,12 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
 
       <div class="page" id="page-dead">
         <h2 class="page-title">GRATEFUL DEAD TRIBUTE FESTIVAL</h2>
-        <p class="page-kicker">Every February 14th, Goa.</p>
-        <figure class="poster"><img src="dead-tribute-poster.jpg" alt="Grateful Dead Tribute Festival — poster" loading="lazy"><figcaption>TAP TO ZOOM</figcaption></figure>
+        <p class="page-kicker">India&#39;s first &amp; only. Goa.</p>
+        <figure class="poster"><img src="/grateful-dead/img/poster-2026.jpg" width="675" height="1200" alt="Grateful Dead Tribute Festival — 2026 poster, Our love will not fade away" loading="lazy"><figcaption>TAP TO ZOOM</figcaption></figure>
         <h3>NOBODY ELSE WAS DOING IT</h3>
         <p>India had no dedicated celebration for the Grateful Dead — the most iconic band in rock history. MAP changed that by launching India's premier Grateful Dead tribute festival.</p>
         <h3>THE FESTIVAL &amp; SPIRIT</h3>
-        <p>Every February 14th in Goa, Deadheads gather to celebrate the life and music of the Dead. With the 2025 and 2026 editions complete, the ritual is established. This is not a museum tribute, but a living continuation of their legacy.</p>
+        <p>Every year in Goa, Deadheads gather to celebrate the life and music of the Dead. With the 2025 and 2026 editions complete, the ritual is established; the 3rd edition comes in 2027, dates to be announced. This is not a museum tribute, but a living continuation of their legacy.</p>
         <h3>WHO TAKES THE STAGE</h3>
         <p>Performers include Pune's Space &amp; Co., Delhi's Dirty Class, and Goa's own Elvis Lobo, anchoring the stage with live, open jam culture.</p>
         <p><a class="page-more" href="/grateful-dead/" onclick="mapTrack('dead_page_click',{from:'home_section'})">Photos, posters &amp; Dead trivia &rarr;</a></p>
