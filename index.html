@@ -406,6 +406,11 @@ input[type=range].wa-vol::-moz-range-thumb{
 .wa-toggle.wa-dead-btn{background:linear-gradient(180deg,#5a2a3e 0%,#2a1622 100%);animation-name:wa-rose-glow;gap:2px;}
 .wa-dead-btn .dead-icon{display:block;line-height:0;height:18px;margin-top:-3px;}
 .wa-dead-btn .dead-icon svg{height:18px;width:auto;filter:drop-shadow(0 0 4px rgba(224,40,79,.7));}
+.dead-cta,.dead-cta:visited{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 0 16px;padding:12px 14px;border-radius:999px;text-decoration:none;
+  text-align:center;background:linear-gradient(180deg,#5a2a3e 0%,#2a1622 100%);border:1px solid rgba(255,47,176,.55);box-shadow:0 0 14px rgba(224,40,79,.35);}
+.dead-cta-big{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.5;color:#fff;letter-spacing:.04em;}
+.dead-cta-sub{font-size:13px;color:var(--vu);}
+.dead-cta:hover,.dead-cta:focus-visible{box-shadow:0 0 22px rgba(255,47,176,.6);}
 .wa-dead-btn .feni-sub{color:var(--vu);text-shadow:0 0 6px rgba(255,225,53,.75);}
 @keyframes wa-rose-glow{
   0%,100%{text-shadow:0 0 10px rgba(255,120,150,.9);
@@ -733,8 +738,9 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
        date/venue/lineup. Google's Event rich result requires a
        startDate; marking up a "series" with no date just gets
        flagged as broken (see: Search Console, July 2026).
-       Grateful Dead Tribute Festival is the one series with a
-       fixed annual date, so it's the one full MusicEvent below.
+       (Dec 2026: the Grateful Dead festival's 3rd-edition date is
+       not announced, so it is a Service too; its full page is
+       /grateful-dead/. Add a MusicEvent once a date is locked.)
      Block 3: Service — for the other five series, which run on
        availability (monthly / quarterly / 2x-yr) with no locked
        date yet. Kept as Service, not Event, so they still tell
@@ -1047,9 +1053,10 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
       <div class="page" id="page-dead">
         <h2 class="page-title">GRATEFUL DEAD TRIBUTE FESTIVAL</h2>
         <p class="page-kicker">India&#39;s first &amp; only. Goa.</p>
+        <a class="dead-cta" href="/grateful-dead/" onclick="mapTrack('dead_page_click',{from:'home_section_top'})"><span class="dead-cta-big">&#127801; THE FULL FESTIVAL PAGE &#128128;</span><span class="dead-cta-sub">photos &middot; posters &middot; trivia &middot; 3rd edition news &rarr;</span></a>
         <figure class="poster"><img src="/grateful-dead/img/poster-2026.jpg" width="675" height="1200" alt="Grateful Dead Tribute Festival — 2026 poster, Our love will not fade away" loading="lazy"><figcaption>TAP TO ZOOM</figcaption></figure>
         <h3>NOBODY ELSE WAS DOING IT</h3>
-        <p>India had no dedicated celebration for the Grateful Dead — the most iconic band in rock history. MAP changed that by launching India's premier Grateful Dead tribute festival.</p>
+        <p>India had no dedicated celebration for the Grateful Dead — the most iconic band in rock history. MAP changed that by launching India's first and only Grateful Dead tribute festival, with Guru Bar's Musica Live.</p>
         <h3>THE FESTIVAL &amp; SPIRIT</h3>
         <p>Every year in Goa, Deadheads gather to celebrate the life and music of the Dead. With the 2025 and 2026 editions complete, the ritual is established; the 3rd edition comes in 2027, dates to be announced. This is not a museum tribute, but a living continuation of their legacy.</p>
         <h3>WHO TAKES THE STAGE</h3>
@@ -1195,7 +1202,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
   <div class="wa-playlist" id="siteNavPlaylist">
     <div class="wa-pl-title">OUR PROGRAMS</div>
     <ul class="wa-pl-list" id="waPlaylist">
-      <li data-page="dead" tabindex="0"><span class="pl-name">01. Grateful Dead Tribute Festival</span><span class="pl-dur">FEB 14</span></li>
+      <li data-page="dead" tabindex="0"><span class="pl-name">01. Grateful Dead Tribute</span><span class="pl-dur">YEARLY</span></li>
       <li data-page="classics" tabindex="0"><span class="pl-name">02. The Classics</span><span class="pl-dur">MONTHLY</span></li>
       <li data-page="unaccompanied" tabindex="0"><span class="pl-name">03. Unaccompanied</span><span class="pl-dur">2×/MO</span></li>
       <li data-page="rock" tabindex="0"><span class="pl-name">04. Rock Revival - 3 Bands 1 hour each</span><span class="pl-dur">QTRLY</span></li>
