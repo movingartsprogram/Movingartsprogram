@@ -1,4 +1,4 @@
-/* ═══════════════════════════════════════════════════════════════════
+/* DEADHEAD-WALL-v2-1 (if you can find this word, you pasted the right version) ═════════════════════════════════════════════════════════════════════
    DEADHEAD WALL — backend for the community wall on /grateful-dead/
    Version 2 (6 Dec 2026): approval first, email alerts, music links,
    bad-word filter, flood brake.
