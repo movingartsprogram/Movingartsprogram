@@ -185,6 +185,22 @@ body{margin:0;padding:18px 12px 40px;background:#0d0d12;font-family:'VT323',mono
 img{max-width:100%;}
 .shell{max-width:980px;margin:0 auto;background:linear-gradient(180deg,var(--ch-hi),var(--ch),var(--ch-lo));
   border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--clay-drop),var(--clay-face);padding:16px;}
+/* Tie-dye all around (owner, 7 Dec 2026): a slowly turning dye spiral behind the page, seen in the margins,
+   and a tie-dye rim on the player shell. The page itself keeps its dark panels, so text reads the same. */
+body{position:relative;isolation:isolate;overflow-x:clip;}
+body::before{content:"";position:fixed;left:50%;top:50%;width:max(260vmax,1400px);aspect-ratio:1;z-index:-2;pointer-events:none;
+  transform:translate(-50%,-50%);
+  background:
+    repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.16) 0 3px,rgba(255,255,255,0) 6px 22px),
+    conic-gradient(from 0deg at 50% 50%,#ff2fb0,#ff6a00,#ffe135,#7CFC00,#00c8ff,#2f6bff,#9b30ff,#ff2fb0,#ff6a00,#ffe135,#7CFC00,#00c8ff,#2f6bff,#9b30ff,#ff2fb0,#ff6a00,#ffe135,#7CFC00,#00c8ff,#2f6bff,#9b30ff,#ff2fb0);
+  animation:dye-spin 90s linear infinite;}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%,rgba(10,8,14,.35),rgba(10,8,14,.6));}
+@keyframes dye-spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.shell{border:3px solid transparent;
+  background:linear-gradient(180deg,var(--ch-hi),var(--ch),var(--ch-lo)) padding-box,
+    conic-gradient(from 210deg,#ff2fb0,#ff6a00,#ffe135,#7CFC00,#00c8ff,#2f6bff,#9b30ff,#ff2fb0) border-box;
+  box-shadow:var(--clay-drop),var(--clay-face),0 0 26px rgba(255,47,176,.35);}
 .titlebar{display:flex;align-items:center;justify-content:space-between;gap:10px;
   background:linear-gradient(180deg,#1a1a22,#0f0f16);border:1px solid var(--line);border-radius:var(--r-md);
   padding:10px 14px;margin-bottom:14px;box-shadow:var(--clay-in);}
