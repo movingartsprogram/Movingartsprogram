@@ -1,0 +1,7 @@
+# This repository is PUBLIC: everything in it can be read by anyone.
+# Working notes are kept in a private repository, never here.
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+*.notes.md
+notes/
