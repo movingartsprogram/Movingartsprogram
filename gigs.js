@@ -160,6 +160,19 @@ window.MAP_GIGS = [
     lowPrice: 399, highPrice: 800, onSale: "2026-12-16",
     images: ["/gigs/img/rock-revival.jpg"],
     info: "/rock-revival/"
+  },
+  {
+    id: "the-feni-trail-3",
+    name: "The Feni Trail",
+    date: "2027-02-06", time: "",
+    venue: "Dudhsagar Plantation", area: "South Goa", board: "Dudhsagar",
+    who: "3rd edition",
+    lineup: [],
+    blurb: "The third edition of our invite-only farm experience at Dudhsagar Plantation, with Ouro cashew feni: Saturday 6 and Sunday 7 February. A selected few. One farm.",
+    tickets: "invite",
+    type: "Event",
+    images: ["/gigs/img/the-feni-trail.jpg"],
+    info: "/the-feni-trail/", infoLabel: "ABOUT THE FENI TRAIL"
   }
 ];
 
