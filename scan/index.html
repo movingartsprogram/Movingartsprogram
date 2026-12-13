@@ -169,10 +169,10 @@ button.block{display:block;width:100%;margin-top:10px;}
         <label>CASH SALE AT THE GATE</label>
         <div class="small" id="gsPrice">—</div>
         <div class="row" style="margin-top:8px">
-          <input id="gsName" type="text" autocomplete="off" placeholder="Name (optional)">
-          <select id="gsQty" style="flex:0 0 96px"></select>
+          <input id="gsName" aria-label="Name" type="text" autocomplete="off" placeholder="Name (optional)">
+          <select id="gsQty" aria-label="Number of people" style="flex:0 0 96px"></select>
         </div>
-        <input id="gsMobile" type="tel" inputmode="numeric" autocomplete="off" placeholder="Mobile (optional)" style="margin-top:8px">
+        <input id="gsMobile" aria-label="Mobile number" type="tel" inputmode="numeric" autocomplete="off" placeholder="Mobile (optional)" style="margin-top:8px">
         <p class="err" id="gsErr"></p>
         <button class="pink block" id="gsBtn" type="button">CASH RECEIVED — ADMIT</button>
         <p class="small">Collect the amount shown first. Every person is admitted straight away — put on the wristbands.</p>

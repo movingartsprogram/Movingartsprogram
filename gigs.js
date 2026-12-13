@@ -64,39 +64,6 @@ window.MAP_GIGS = [
     images: ["/gigs/img/roll-heads.jpg"]
   },
   {
-    id: "bombay-rock-xchange-anjuna",
-    name: "Bombay Rock Xchange",
-    date: "2026-11-21", time: "",
-    venue: "Saltamontes", area: "Anjuna",
-    who: "Ravi Iyer & Luke Kenny",
-    lineup: [{name: "Ravi Iyer", role: "guitar"}, {name: "Luke Kenny", role: "vocals"}],
-    blurb: "Bombay Rock Xchange featuring Ravi Iyer and Luke Kenny, for the first time in Goa. Classic rock and Bollywood.",
-    tickets: "gate",
-    price: "₹500 at the gate",
-    lowPrice: 500, highPrice: 500,
-    star: true,
-    images: ["/gigs/img/bombay-rock-xchange.jpg"],
-    info: "/bombay-rock-xchange/"
-  },
-  {
-    id: "bombay-rock-xchange",
-    name: "Bombay Rock Xchange",
-    date: "2026-11-22", time: "19:30",
-    venue: "Domingos Gazebo", area: "Varca", board: "Varca",
-    who: "Luke Kenny & band",
-    lineup: [{name: "Luke Kenny", role: "vocals"}, {name: "Ravi Iyer", role: "guitar"},
-             {name: "Saket Rao", role: "drums"}, {name: "Tejal Varadkar", role: "bass"},
-             {name: "Kamikaze", role: "opening"}, {name: "Cream π", role: "opening"},
-             {name: "Zahaan", role: "drum solo"}],
-    blurb: "Classic rock and Bollywood on their first Goa tour. The biggest gig of the year. Kamikaze, Cream π and Zahaan open the night.",
-    tickets: "online",
-    price: "₹799 online till 21 Nov · ₹1000 from 22 Nov (online & gate)",
-    lowPrice: 799, highPrice: 1000, onSale: "2026-10-23",
-    star: true,
-    images: ["/gigs/img/bombay-rock-xchange.jpg"],
-    info: "/bombay-rock-xchange/"
-  },
-  {
     id: "bikers-night",
     name: "Bikers Night 2026: Let There Be Guitar",
     date: "2026-11-27", time: "20:00", end: "23:00",
@@ -150,7 +117,7 @@ window.MAP_GIGS = [
   {
     id: "rock-revival-5",
     name: "5th Rock Revival",
-    date: "2027-01-16", time: "19:00",
+    date: "2027-01-16", time: "19:00", end: "23:00",
     venue: "Domingos Gazebo", area: "Varca", board: "Varca",
     who: "W. Express Highway",
     lineup: [{name: "Western Express Highway", role: "headliner"}, {name: "Cream π", role: "band"}],
@@ -164,7 +131,7 @@ window.MAP_GIGS = [
   {
     id: "the-feni-trail-3",
     name: "The Feni Trail",
-    date: "2027-02-06", time: "",
+    date: "2027-02-06", time: "", endDay: "2027-02-07",
     venue: "Dudhsagar Plantation", area: "South Goa", board: "Dudhsagar",
     who: "3rd edition",
     lineup: [],

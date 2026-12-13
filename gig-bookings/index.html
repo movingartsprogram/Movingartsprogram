@@ -14,22 +14,29 @@
 <meta property="og:url" content="https://movingartsprogram.com/gig-bookings/">
 <meta property="og:site_name" content="Moving Arts Program">
 <!-- Share preview: UPDATE THE TITLE, DESCRIPTIONS AND IMAGE ALT ABOVE AND BELOW WITH EACH NEW GIG -->
-<meta property="og:image" content="https://movingartsprogram.com/gig-bookings/current-event-poster.jpg?v=29">
-<meta property="og:image:width" content="900">
-<meta property="og:image:height" content="1125">
-<meta property="og:image:alt" content="5th Rock Revival line-up: headliner Western Express Highway, two more bands to be announced">
+<!-- Share image for the current gig (5th Rock Revival). For the next gig, point this back at current-event-poster.jpg?v=N or a new wide 1200x630 image. -->
+<meta property="og:image" content="https://movingartsprogram.com/rock-revival/og-rock-revival.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="5th Rock Revival, Saturday 16 January 2027, 7 PM: Western Express Highway, Cream π and one more band, Domingos Gazebo, Varca, South Goa">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="5th Rock Revival — Western Express Highway · Sat 16 Jan · Varca">
 <meta name="twitter:description" content="Classic rock with Western Express Highway, Cream π + 1 more band. Sat 16 Jan, 7 PM, Domingos Gazebo, Varca. Early bird ₹399 from 16 Dec.">
-<meta name="twitter:image" content="https://movingartsprogram.com/gig-bookings/current-event-poster.jpg?v=29">
+<meta name="twitter:image" content="https://movingartsprogram.com/rock-revival/og-rock-revival.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a1f0a'/%3E%3Cpath d='M5 3.5v9l7-4.5z' fill='%237CFC00'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preload" href="/fonts/pressstart2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts served from this site (was Google Fonts) */
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pressstart2p-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pressstart2p-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/vt323-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/vt323-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <style>
 /* ============================================================
    MAP GIG BOOKINGS — same clay-fluffy skin as the main site.
@@ -264,7 +271,7 @@ input::placeholder,textarea::placeholder{color:#2c6a2c;}
 .mg-body p{font-family:'VT323',monospace;font-size:16px;line-height:1.2;color:#d8e8d8;margin:0 0 5px;}
 .mg-body strong{color:var(--phos);font-weight:normal;}
 .mg-body .mg-when{color:var(--phos);}
-.mg-count{display:inline-block;font-size:13px;color:#fff;background:var(--mag);border-radius:var(--r-pill);padding:0 6px;margin-left:4px;
+.mg-count{display:inline-block;font-size:13px;color:#fff;background:#d4008a;border-radius:var(--r-pill);padding:0 6px;margin-left:4px;
   box-shadow:0 0 6px rgba(255,47,176,.6);}
 .mg-body .mg-pink{color:var(--mag);}
 .mg-body .mg-gate{font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.6;color:var(--vu);margin-top:6px;}
@@ -553,7 +560,7 @@ body.ticket-mode #tierNote,body.ticket-mode .poster-wrap{display:none !important
   "name": "5th Rock Revival",
   "description": "Classic rock in South Goa: three bands, one hour each. Western Express Highway, Cream π and one more band. Presented by Moving Arts Program at Domingos Gazebo, Varca.",
   "image": ["https://movingartsprogram.com/gig-bookings/current-event-poster.jpg?v=29"],
-  "startDate": "2027-01-16T19:00:00+05:30",
+  "startDate": "2027-01-16T19:00:00+05:30", "endDate": "2027-01-16T23:00:00+05:30",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "location": {
@@ -940,7 +947,7 @@ var FREE_ON = (function(){
           </div>
           <div class="form-field">
             <label for="fdProof">BOOKING REFERENCE <span class="opt">(OR EMAIL, OR UPI TRANSACTION ID)</span></label>
-            <input type="text" id="fdProof" autocomplete="off" autocapitalize="characters" placeholder="e.g. BRX-K7M2 or 412345678901" maxlength="100">
+            <input type="text" id="fdProof" autocomplete="off" autocapitalize="characters" placeholder="e.g. MAP-K7M2 or 412345678901" maxlength="100">
           </div>
           <p class="err" id="findErr"></p>
           <button type="button" class="cta cta-block cta-gold" id="findBtn">FIND MY TICKETS</button>
