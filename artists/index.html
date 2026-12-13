@@ -594,7 +594,10 @@ var MAP_WA = "919849690077";
       var m = label.match(/^(\S+) (.*)$/);
       if(m && /[^\x00-\x7F]/.test(m[1])){ var ic = el("span", "ic", m[1]); ic.setAttribute("aria-hidden", "true"); x.appendChild(ic); x.appendChild(document.createTextNode(m[2])); }
       else x.textContent = label;
-      if(newTab){ x.target = "_blank"; x.rel = "noopener noreferrer"; }
+      /* On phones, WhatsApp links open in the same tab: in-app browsers (WhatsApp, Instagram, Gmail)
+         and some phone browsers block new tabs, and the same tab hands over to the WhatsApp app reliably. */
+      var waOnPhone = /^https:\/\/wa\.me\//.test(href) && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if(newTab && !waOnPhone){ x.target = "_blank"; x.rel = "noopener noreferrer"; }
       x.addEventListener("click", function(e){ if(DEMO && href === "#"){ e.preventDefault(); alert("Preview: this button works once real artists are listed."); } mapTrack(ev, {artist:a.slug}); });
       acts.appendChild(x);
     }
