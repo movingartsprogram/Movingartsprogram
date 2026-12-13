@@ -1,0 +1,205 @@
+/* =====================================================================
+   MAP ARTISTS CORNER: the back end for /artists/ and /artists/join/.
+
+   It is its OWN Google Sheet + script. It never touches the gig booking
+   Sheet or script.
+
+   ONE-TIME SET-UP (laptop, signed in as movingartsp@gmail.com):
+   1. Make a new blank Google Sheet. Name it "MAP Artists Corner".
+   2. In that Sheet: Extensions -> Apps Script. Delete what's there,
+      paste this whole file, press Save.
+   3. Top bar: choose "setup", press Run, allow access.
+      It makes the "Artists" tab and a Drive folder for the uploads.
+   4. Deploy -> New deployment -> type "Web app".
+      Execute as: Me.  Who has access: Anyone.  Deploy.
+      Copy the Web app URL (ends in /exec) and send it to Claude.
+   After changing this script later: Deploy -> Manage deployments ->
+   pencil -> Version: New version -> Deploy (the URL stays the same).
+
+   DAILY USE:
+   - New sign-ups arrive as rows with Approved = "Pending" and you get
+     an email.
+   - Check the row (open the photo and EPK links). To publish it, set
+     Approved to "Yes". To refuse, set "No". Only "Yes" rows show.
+   - Set "Played at MAP" to "Yes" for bands that have played a MAP gig.
+     They get a badge.
+   - The website picks up changes within 5 minutes. To show them at
+     once: menu "Artists Corner" -> "Update website now".
+   - To take a band down, set Approved to "No".
+   ===================================================================== */
+
+var TAB = "Artists";
+var HEADERS = ["Submitted", "Approved", "Played at MAP", "Band", "Slug", "Based in", "Genre",
+  "Contact name", "Phone", "Instagram", "YouTube 1", "YouTube 2", "YouTube 3", "About",
+  "Photo", "EPK file", "EPK link", "Email", "Consent", "ID"];
+var MAX_EPK_BYTES = 10 * 1024 * 1024;     // 10 MB
+var MAX_PHOTO_BYTES = 2 * 1024 * 1024;    // the page shrinks photos before sending
+var MAX_PER_DAY = 40;                     // spam brake
+var GENRES = ["Rock", "Classic Rock", "Metal", "Blues", "Jazz", "Funk / Soul", "Folk", "Indie",
+  "Pop", "Bollywood", "Electronic / DJ", "World / Fusion", "Classical", "Acoustic / Singer-songwriter",
+  "Hip-hop", "Other"];
+
+/* ---------- one-time set-up ---------- */
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(TAB) || ss.insertSheet(TAB);
+  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
+  sh.setFrozenRows(1);
+  var yn = SpreadsheetApp.newDataValidation().requireValueInList(["Pending", "Yes", "No"], true).build();
+  sh.getRange(2, 2, 999, 1).setDataValidation(yn);
+  var played = SpreadsheetApp.newDataValidation().requireValueInList(["Yes", "No"], true).build();
+  sh.getRange(2, 3, 999, 1).setDataValidation(played);
+  var first = ss.getSheets()[0];
+  if (first.getName() !== TAB && first.getLastRow() === 0) ss.deleteSheet(first);
+
+  var props = PropertiesService.getScriptProperties();
+  if (!props.getProperty("FOLDER_ID")) {
+    var folder = DriveApp.createFolder("MAP Artists Corner uploads");
+    props.setProperty("FOLDER_ID", folder.getId());
+  }
+  Logger.log("Done. Now Deploy -> New deployment -> Web app.");
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu("Artists Corner")
+    .addItem("Update website now", "clearCache")
+    .addToUi();
+}
+
+function clearCache() {
+  CacheService.getScriptCache().remove("list_v1");
+  try { SpreadsheetApp.getActiveSpreadsheet().toast("Website will show the changes now."); } catch (e) {}
+}
+
+/* ---------- the website asks for the approved list ---------- */
+function doGet(e) {
+  var action = (e && e.parameter && e.parameter.action) || "list";
+  if (action !== "list") return json_({ ok: false, error: "unknown action" });
+  var cache = CacheService.getScriptCache();
+  var hit = cache.get("list_v1");
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB);
+  var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, HEADERS.length).getValues() : [];
+  var col = {};
+  HEADERS.forEach(function (h, i) { col[h] = i; });
+  var out = [];
+  rows.forEach(function (r) {
+    if (String(r[col["Approved"]]).trim().toLowerCase() !== "yes") return;
+    var photo = String(r[col["Photo"]] || "");
+    var epk = String(r[col["EPK file"]] || "");
+    out.push({
+      slug: String(r[col["Slug"]]),
+      band: String(r[col["Band"]]),
+      city: String(r[col["Based in"]]),
+      genre: String(r[col["Genre"]]),
+      about: String(r[col["About"]]),
+      contact: String(r[col["Contact name"]]),
+      phone: String(r[col["Phone"]]).replace(/\D/g, ""),
+      instagram: String(r[col["Instagram"]] || ""),
+      videos: [r[col["YouTube 1"]], r[col["YouTube 2"]], r[col["YouTube 3"]]]
+        .map(String).filter(function (v) { return /^[A-Za-z0-9_-]{11}$/.test(v); }),
+      photo: photo ? "https://drive.google.com/thumbnail?id=" + photo + "&sz=w800" : "",
+      epk: epk ? "https://drive.google.com/uc?export=download&id=" + epk : String(r[col["EPK link"]] || ""),
+      played: String(r[col["Played at MAP"]]).trim().toLowerCase() === "yes",
+      added: r[col["Submitted"]] instanceof Date ? Utilities.formatDate(r[col["Submitted"]], "Asia/Kolkata", "yyyy-MM-dd") : ""
+    });
+  });
+  out.sort(function (a, b) { return (b.played - a.played) || a.band.localeCompare(b.band); });
+  var body = JSON.stringify({ ok: true, artists: out });
+  try { cache.put("list_v1", body, 300); } catch (err) {}
+  return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- an artist signs up ---------- */
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try {
+    var d = JSON.parse(e.postData.contents);
+    if (d.website) return json_({ ok: true });                       // honeypot: bots fill it
+
+    var band = clean_(d.band, 80), city = clean_(d.city, 60), contact = clean_(d.contact, 60);
+    var genre = GENRES.indexOf(d.genre) >= 0 ? d.genre : "Other";
+    var about = clean_(d.about, 400);
+    var phone = String(d.phone || "").replace(/\D/g, "");
+    if (phone.length === 10) phone = "91" + phone;
+    if (!band || !city || !contact) return json_({ ok: false, error: "Please fill band name, city and contact name." });
+    if (phone.length < 11 || phone.length > 15) return json_({ ok: false, error: "Please give a full phone number with country code." });
+    if (!d.consent) return json_({ ok: false, error: "Please tick the consent box." });
+    var email = /^[^\s@]{1,64}@[^\s@]{1,190}$/.test(String(d.email || "")) ? String(d.email) : "";
+    var insta = String(d.instagram || "").replace(/^.*instagram\.com\//i, "").replace(/[\/?#].*$/, "").replace(/^@/, "");
+    insta = /^[A-Za-z0-9._]{1,30}$/.test(insta) ? insta : "";
+    var vids = (d.videos || []).slice(0, 3).map(ytId_).filter(Boolean);
+    var epkLink = /^https:\/\/[^\s"'<>]{4,300}$/.test(String(d.epkLink || "")) ? String(d.epkLink) : "";
+    if (!d.epk && !epkLink) return json_({ ok: false, error: "Please upload your EPK as a PDF, or paste a link to it." });
+
+    /* spam brake: one sign-up per phone number every 10 minutes, MAX_PER_DAY a day */
+    var cache = CacheService.getScriptCache();
+    if (cache.get("p_" + phone)) return json_({ ok: false, error: "We already have this sign-up. Give us a few days to check it." });
+    var props = PropertiesService.getScriptProperties();
+    var today = Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd");
+    var countKey = "count_" + today;
+    if (Number(props.getProperty(countKey) || 0) >= MAX_PER_DAY) return json_({ ok: false, error: "Too many sign-ups today. Please try again tomorrow." });
+
+    var folder = DriveApp.getFolderById(props.getProperty("FOLDER_ID"));
+    var slugBase = band.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "artist";
+    var id = Utilities.getUuid().slice(0, 8);
+
+    var photoId = "";
+    if (d.photo) {
+      var pb = Utilities.base64Decode(String(d.photo).replace(/^data:[^,]*,/, ""));
+      if (pb.length > MAX_PHOTO_BYTES) return json_({ ok: false, error: "Photo is too big." });
+      if (!(pb[0] === -1 && pb[1] === -40)) return json_({ ok: false, error: "Photo must be a JPEG." }); // FF D8
+      var pf = folder.createFile(Utilities.newBlob(pb, "image/jpeg", slugBase + "-" + id + ".jpg"));
+      pf.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      photoId = pf.getId();
+    }
+    var epkId = "";
+    if (d.epk) {
+      var eb = Utilities.base64Decode(String(d.epk).replace(/^data:[^,]*,/, ""));
+      if (eb.length > MAX_EPK_BYTES) return json_({ ok: false, error: "EPK is over 10 MB. Paste a link to it instead." });
+      if (Utilities.newBlob(eb.slice(0, 5)).getDataAsString() !== "%PDF-") return json_({ ok: false, error: "EPK must be a PDF." });
+      var ef = folder.createFile(Utilities.newBlob(eb, "application/pdf", slugBase + "-EPK-" + id + ".pdf"));
+      ef.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      epkId = ef.getId();
+    }
+
+    lock.waitLock(20000);
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB);
+    var slugs = sh.getLastRow() > 1 ? sh.getRange(2, 5, sh.getLastRow() - 1, 1).getValues().map(function (r) { return String(r[0]); }) : [];
+    var slug = slugBase, n = 2;
+    while (slugs.indexOf(slug) >= 0) slug = slugBase + "-" + (n++);
+    sh.appendRow([new Date(), "Pending", "No", band, slug, city, genre, contact, "'" + phone, insta,
+      vids[0] || "", vids[1] || "", vids[2] || "", about, photoId, epkId, epkLink, email,
+      "Agreed " + Utilities.formatDate(new Date(), "Asia/Kolkata", "d MMM yyyy HH:mm"), id]);
+    lock.releaseLock();
+
+    cache.put("p_" + phone, "1", 600);
+    props.setProperty(countKey, String(Number(props.getProperty(countKey) || 0) + 1));
+
+    try {
+      MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+        "Artists Corner: new sign-up from " + band,
+        band + " (" + genre + ", " + city + ")\nContact: " + contact + ", +" + phone +
+        "\n\nCheck it and set Approved to Yes or No:\n" + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+    } catch (mailErr) {}
+
+    return json_({ ok: true });
+  } catch (err) {
+    try { lock.releaseLock(); } catch (e2) {}
+    return json_({ ok: false, error: "Something went wrong. Please try again, or WhatsApp MAP." });
+  }
+}
+
+/* ---------- helpers ---------- */
+function clean_(s, max) {
+  return String(s || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+}
+function ytId_(u) {
+  var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
+  if (m) return m[1];
+  return /^[A-Za-z0-9_-]{11}$/.test(String(u || "").trim()) ? String(u).trim() : "";
+}
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
