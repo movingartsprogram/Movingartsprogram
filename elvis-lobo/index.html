@@ -18,9 +18,13 @@
 <meta name="twitter:title" content="Elvis Lobo &quot;The Boss&quot; | Goa Guitarist, Live at MAP">
 <meta name="twitter:description" content="Goa's genre-blending guitar legend and MAP's most frequent collaborator — live performances, straight from The Boss Den.">
 <meta name="twitter:image" content="https://movingartsprogram.com/elvis-lobo/elvis-lobo-og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/pressstart2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts served from this site (was Google Fonts) */
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pressstart2p-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pressstart2p-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/vt323-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/vt323-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <style>
 :root{
   --phos:#7CFC00; --lcd:#0a1f0a; --lcd-deep:#051105;
@@ -302,27 +306,27 @@ function gtag(){dataLayer.push(arguments);}
         </button>
       </div>
       <div class="pl-nowplaying">NOW PLAYING &mdash; <b id="elvisNowPlaying">01. Frogs &amp; Feni Sessions II &mdash; Dudhsagar Plantation</b></div>
-      <ul class="wa-pl-list" id="elvisPlaylist">
+      <ul class="wa-pl-list" id="elvisPlaylist" role="listbox" aria-label="Elvis Lobo videos">
             <!-- 01 and 02 are the newest (Dec 2026). 03 and 04 were the earlier pins. The rest are sorted by YouTube views, most to least. -->
-            <li class="active" data-video="9WmECYTNhm0" data-title="Frogs &amp; Feni Sessions II - Dudhsagar Plantation" tabindex="0" role="button"><span class="pl-name">01. Frogs &amp; Feni Sessions II &mdash; Dudhsagar Plantation</span></li>
-            <li data-video="hd8l83opw38" data-title="When Two Icons Meet: Ravi Iyer &amp; Elvis Lobo Jam - Guru Bar" tabindex="0" role="button"><span class="pl-name">02. When Two Icons Meet: Ravi Iyer &amp; Elvis Lobo Jam &mdash; Guru Bar</span></li>
-            <li data-video="O67BPItwlZs" data-title="Frogs &amp; Feni Sessions - Dudhsagar Plantation" tabindex="0" role="button"><span class="pl-name">03. Frogs &amp; Feni Sessions &mdash; Dudhsagar Plantation</span></li>
-            <li data-video="2XoLOAWaLzs" data-title="Elvis Lobo &amp; Friends - The Lost Drives - Hungry Shark" tabindex="0" role="button"><span class="pl-name">04. Elvis Lobo &amp; Friends: The Lost Drives &mdash; Hungry Shark</span></li>
-            <li data-video="5WVsOjvjSEw" data-title="Sympathy for the Devil featuring Alyse" tabindex="0" role="button"><span class="pl-name">05. Sympathy for the Devil featuring Alyse</span></li>
-            <li data-video="caYwXm5Rvwk" data-title="The Dark Knight Sessions" tabindex="0" role="button"><span class="pl-name">06. The Dark Knight Sessions</span></li>
-            <li data-video="CUMDop6xo2I" data-title="The Limited Edition Promo" tabindex="0" role="button"><span class="pl-name">07. The Limited Edition Promo</span></li>
-            <li data-video="F2bAsne_GqI" data-title="This Is Jazz Pt 1 - Silva Heritage" tabindex="0" role="button"><span class="pl-name">08. This Is Jazz Pt 1 &mdash; Silva Heritage</span></li>
-            <li data-video="u1aKt3anCXo" data-title="Going Down (Jeff Beck Improvisation)" tabindex="0" role="button"><span class="pl-name">09. Going Down (Jeff Beck Improvisation)</span></li>
-            <li data-video="tsmKt7yXSAU" data-title="Birthday Bash Pt 1 - Guru Bar" tabindex="0" role="button"><span class="pl-name">10. Birthday Bash Pt 1 &mdash; Guru Bar</span></li>
-            <li data-video="POBsfozeKFQ" data-title="This Is Jazz Pt 2 - Silva Heritage" tabindex="0" role="button"><span class="pl-name">11. This Is Jazz Pt 2 &mdash; Silva Heritage</span></li>
-            <li data-video="eyu928pd124" data-title="The Classics: Duet w/ Tatiyana Pt 1 - Saltamontes" tabindex="0" role="button"><span class="pl-name">12. The Classics: Duet w/ Tatiyana Pt 1 &mdash; Saltamontes</span></li>
-            <li data-video="uM-UgW_8Xrw" data-title="The Classics: Duet w/ Tatiyana Pt 2 - Saltamontes" tabindex="0" role="button"><span class="pl-name">13. The Classics: Duet w/ Tatiyana Pt 2 &mdash; Saltamontes</span></li>
-            <li data-video="U8jOlOFzcyc" data-title="Awake the Dead Sessions Pt 1" tabindex="0" role="button"><span class="pl-name">14. Awake the Dead Sessions Pt 1</span></li>
-            <li data-video="Db7UhRLFh6U" data-title="Awake the Dead Sessions Pt 2" tabindex="0" role="button"><span class="pl-name">15. Awake the Dead Sessions Pt 2</span></li>
-            <li data-video="bXlf6LWi-aA" data-title="Birthday Bash Pt 2 - Guru Bar" tabindex="0" role="button"><span class="pl-name">16. Birthday Bash Pt 2 &mdash; Guru Bar</span></li>
-            <li data-video="cKVD4ls2Qic" data-title="Solo with Nylon - Unaccompanied at Saltamontes" tabindex="0" role="button"><span class="pl-name">17. Solo with Nylon &mdash; Unaccompanied at Saltamontes</span></li>
-            <li data-video="1yQ4YYLpLRA" data-title="The Classics w/ Karim, Tatiyana, Cliffy and Alex Yurushkin Pt 1" tabindex="0" role="button"><span class="pl-name">18. The Classics w/ Karim, Tatiyana, Cliffy &amp; Alex Yurushkin Pt 1</span></li>
-            <li data-video="c9TjLTc5KcA" data-title="The Classics w/ Karim, Tatiyana, Cliffy and Alex Yurushkin Pt 2" tabindex="0" role="button"><span class="pl-name">19. The Classics w/ Karim, Tatiyana, Cliffy &amp; Alex Yurushkin Pt 2</span></li>
+            <li class="active" data-video="9WmECYTNhm0" data-title="Frogs &amp; Feni Sessions II - Dudhsagar Plantation" tabindex="0" role="option"><span class="pl-name">01. Frogs &amp; Feni Sessions II &mdash; Dudhsagar Plantation</span></li>
+            <li data-video="hd8l83opw38" data-title="When Two Icons Meet: Ravi Iyer &amp; Elvis Lobo Jam - Guru Bar" tabindex="0" role="option"><span class="pl-name">02. When Two Icons Meet: Ravi Iyer &amp; Elvis Lobo Jam &mdash; Guru Bar</span></li>
+            <li data-video="O67BPItwlZs" data-title="Frogs &amp; Feni Sessions - Dudhsagar Plantation" tabindex="0" role="option"><span class="pl-name">03. Frogs &amp; Feni Sessions &mdash; Dudhsagar Plantation</span></li>
+            <li data-video="2XoLOAWaLzs" data-title="Elvis Lobo &amp; Friends - The Lost Drives - Hungry Shark" tabindex="0" role="option"><span class="pl-name">04. Elvis Lobo &amp; Friends: The Lost Drives &mdash; Hungry Shark</span></li>
+            <li data-video="5WVsOjvjSEw" data-title="Sympathy for the Devil featuring Alyse" tabindex="0" role="option"><span class="pl-name">05. Sympathy for the Devil featuring Alyse</span></li>
+            <li data-video="caYwXm5Rvwk" data-title="The Dark Knight Sessions" tabindex="0" role="option"><span class="pl-name">06. The Dark Knight Sessions</span></li>
+            <li data-video="CUMDop6xo2I" data-title="The Limited Edition Promo" tabindex="0" role="option"><span class="pl-name">07. The Limited Edition Promo</span></li>
+            <li data-video="F2bAsne_GqI" data-title="This Is Jazz Pt 1 - Silva Heritage" tabindex="0" role="option"><span class="pl-name">08. This Is Jazz Pt 1 &mdash; Silva Heritage</span></li>
+            <li data-video="u1aKt3anCXo" data-title="Going Down (Jeff Beck Improvisation)" tabindex="0" role="option"><span class="pl-name">09. Going Down (Jeff Beck Improvisation)</span></li>
+            <li data-video="tsmKt7yXSAU" data-title="Birthday Bash Pt 1 - Guru Bar" tabindex="0" role="option"><span class="pl-name">10. Birthday Bash Pt 1 &mdash; Guru Bar</span></li>
+            <li data-video="POBsfozeKFQ" data-title="This Is Jazz Pt 2 - Silva Heritage" tabindex="0" role="option"><span class="pl-name">11. This Is Jazz Pt 2 &mdash; Silva Heritage</span></li>
+            <li data-video="eyu928pd124" data-title="The Classics: Duet w/ Tatiyana Pt 1 - Saltamontes" tabindex="0" role="option"><span class="pl-name">12. The Classics: Duet w/ Tatiyana Pt 1 &mdash; Saltamontes</span></li>
+            <li data-video="uM-UgW_8Xrw" data-title="The Classics: Duet w/ Tatiyana Pt 2 - Saltamontes" tabindex="0" role="option"><span class="pl-name">13. The Classics: Duet w/ Tatiyana Pt 2 &mdash; Saltamontes</span></li>
+            <li data-video="U8jOlOFzcyc" data-title="Awake the Dead Sessions Pt 1" tabindex="0" role="option"><span class="pl-name">14. Awake the Dead Sessions Pt 1</span></li>
+            <li data-video="Db7UhRLFh6U" data-title="Awake the Dead Sessions Pt 2" tabindex="0" role="option"><span class="pl-name">15. Awake the Dead Sessions Pt 2</span></li>
+            <li data-video="bXlf6LWi-aA" data-title="Birthday Bash Pt 2 - Guru Bar" tabindex="0" role="option"><span class="pl-name">16. Birthday Bash Pt 2 &mdash; Guru Bar</span></li>
+            <li data-video="cKVD4ls2Qic" data-title="Solo with Nylon - Unaccompanied at Saltamontes" tabindex="0" role="option"><span class="pl-name">17. Solo with Nylon &mdash; Unaccompanied at Saltamontes</span></li>
+            <li data-video="1yQ4YYLpLRA" data-title="The Classics w/ Karim, Tatiyana, Cliffy and Alex Yurushkin Pt 1" tabindex="0" role="option"><span class="pl-name">18. The Classics w/ Karim, Tatiyana, Cliffy &amp; Alex Yurushkin Pt 1</span></li>
+            <li data-video="c9TjLTc5KcA" data-title="The Classics w/ Karim, Tatiyana, Cliffy and Alex Yurushkin Pt 2" tabindex="0" role="option"><span class="pl-name">19. The Classics w/ Karim, Tatiyana, Cliffy &amp; Alex Yurushkin Pt 2</span></li>
       </ul>
       <div class="pl-foot">19 nights, filmed at MAP gigs. Tap a title to play it here &mdash; or watch the lot on <a href="https://youtube.com/@movingartsprogramgoa" target="_blank" rel="noopener noreferrer">our YouTube channel</a>.</div>
     </div>

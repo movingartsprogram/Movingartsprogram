@@ -29,9 +29,17 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/pressstart2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts served from this site (was Google Fonts) */
+@font-face{font-family:'Oswald';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/oswald-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/oswald-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/oswald-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/oswald-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pressstart2p-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pressstart2p-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/vt323-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/vt323-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
 <link rel="preload" as="image" href="img/2026-48.webp" type="image/webp">
 
 <!-- GA4: same property as the rest of the site. -->
@@ -325,7 +333,7 @@ section{padding-top:22px;}
 .stage .ctr{position:absolute;top:8px;left:8px;z-index:2;font-family:'Press Start 2P',monospace;font-size:9px;color:var(--vu);
   background:rgba(0,0,0,.6);padding:6px 8px;border-radius:var(--r-pill);}
 .stage .play{all:unset;position:absolute;top:6px;right:8px;z-index:2;font-family:'Press Start 2P',monospace;font-size:8px;line-height:1;cursor:pointer;
-  color:#fff;background:rgba(255,47,176,.85);padding:7px 10px;border-radius:var(--r-pill);}
+  color:#fff;background:#d4008a;padding:9px 12px;min-height:26px;box-sizing:border-box;border-radius:var(--r-pill);}
 .stage .play:focus-visible{outline:2px solid var(--vu);}
 .stage .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--mag);z-index:2;box-shadow:0 0 8px var(--mag);}
 .stage.run .bar{animation:gdbar var(--dur,4.5s) linear;}
@@ -689,7 +697,7 @@ details p{margin:0 0 10px;}
           <input id="wName" name="name" maxlength="40" autocomplete="nickname" required placeholder="e.g. Cosmic Charlie">
           <label for="wMsg">Your message</label>
           <textarea id="wMsg" name="msg" maxlength="600" required placeholder="What's on your mind, Deadhead?"></textarea>
-          <input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input class="hp" name="hp" aria-label="Leave this empty" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="wall-row">
             <span class="wall-count" id="wCount">0 / 600</span>
             <button type="submit" class="btn pink">POST TO THE WALL</button>
@@ -1066,7 +1074,7 @@ details p{margin:0 0 10px;}
     var nameId = 'rn' + p.id, msgId = 'rm' + p.id;
     f.innerHTML = '<label for="' + nameId + '">Your name</label><input id="' + nameId + '" name="name" maxlength="40" autocomplete="nickname">' +
       '<label for="' + msgId + '">Reply to ' + p.name.replace(/[<>&"]/g, '') + '</label><textarea id="' + msgId + '" name="msg" maxlength="600"></textarea>' +
-      '<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<input class="hp" name="hp" aria-label="Leave this empty" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<div class="wall-row"><button type="submit" class="btn pink">POST REPLY</button></div><p class="wall-msg" role="status" aria-live="polite"></p>';
     f.querySelector('[name=name]').value = ls('deadWallName') || nameIn.value || '';
     f.addEventListener('submit', function(e){ e.preventDefault(); send(f, p.id, f.querySelector('.wall-msg')); });
