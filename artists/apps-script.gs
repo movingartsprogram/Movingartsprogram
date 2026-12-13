@@ -35,7 +35,7 @@ var HEADERS = ["Submitted", "Approved", "Played at MAP", "Band", "Slug", "Based 
 var MAX_EPK_BYTES = 10 * 1024 * 1024;     // 10 MB
 var MAX_PHOTO_BYTES = 2 * 1024 * 1024;    // the page shrinks photos before sending
 var MAX_PER_DAY = 40;                     // spam brake
-var GENRES = ["Rock", "Classic Rock", "Metal", "Blues", "Jazz", "Funk / Soul", "Folk", "Indie",
+var GENRES = ["Rock", "Classic Rock", "Psychedelic Rock", "Metal", "Blues", "Jazz", "Funk / Soul", "Folk", "Indie",
   "Pop", "Bollywood", "Electronic / DJ", "World / Fusion", "Classical", "Acoustic / Singer-songwriter",
   "Hip-hop", "Other"];
 
