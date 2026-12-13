@@ -267,12 +267,25 @@ label small{color:var(--phos-dim);font-size:15px;}
 input,select,textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:19px;color:#e6ffe6;background:var(--lcd-deep);
   border:1px solid var(--phos-line);border-radius:var(--r-sm);padding:8px 10px;}
 textarea{min-height:90px;resize:vertical;}
-input[type=file]{font-size:16px;padding:7px;}
+input[type=file]{font-size:16px;padding:7px;cursor:pointer;color:var(--phos);}
+input[type=file]::file-selector-button{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.4;color:#0a1f0a;
+  background:linear-gradient(180deg,#b8ff66 0%,var(--phos) 45%,#57bd00 100%);border:1px solid var(--line);border-radius:999px;
+  padding:9px 14px;margin-right:12px;cursor:pointer;box-shadow:0 0 10px rgba(124,252,0,.45),inset 0 2px 3px rgba(255,255,255,.35);}
+input[type=file]::file-selector-button:hover{filter:brightness(1.1);}
+.genres{border:0;margin:0;padding:0;min-width:0;}
+.genres legend{color:var(--phos);font-size:18px;padding:0;margin-bottom:6px;}
+.genres legend small{color:var(--phos-dim);font-size:15px;}
+.gwrap{display:flex;flex-wrap:wrap;gap:7px;}
+.gchip{position:relative;display:inline-block;cursor:pointer;}
+.gchip input{position:absolute;opacity:0;width:1px;height:1px;}
+.gchip span{display:block;font-size:17px;line-height:1;color:var(--phos);border:1px solid var(--phos-line);border-radius:999px;padding:7px 12px;background:var(--lcd-deep);}
+.gchip input:checked + span{background:var(--phos);color:#0a1f0a;border-color:var(--phos);box-shadow:0 0 10px rgba(124,252,0,.5);}
+.gchip input:focus-visible + span{outline:2px solid var(--vu);outline-offset:2px;}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-offset:1px;}
 .row2{display:grid;gap:12px;}
 @media (min-width:560px){.row2{grid-template-columns:1fr 1fr;}}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:17px;color:#cfe9cf;}
-.check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;}
+.check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--phos);}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
 .msg{border-radius:var(--r-sm);padding:10px 12px;font-size:18px;}
 .msg.err{border:1px solid var(--mag);background:rgba(255,47,176,.08);color:#ffd7ef;}
@@ -302,18 +315,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 
     <form id="f" novalidate>
       <label>Band or artist name *<input name="band" maxlength="80" required autocomplete="organization"></label>
-      <div class="row2">
-        <label>Based in (city) *<input name="city" maxlength="60" required placeholder="e.g. Goa, Mumbai"></label>
-        <label>Genre *
-          <select name="genre" required>
-            <option value="">Choose one</option>
-            <option>Rock</option><option>Classic Rock</option><option>Metal</option><option>Blues</option><option>Jazz</option>
-            <option>Funk / Soul</option><option>Folk</option><option>Indie</option><option>Pop</option><option>Bollywood</option>
-            <option>Electronic / DJ</option><option>World / Fusion</option><option>Classical</option>
-            <option>Acoustic / Singer-songwriter</option><option>Hip-hop</option><option>Other</option>
-          </select>
-        </label>
-      </div>
+      <label>Based in (city) *<input name="city" maxlength="60" required placeholder="e.g. Goa, Mumbai"></label>
+      <fieldset class="genres" id="genres">
+        <legend>Genre * <small>(choose up to 3)</small></legend>
+        <div class="gwrap"><label class="gchip"><input type="checkbox" name="genre" value="Rock"><span>Rock</span></label><label class="gchip"><input type="checkbox" name="genre" value="Classic Rock"><span>Classic Rock</span></label><label class="gchip"><input type="checkbox" name="genre" value="Metal"><span>Metal</span></label><label class="gchip"><input type="checkbox" name="genre" value="Blues"><span>Blues</span></label><label class="gchip"><input type="checkbox" name="genre" value="Jazz"><span>Jazz</span></label><label class="gchip"><input type="checkbox" name="genre" value="Funk / Soul"><span>Funk / Soul</span></label><label class="gchip"><input type="checkbox" name="genre" value="Folk"><span>Folk</span></label><label class="gchip"><input type="checkbox" name="genre" value="Indie"><span>Indie</span></label><label class="gchip"><input type="checkbox" name="genre" value="Pop"><span>Pop</span></label><label class="gchip"><input type="checkbox" name="genre" value="Bollywood"><span>Bollywood</span></label><label class="gchip"><input type="checkbox" name="genre" value="Electronic / DJ"><span>Electronic / DJ</span></label><label class="gchip"><input type="checkbox" name="genre" value="World / Fusion"><span>World / Fusion</span></label><label class="gchip"><input type="checkbox" name="genre" value="Classical"><span>Classical</span></label><label class="gchip"><input type="checkbox" name="genre" value="Acoustic / Singer-songwriter"><span>Acoustic / Singer-songwriter</span></label><label class="gchip"><input type="checkbox" name="genre" value="Hip-hop"><span>Hip-hop</span></label><label class="gchip"><input type="checkbox" name="genre" value="Other"><span>Other</span></label></div>
+      </fieldset>
       <div class="row2">
         <label>Booking contact name *<input name="contact" maxlength="60" required autocomplete="name"></label>
         <label>WhatsApp / phone number * <small>with country code</small><input name="phone" type="tel" inputmode="tel" required placeholder="+91 98xxx xxxxx" autocomplete="tel"></label>
@@ -375,12 +381,20 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     }); });
   }
 
+  f.querySelectorAll('input[name=genre]').forEach(function(box){
+    box.addEventListener("change", function(){
+      var on = f.querySelectorAll('input[name=genre]:checked');
+      if(on.length > 3){ box.checked = false; errEl.textContent = "Up to 3 genres, please."; errEl.hidden = false; } else errEl.hidden = true;
+    });
+  });
+
   f.addEventListener("submit", function(e){
     e.preventDefault(); errEl.hidden = true;
     var v = function(n){ return (f.elements[n].value || "").trim(); };
     if(!v("band")) return fail("Please add your band or artist name.", f.elements.band);
     if(!v("city")) return fail("Please add the city you're based in.", f.elements.city);
-    if(!v("genre")) return fail("Please choose a genre.", f.elements.genre);
+    var genres = Array.prototype.filter.call(f.querySelectorAll('input[name=genre]'), function(x){ return x.checked; }).map(function(x){ return x.value; });
+    if(!genres.length) return fail("Please choose at least one genre.", f.querySelector('input[name=genre]'));
     if(!v("contact")) return fail("Please add a contact name.", f.elements.contact);
     var phone = v("phone").replace(/\D/g, "");
     if(phone.length === 10) phone = "91" + phone;
@@ -397,10 +411,10 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     go.disabled = true; go.textContent = "SENDING… DON'T CLOSE THIS PAGE";
     var photoFile = f.elements.photo.files[0];
     Promise.all([photoFile ? shrink(photoFile) : "", epkFile ? readAs(epkFile) : ""]).then(function(r){
-      var data = {band:v("band"), city:v("city"), genre:v("genre"), contact:v("contact"), phone:phone, email:v("email"),
+      var data = {band:v("band"), city:v("city"), genre:genres[0], genres:genres, contact:v("contact"), phone:phone, email:v("email"),
         about:v("about"), videos:vids, instagram:v("instagram"), photo:r[0], epk:r[1], epkLink:epkLink,
         consent:true, website:v("website")};
-      mapTrack("artist_join_submit", {genre:data.genre});
+      mapTrack("artist_join_submit", {genre:genres.join(", ")});
       if(DEMO){ return new Promise(function(ok){ setTimeout(function(){ ok({ok:true}); }, 800); }); }
       return fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(data)})
         .then(function(res){ return res.json(); });
