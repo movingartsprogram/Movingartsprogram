@@ -342,7 +342,7 @@ details p{margin:0 0 10px;}
 .hero:focus-visible{outline:2px solid var(--vu);outline-offset:3px;}
 .status{color:var(--phos-dim);font-size:16px;margin:4px 0 8px;}
 .grid{display:grid;gap:14px;}
-@media (min-width:620px){.grid{grid-template-columns:1fr 1fr;}}
+@media (min-width:620px){.grid{grid-template-columns:repeat(auto-fit,minmax(280px,340px));justify-content:center;}}
 .card{background:#071407;border:1px solid var(--phos-line);border-radius:var(--r-md);overflow:hidden;
   box-shadow:0 8px 20px rgba(0,0,0,.45);display:flex;flex-direction:column;scroll-margin-top:12px;}
 .pic{position:relative;aspect-ratio:16/10;background:#051105;}
@@ -362,9 +362,10 @@ details p{margin:0 0 10px;}
 .cabout{font-size:17px;color:#bfe0bf;margin:4px 0 2px;overflow-wrap:anywhere;}
 .more{display:flex;gap:12px;flex-wrap:wrap;font-size:16px;}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto;padding-top:8px;}
-.abtn{display:block;text-align:center;text-decoration:none;font-family:'Press Start 2P',monospace;font-size:8.5px;line-height:1.5;
+.abtn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-family:'Press Start 2P',monospace;font-size:8.5px;line-height:1.5;
   border-radius:var(--r-pill);padding:10px 6px;border:1px solid var(--phos-line);color:var(--phos);overflow-wrap:anywhere;}
 .abtn:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.abtn .ic{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:15px;line-height:1;vertical-align:-2px;margin-right:6px;}
 .abtn.wa{grid-column:1/-1;color:#0a1f0a;background:linear-gradient(180deg,#b8ff66,var(--phos) 45%,#57bd00);border-color:var(--line);}
 .abtn.map{grid-column:1/-1;color:#fff;background:linear-gradient(180deg,#ff6cc9,var(--mag) 50%,#c8188a);border-color:var(--line);}
 .abtn.epk{color:var(--vu);border-color:#6b5f14;}
@@ -581,7 +582,10 @@ var MAP_WA = "919849690077";
 
     var acts = el("div", "acts");
     function act(cls, label, href, ev, newTab){
-      var x = el("a", "abtn " + cls, label); x.href = href;
+      var x = el("a", "abtn " + cls); x.href = href;
+      var m = label.match(/^(\S+) (.*)$/);
+      if(m && /[^\x00-\x7F]/.test(m[1])){ var ic = el("span", "ic", m[1]); ic.setAttribute("aria-hidden", "true"); x.appendChild(ic); x.appendChild(document.createTextNode(m[2])); }
+      else x.textContent = label;
       if(newTab){ x.target = "_blank"; x.rel = "noopener noreferrer"; }
       x.addEventListener("click", function(e){ if(DEMO && href === "#"){ e.preventDefault(); alert("Preview: this button works once real artists are listed."); } mapTrack(ev, {artist:a.slug}); });
       acts.appendChild(x);
@@ -592,8 +596,8 @@ var MAP_WA = "919849690077";
       "artist_whatsapp", true);
     act("call", "📞 CALL", demoLink ? "#" : "tel:+" + a.phone, "artist_call", false);
     var epk = safeUrl(a.epk || "");
-    if(epk) act("epk", "⬇ PRESS KIT (EPK)", epk, "artist_epk", true);
-    if(a.instagram) act("ig", "INSTAGRAM", "https://instagram.com/" + encodeURIComponent(a.instagram), "artist_instagram", true);
+    if(epk) act("epk", "📄 PRESS KIT (EPK)", epk, "artist_epk", true);
+    if(a.instagram) act("ig", "📸 INSTAGRAM", "https://instagram.com/" + encodeURIComponent(a.instagram), "artist_instagram", true);
     act("map", "★ BOOK THROUGH MAP",
       "https://wa.me/" + MAP_WA + "?text=" + encodeURIComponent("Hi MAP! I found " + a.band + " on the Artists Corner and would like you to organise a booking. Date: , place: , type of event: "),
       "artist_book_map", true);
