@@ -535,7 +535,7 @@ var MAP_WA = "919849690077";
   var all = [], fCity = "", fGenre = "", q = "";
 
   var SAMPLE = [
-    {slug:"sample-band", band:"Your Band Here", city:"Mumbai", genre:"Jazz", contact:"Sample contact", phone:"910000000000",
+    {slug:"sample-band", band:"Your Band Here", city:"Mumbai", genre:"Jazz, Funk / Soul", contact:"Sample contact", phone:"910000000000",
      about:"SAMPLE CARD. This is how a listing looks; the real one is written by the band.", instagram:"movingartsprogram", videos:[], photo:"", epk:"#", played:false}
   ];
 
@@ -569,7 +569,7 @@ var MAP_WA = "919849690077";
     var body = el("div", "cbody");
     if(a.played) body.appendChild(el("div", "badge", "★ PLAYED AT MAP"));
     body.appendChild(el("h3", "cname", a.band));
-    body.appendChild(el("div", "cmeta", a.genre + " · " + a.city));
+    body.appendChild(el("div", "cmeta", gl(a).join(", ") + " · " + a.city));
     if(a.about) body.appendChild(el("p", "cabout", a.about));
     if((a.videos || []).length > 1){
       var more = el("div", "more");
@@ -615,13 +615,14 @@ var MAP_WA = "919849690077";
       box.appendChild(b);
     });
   }
-  function uniq(key){ var s = {}; all.forEach(function(a){ s[a[key]] = 1; }); return Object.keys(s).sort(); }
+  function gl(a){ return String(a.genre || "").split(/\s*,\s*/).filter(Boolean); }
+  function uniq(key){ var s = {}; all.forEach(function(a){ (key === "genre" ? gl(a) : [a[key]]).forEach(function(v){ s[v] = 1; }); }); return Object.keys(s).sort(); }
 
   function render(){
     chips(document.getElementById("cityChips"), uniq("city"), fCity, function(v){ fCity = v; });
     chips(document.getElementById("genreChips"), uniq("genre"), fGenre, function(v){ fGenre = v; });
     var list = all.filter(function(a){
-      return (!fCity || a.city === fCity) && (!fGenre || a.genre === fGenre) &&
+      return (!fCity || a.city === fCity) && (!fGenre || gl(a).indexOf(fGenre) >= 0) &&
              (!q || (a.band + " " + a.genre + " " + a.city).toLowerCase().indexOf(q) >= 0);
     });
     grid.replaceChildren.apply(grid, list.map(card));
@@ -635,7 +636,7 @@ var MAP_WA = "919849690077";
     var s = document.createElement("script"); s.type = "application/ld+json";
     s.textContent = JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Artists Corner, Moving Arts Program",
       "itemListElement": all.map(function(a, i){ return {"@type":"ListItem","position":i+1,"item":{"@type":"MusicGroup","name":a.band,
-        "genre":a.genre,"url":"https://movingartsprogram.com/artists/#" + a.slug,
+        "genre":gl(a),"url":"https://movingartsprogram.com/artists/#" + a.slug,
         "location":{"@type":"Place","name":a.city}}}; })});
     document.head.appendChild(s);
   }

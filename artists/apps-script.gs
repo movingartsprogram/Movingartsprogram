@@ -119,7 +119,9 @@ function doPost(e) {
     if (d.website) return json_({ ok: true });                       // honeypot: bots fill it
 
     var band = clean_(d.band, 80), city = clean_(d.city, 60), contact = clean_(d.contact, 60);
-    var genre = GENRES.indexOf(d.genre) >= 0 ? d.genre : "Other";
+    var picked = (Array.isArray(d.genres) ? d.genres : [d.genre]).filter(function (g) { return GENRES.indexOf(g) >= 0; });
+    picked = picked.filter(function (g, i) { return picked.indexOf(g) === i; }).slice(0, 3);
+    var genre = picked.length ? picked.join(", ") : "Other";
     var about = clean_(d.about, 400);
     var phone = String(d.phone || "").replace(/\D/g, "");
     if (phone.length === 10) phone = "91" + phone;
