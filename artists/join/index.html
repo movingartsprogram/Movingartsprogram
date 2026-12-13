@@ -317,7 +317,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 
     <div id="done" class="msg ok" hidden>
       <p style="margin:0 0 6px;color:var(--phos)">&#10003; Got it, thank you!</p>
-      <p style="margin:0">MAP will check your listing and put it up, usually within a few days. Questions? <a href="https://wa.me/919849690077" target="_blank" rel="noopener noreferrer">WhatsApp MAP</a>.</p>
+      <p style="margin:0">We've emailed you a confirmation (check spam too). MAP will check your listing, usually within a few days, and email you the moment it's live. Questions? Email <a href="mailto:movingartsp@gmail.com?subject=Artists%20Corner">movingartsp@gmail.com</a>.</p>
       <a class="btn" href="/artists/">SEE THE ARTISTS CORNER</a>
     </div>
 
@@ -332,7 +332,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
         <label>Booking contact name *<input name="contact" maxlength="60" required autocomplete="name"></label>
         <label>WhatsApp / phone number * <small>with country code</small><input name="phone" type="tel" inputmode="tel" required placeholder="+91 98xxx xxxxx" autocomplete="tel"></label>
       </div>
-      <label>Email <small>(not shown; only for MAP to reach you)</small><input name="email" type="email" maxlength="200" autocomplete="email"></label>
+      <label>Email * <small>(not shown; MAP writes to you only here)</small><input name="email" type="email" maxlength="200" required autocomplete="email"></label>
       <label>About you <small>(up to 400 characters: style, line-up, where you've played)</small><textarea name="about" maxlength="400"></textarea></label>
       <label>YouTube link 1 <small>(your best live video)</small><input name="yt1" type="url" placeholder="https://youtu.be/..."></label>
       <div class="row2">
@@ -367,7 +367,7 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
 (function(){
   "use strict";
   var DEMO = /[?&]demo=1/.test(location.search);
-  if(!SCRIPT_URL && !DEMO){ document.getElementById("f").hidden = true; var m = document.getElementById("err"); m.textContent = "Sign-ups open very soon. Meanwhile, WhatsApp MAP on +91 98496 90077 to get on the list."; m.hidden = false; return; }
+  if(!SCRIPT_URL && !DEMO){ document.getElementById("f").hidden = true; var m = document.getElementById("err"); m.textContent = "Sign-ups open very soon. Meanwhile, email movingartsp@gmail.com to get on the list."; m.hidden = false; return; }
   var f = document.getElementById("f"), errEl = document.getElementById("err"), go = document.getElementById("go");
 
   function fail(m, field){ errEl.textContent = m; errEl.hidden = false; go.disabled = false; go.innerHTML = "&#127928; SEND MY LISTING"; if(field) field.focus(); else errEl.scrollIntoView({block:"center"}); }
@@ -407,6 +407,7 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     var phone = v("phone").replace(/\D/g, "");
     if(phone.length === 10) phone = "91" + phone;
     if(phone.length < 11 || phone.length > 15) return fail("Please give a full phone number, with country code (e.g. +91).", f.elements.phone);
+    if(!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return fail("Please add your email. MAP sends your confirmation there.", f.elements.email);
     var vids = [v("yt1"), v("yt2"), v("yt3")].filter(Boolean);
     for(var i = 0; i < vids.length; i++) if(!ytId(vids[i])) return fail("One of the YouTube links doesn't look right: " + vids[i], f.elements["yt" + (i + 1)]);
     var epkFile = f.elements.epk.files[0], epkLink = v("epkLink");
@@ -430,7 +431,7 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
       if(!d || !d.ok) return fail((d && d.error) || "Something went wrong. Please try again.");
       f.hidden = true; document.getElementById("done").hidden = false; window.scrollTo(0, 0);
       mapTrack("artist_join_done");
-    }).catch(function(){ fail("Couldn't send. Check your internet and try again, or WhatsApp MAP."); });
+    }).catch(function(){ fail("Couldn't send. Check your internet and try again, or email movingartsp@gmail.com."); });
   });
 })();
 </script>

@@ -15,12 +15,16 @@
       Copy the Web app URL (ends in /exec) and send it to Claude.
    After changing this script later: Deploy -> Manage deployments ->
    pencil -> Version: New version -> Deploy (the URL stays the same).
+   5. EMAILS TO ARTISTS (once): top bar, choose "setupEmails", press Run,
+      allow access. From then on, setting Approved to "Yes" emails the
+      artist that they are live (once per artist; see "Live email sent").
 
    DAILY USE:
-   - New sign-ups arrive as rows with Approved = "Pending" and you get
-     an email.
+   - New sign-ups arrive as rows with Approved = "Pending". You get an
+     email, and the artist gets a "we got your sign-up" email.
    - Check the row (open the photo and EPK links). To publish it, set
-     Approved to "Yes". To refuse, set "No". Only "Yes" rows show.
+     Approved to "Yes": the artist is emailed that they are live.
+     To refuse, set "No". Only "Yes" rows show.
    - Set "Played at MAP" to "Yes" for bands that have played a MAP gig.
      They get a badge.
    - The website picks up changes within 5 minutes. To show them at
@@ -31,7 +35,9 @@
 var TAB = "Artists";
 var HEADERS = ["Submitted", "Approved", "Played at MAP", "Band", "Slug", "Based in", "Genre",
   "Contact name", "Phone", "Instagram", "YouTube 1", "YouTube 2", "YouTube 3", "About",
-  "Photo", "EPK file", "EPK link", "Email", "Consent", "ID"];
+  "Photo", "EPK file", "EPK link", "Email", "Consent", "ID", "Live email sent"];
+var SITE = "https://movingartsprogram.com/artists/";
+var MAP_EMAIL = "movingartsp@gmail.com";
 var MAX_EPK_BYTES = 10 * 1024 * 1024;     // 10 MB
 var MAX_PHOTO_BYTES = 2 * 1024 * 1024;    // the page shrinks photos before sending
 var MAX_PER_DAY = 40;                     // spam brake
@@ -128,7 +134,9 @@ function doPost(e) {
     if (!band || !city || !contact) return json_({ ok: false, error: "Please fill band name, city and contact name." });
     if (phone.length < 11 || phone.length > 15) return json_({ ok: false, error: "Please give a full phone number with country code." });
     if (!d.consent) return json_({ ok: false, error: "Please tick the consent box." });
-    var email = /^[^\s@]{1,64}@[^\s@]{1,190}$/.test(String(d.email || "")) ? String(d.email) : "";
+    var email = String(d.email || "").trim();
+    if (!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200)
+      return json_({ ok: false, error: "Please give your email: MAP sends your confirmation there." });
     var insta = String(d.instagram || "").replace(/^.*instagram\.com\//i, "").replace(/[\/?#].*$/, "").replace(/^@/, "");
     insta = /^[A-Za-z0-9._]{1,30}$/.test(insta) ? insta : "";
     var vids = (d.videos || []).slice(0, 3).map(ytId_).filter(Boolean);
@@ -186,11 +194,71 @@ function doPost(e) {
         "\n\nCheck it and set Approved to Yes or No:\n" + SpreadsheetApp.getActiveSpreadsheet().getUrl());
     } catch (mailErr) {}
 
+    try { mailArtist_(email, "We got your Artists Corner sign-up: " + band,
+      "Hi " + contact + ",\n\n" +
+      "Thanks for signing up " + band + " on the MAP Artists Corner.\n\n" +
+      "What happens next: MAP checks every listing, usually within a few days. " +
+      "We'll email you the moment " + band + " is live.\n\n" +
+      "You sent: " + genre + " · " + city + "\n\n" +
+      "Listing on the Artists Corner is free, and MAP takes no cut of your gigs: " +
+      "venues reach you directly on WhatsApp or by phone.\n\n" +
+      "Questions or changes? Just reply to this email.\n\n" +
+      "Moving Arts Program\n" + SITE);
+    } catch (mailErr2) {}
+
     return json_({ ok: true });
   } catch (err) {
     try { lock.releaseLock(); } catch (e2) {}
-    return json_({ ok: false, error: "Something went wrong. Please try again, or WhatsApp MAP." });
+    return json_({ ok: false, error: "Something went wrong. Please try again, or email " + MAP_EMAIL + "." });
   }
+}
+
+/* ---------- "you're live" email when you set Approved to Yes ---------- */
+function setupEmails() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === "onApprove") ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger("onApprove").forSpreadsheet(ss).onEdit().create();
+  var sh = ss.getSheetByName(TAB);
+  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
+  MailApp.getRemainingDailyQuota();   // asks for the email permission now
+  Logger.log("Done. Setting Approved to Yes now emails the artist.");
+}
+
+function onApprove(e) {
+  var sh = e.range.getSheet();
+  if (sh.getName() !== TAB) return;
+  var colApproved = HEADERS.indexOf("Approved") + 1;
+  if (e.range.getColumn() > colApproved || e.range.getLastColumn() < colApproved) return;
+  var col = {};
+  HEADERS.forEach(function (h, i) { col[h] = i; });
+  for (var row = Math.max(2, e.range.getRow()); row <= e.range.getLastRow(); row++) {
+    var r = sh.getRange(row, 1, 1, HEADERS.length).getValues()[0];
+    if (String(r[col["Approved"]]).trim().toLowerCase() !== "yes") continue;
+    if (r[col["Live email sent"]]) continue;                      // only once per artist
+    var email = String(r[col["Email"]] || "").trim();
+    if (!/@/.test(email)) continue;
+    var band = String(r[col["Band"]]), contact = String(r[col["Contact name"]]);
+    var link = SITE + "#" + String(r[col["Slug"]]);
+    try {
+      mailArtist_(email, band + " is LIVE on the MAP Artists Corner",
+        "Hi " + contact + ",\n\n" +
+        "Good news: " + band + " is now live on the MAP Artists Corner.\n\n" +
+        "Your listing: " + link + "\n\n" +
+        "Venues, shacks and party hosts can now watch your videos, download your press kit " +
+        "and reach you directly on WhatsApp or by phone. MAP takes no cut: your gig, your fee.\n\n" +
+        "Get more bookings: share your listing link on your Instagram and in your WhatsApp groups.\n\n" +
+        "To change anything or take the listing down, just reply to this email.\n\n" +
+        "Moving Arts Program\n" + SITE);
+      sh.getRange(row, col["Live email sent"] + 1).setValue(new Date());
+    } catch (err) {}
+  }
+  CacheService.getScriptCache().remove("list_v1");   // show the approval on the website at once
+}
+
+function mailArtist_(to, subject, body) {
+  MailApp.sendEmail({ to: to, subject: subject, body: body, name: "Moving Arts Program", replyTo: MAP_EMAIL });
 }
 
 /* ---------- helpers ---------- */
