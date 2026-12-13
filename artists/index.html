@@ -14,12 +14,12 @@
 <meta property="og:title" content="Artists Corner: book live bands &amp; musicians in Goa">
 <meta property="og:description" content="Videos, press kits and direct contacts for independent artists. Checked by Moving Arts Program. Artists: list yourself free.">
 <meta property="og:url" content="https://movingartsprogram.com/artists/">
-<meta property="og:image" content="https://movingartsprogram.com/map-og.jpg">
+<meta property="og:image" content="https://movingartsprogram.com/artists/img/og-artists.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Moving Arts Program, live music in Goa">
+<meta property="og:image:alt" content="An empty stage with a lit marquee: Now booking, your band here">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://movingartsprogram.com/map-og.jpg">
+<meta name="twitter:image" content="https://movingartsprogram.com/artists/img/og-artists.jpg">
 <meta name="twitter:title" content="Artists Corner: book live bands &amp; musicians in Goa">
 <meta name="twitter:description" content="Videos, press kits and direct contacts for independent artists. Checked by Moving Arts Program. Artists: list yourself free.">
 
@@ -246,6 +246,9 @@ details p{margin:0 0 10px;}
   border-radius:var(--r-pill);padding:5px 11px;cursor:pointer;}
 .chip[aria-pressed=true]{background:var(--phos);color:#0a1f0a;border-color:var(--phos);}
 .chip:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.hero{display:block;margin:12px 0 10px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--phos-line);box-shadow:0 10px 26px rgba(0,0,0,.55);}
+.hero img{display:block;width:100%;height:auto;}
+.hero:focus-visible{outline:2px solid var(--vu);outline-offset:3px;}
 .status{color:var(--phos-dim);font-size:16px;margin:4px 0 8px;}
 .grid{display:grid;gap:14px;}
 @media (min-width:620px){.grid{grid-template-columns:1fr 1fr;}}
@@ -290,6 +293,14 @@ details p{margin:0 0 10px;}
 
     <h1>Artists Corner</h1>
     <p class="kicker">Live bands and musicians you can book, in Goa and beyond.</p>
+    <a class="hero" href="/artists/join/" onclick="mapTrack('artists_join_click',{from:'hero'})" aria-label="Your band here: get listed free on the Artists Corner">
+      <picture>
+        <source type="image/webp" srcset="/artists/img/hero-800.webp 800w, /artists/img/hero.webp 1600w" sizes="(min-width:760px) 728px, 100vw">
+        <img src="/artists/img/hero-800.jpg" srcset="/artists/img/hero-800.jpg 800w, /artists/img/hero.jpg 1600w" sizes="(min-width:760px) 728px, 100vw"
+             width="1600" height="1000" fetchpriority="high" decoding="async"
+             alt="An empty stage under green, yellow and pink spotlights: a pink guitar against an amp, a vintage microphone, a green MAP drum kit, a set list on the floor, and a lit marquee that reads Now booking, your band here">
+      </picture>
+    </a>
     <p class="updated">Watch them play, download their press kit, and message them directly. Every listing is checked by Moving Arts Program before it goes up.</p>
 
     <div class="top-ctas">
@@ -335,22 +346,20 @@ details p{margin:0 0 10px;}
 
 <script>
 /* Paste the "MAP Artists Corner" web app URL here (ends in /exec).
-   Empty, or ?demo=1 in the address = PREVIEW with sample cards. */
+   ?demo=1 in the address = PREVIEW with one sample card.
+   Empty = no list yet (the page says "be the first"). */
 var SCRIPT_URL = "";
 var MAP_WA = "919849690077";
 
 (function(){
   "use strict";
-  var DEMO = !SCRIPT_URL || /[?&]demo=1/.test(location.search);
+  var DEMO = /[?&]demo=1/.test(location.search);
   var grid = document.getElementById("grid"), statusEl = document.getElementById("status");
   var all = [], fCity = "", fGenre = "", q = "";
 
   var SAMPLE = [
-    {slug:"cream-pi", band:"Cream π", city:"Goa", genre:"Classic Rock", contact:"Sample contact", phone:"910000000000",
-     about:"SAMPLE CARD. Classic rock covers played loud and live. This is how a listing looks; the real one is written by the band.",
-     instagram:"", videos:["NKxY-m7X4fU"], photo:"https://img.youtube.com/vi/NKxY-m7X4fU/hqdefault.jpg", epk:"#", played:true},
     {slug:"sample-band", band:"Your Band Here", city:"Mumbai", genre:"Jazz", contact:"Sample contact", phone:"910000000000",
-     about:"SAMPLE CARD. A band with no photo and no video gets its initials instead.", instagram:"movingartsprogram", videos:[], photo:"", epk:"#", played:false}
+     about:"SAMPLE CARD. This is how a listing looks; the real one is written by the band.", instagram:"movingartsprogram", videos:[], photo:"", epk:"#", played:false}
   ];
 
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
@@ -459,6 +468,7 @@ var MAP_WA = "919849690077";
   document.getElementById("q").addEventListener("input", function(e){ q = e.target.value.trim().toLowerCase(); render(); });
 
   if(DEMO){ start(SAMPLE); return; }
+  if(!SCRIPT_URL){ start([]); return; }
   var CK = "map_artists_v1";
   try { var c = JSON.parse(localStorage.getItem(CK) || "null"); if(c && c.list) start(c.list); } catch(e){}
   fetch(SCRIPT_URL + "?action=list").then(function(r){ return r.json(); }).then(function(d){

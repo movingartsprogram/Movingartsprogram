@@ -14,9 +14,9 @@
 <meta property="og:title" content="Artists: get listed free on the MAP Artists Corner">
 <meta property="og:description" content="Your videos, your press kit, your booking contact, on movingartsprogram.com. Checked and listed by Moving Arts Program.">
 <meta property="og:url" content="https://movingartsprogram.com/artists/join/">
-<meta property="og:image" content="https://movingartsprogram.com/map-og.jpg">
+<meta property="og:image" content="https://movingartsprogram.com/artists/img/og-artists.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://movingartsprogram.com/map-og.jpg">
+<meta name="twitter:image" content="https://movingartsprogram.com/artists/img/og-artists.jpg">
 
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -343,12 +343,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 
 <script>
 /* Same "MAP Artists Corner" web app URL as /artists/ (ends in /exec).
-   Empty or ?demo=1 = PREVIEW: the form checks everything but sends nothing. */
+   ?demo=1 = PREVIEW: the form checks everything but sends nothing.
+   Empty = the form says sign-ups open soon. */
 var SCRIPT_URL = "";
 
 (function(){
   "use strict";
-  var DEMO = !SCRIPT_URL || /[?&]demo=1/.test(location.search);
+  var DEMO = /[?&]demo=1/.test(location.search);
+  if(!SCRIPT_URL && !DEMO){ document.getElementById("f").hidden = true; var m = document.getElementById("err"); m.textContent = "Sign-ups open very soon. Meanwhile, WhatsApp MAP on +91 98496 90077 to get on the list."; m.hidden = false; return; }
   var f = document.getElementById("f"), errEl = document.getElementById("err"), go = document.getElementById("go");
 
   function fail(m, field){ errEl.textContent = m; errEl.hidden = false; go.disabled = false; go.innerHTML = "&#127928; SEND MY LISTING"; if(field) field.focus(); else errEl.scrollIntoView({block:"center"}); }
