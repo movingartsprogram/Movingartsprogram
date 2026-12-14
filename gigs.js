@@ -17,6 +17,8 @@
      time      "HH:MM" 24h start time, or "" if not announced
      end       optional "HH:MM" 24h end time (same night), for Google
      venue     venue name;  area: town/village if known, else ""
+     street    optional street line, for Google (e.g. "Waadi / Trinity Beach")
+     pin       optional 6-digit PIN code, for Google
      who       short line-up for the billboard (keep it under ~20 letters)
      lineup    [{name, role}] full line-up
      blurb     one or two sentences about the night
@@ -107,6 +109,7 @@ window.MAP_GIGS = [
     name: "Solos & Sundowners",
     date: "2026-12-15", time: "17:30",
     venue: "People's Beach Shack", area: "Benaulim", board: "People's",
+    street: "Waadi / Trinity Beach", pin: "403716",
     who: "Elvis Lobo solo",
     lineup: [{name: "Elvis Lobo", role: "guitar & loopers"}],
     blurb: "The Boss goes solo at sunset, for the first time at People's: Elvis Lobo with his loopers and a little magic, layering sound as the sun slips into the sea. Not the same ol' rock, a sunset to meditate on. Waadi / Trinity Beach, Benaulim, with Ouro, premium spiced cashew feni.",
