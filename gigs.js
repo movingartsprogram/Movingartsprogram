@@ -115,6 +115,18 @@ window.MAP_GIGS = [
     images: ["/gigs/img/solos-and-sundowners.jpg"]
   },
   {
+    id: "atmasphere",
+    name: "AtmaSphere",
+    date: "2026-12-23", time: "20:00",
+    venue: "Domingos Gazebo, Hotel Blue Lagoon", area: "Benaulim", board: "Benaulim",
+    who: "Raul & Elvis Lobo",
+    lineup: [{name: "Raul Sengupta", role: "electronica, drums & percussion"}, {name: "Elvis Lobo", role: "guitar"}],
+    blurb: "A music and dance fusion project of artistic cultures and influences, unified in the common purpose of an internationally renowned duo: Raul Sengupta (tabla, congas, darbukka, drums and electronics) and Elvis Lobo (guitar), embracing a one-world view outside the traditional paradigms. At the all-new Domingos Gazebo, Hotel Blue Lagoon, Benaulim. Powered by Ouro.",
+    tickets: "free",
+    price: "Free entry · 8 PM onwards",
+    images: ["/gigs/img/atmasphere.jpg"]
+  },
+  {
     id: "rock-revival-5",
     name: "5th Rock Revival",
     date: "2027-01-16", time: "19:00", end: "23:00",
