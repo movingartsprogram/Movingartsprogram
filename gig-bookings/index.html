@@ -511,6 +511,39 @@ body.ticket-mode #tierNote,body.ticket-mode .poster-wrap{display:none !important
   #printArea .pa-qrcap{text-align:center;font-size:7pt;letter-spacing:1.5px;color:#666;margin-top:2mm;}
   #printArea .pa-foot{text-align:center;font-size:7.5pt;color:#555;margin-top:5mm;line-height:1.7;}
 }
+
+/* ---------- quick-book box (top of the page) ---------- */
+.qb{margin:6px 0 16px;padding:14px 12px;border:2px solid var(--phos);border-radius:14px;text-align:center;
+  background:rgba(124,252,0,.05);box-shadow:0 0 14px rgba(124,252,0,.18), inset 0 0 18px rgba(0,0,0,.35);}
+.qb[hidden]{display:none;}
+.qb-kick{font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:1px;color:var(--mag);margin:0 0 8px;}
+.qb-name{font-family:'VT323',monospace;font-size:28px;line-height:1.05;color:var(--vu);margin:0 0 4px;}
+.qb-when{font-family:'VT323',monospace;font-size:19px;line-height:1.15;color:var(--phos);margin:0 0 4px;}
+.qb-price{font-family:'VT323',monospace;font-size:19px;line-height:1.15;color:#fff;margin:0 0 6px;}
+.qb-price:empty{display:none;}
+.qb .cta{font-size:13px;padding:14px 18px;margin-top:6px;}
+
+/* ---------- readability pass (Dec 2026): nothing smaller than ~10px, buttons a thumb can hit ---------- */
+.wa-titlebar,.wa-content-title,.wa-pl-title{font-size:11.5px;}
+h3{font-size:13px;}
+.ripple-credit{font-size:10px;}
+.poster-cap{font-size:10px;}
+.vp-head{font-size:11px;}
+.form-field label{font-size:11px;}
+.cta{font-size:12px;padding:13px 18px;}
+.booking-id .lbl{font-size:10.5px;}
+.mg-arrow{min-width:44px;min-height:38px;font-size:13px;}
+.mg-body .mg-gate{font-size:9px;}
+.mg-foot a[href="/gigs/"]{font-size:9px;display:inline-block;padding:10px 0;line-height:1.6;}
+.rzp-trust,.rzp-methods{font-size:9.5px;}
+.ticket .t-k{font-size:10px;}
+.tq-cap{font-size:10px;}
+.cal-btn{font-size:11px;}
+.how-box strong{font-size:11px;}
+.tk-btns .share-btn{font-size:11px;}
+.find-title,.my-ev{font-size:11.5px;}
+.page-home-end .home-label{font-size:10px;}
+.share-btn{font-size:11px;min-height:40px;}
 </style>
 
 <!-- ═══ GOOGLE ANALYTICS 4 — same property as the homepage ═══════ -->
@@ -637,13 +670,34 @@ var FREE_ON = (function(){
         <!-- ═══ 1. THE PERMANENT TEXT — never changes between gigs ═══ -->
         <h2 class="page-title">BOOKINGS</h2>
 
-        <p>Welcome to a gig curated with a whole lotta love by Moving Arts Program.</p>
-        <p>Every rupee you pay here goes to the artists and the volunteers. MAP keeps nothing. We call it art contribution — music support money.</p>
-        <p>We work constantly to bring you the best music, and to use whatever technology it takes to make attending a gig completely hassle-free.</p>
-        <p>Thank you for booking with us. 🙏</p>
-        <span class="ripple">Let there be songs to fill the air…</span>
-        <p class="ripple-credit">— RIPPLE, GRATEFUL DEAD</p>
-        <p>Thanks again.</p>
+        <!-- ═══ 1b. THE GIG AT A GLANCE + BOOK NOW — first thing on the screen.
+             Filled at once from /gigs.js (the site's gig list) so nobody stares at a
+             loading screen; the Google Sheet's details replace it as soon as they arrive.
+             Hidden for ticket links (?t=) and while a free gig is on. ═══ -->
+        <section class="qb" id="quickBook" aria-label="This gig" hidden>
+          <p class="qb-kick" id="qbKick">NOW BOOKING</p>
+          <p class="qb-name" id="qbName"></p>
+          <p class="qb-when" id="qbWhen"></p>
+          <p class="qb-price" id="qbPrice"></p>
+          <a class="cta cta-block" id="qbBtn" href="#formWrap">BOOK NOW ↓</a>
+        </section>
+        <script src="/gigs.js"></script>
+        <script>
+        (function(){
+          if(/[?&]t=[A-Za-z0-9]+/.test(location.search) || window.FREE_ON) return;
+          var list = window.MAP_GIGS_UPCOMING ? window.MAP_GIGS_UPCOMING() : [];
+          var g = null;
+          for(var i = 0; i < list.length; i++){ if(list[i].tickets === "online"){ g = list[i]; break; } }
+          if(!g) return;
+          var t = "";
+          if(g.time){ var h = +g.time.slice(0,2), mi = g.time.slice(3); t = " · " + ((h % 12) || 12) + (mi !== "00" ? "." + mi : "") + (h < 12 ? " AM" : " PM"); }
+          document.getElementById("qbName").textContent = g.name.toUpperCase();
+          document.getElementById("qbWhen").textContent = g.day + t + " · " + g.venue + (g.area ? ", " + g.area : "");
+          document.getElementById("qbPrice").textContent = g.lowPrice ? "TICKETS FROM ₹" + g.lowPrice : "";
+          document.getElementById("quickBook").hidden = false;
+        })();
+        </script>
+
 
         <!-- ═══ 2. THE POSTER — swap this file each gig, name stays the same ═══ -->
         <div class="poster-wrap">
@@ -709,11 +763,6 @@ var FREE_ON = (function(){
         <div id="formWrap">
           <h3>YOUR BOOKING</h3>
 
-          <!-- Shown only inside Instagram / Facebook / Snapchat's own browser (filled in by script) -->
-          <div class="inapp-note" id="inappNote" hidden>
-            <p id="inappText"></p>
-            <a class="cta cta-block cta-gold" id="inappBtn" hidden>OPEN THIS PAGE IN CHROME</a>
-          </div>
 
           <div class="form-field">
             <label for="fName">NAME</label>
@@ -741,6 +790,12 @@ var FREE_ON = (function(){
           </div>
 
           <div class="hp"><label for="fWebsite">Leave this blank</label><input type="text" id="fWebsite" tabindex="-1" autocomplete="off"></div>
+
+          <!-- Shown only inside Instagram / Facebook / Snapchat's own browser (filled in by script). Sits right above the pay button. -->
+          <div class="inapp-note" id="inappNote" hidden>
+            <p id="inappText"></p>
+            <a class="cta cta-block cta-gold" id="inappBtn" hidden>OPEN THIS PAGE IN CHROME</a>
+          </div>
 
           <p class="err" id="formErr"></p>
 
@@ -775,7 +830,6 @@ var FREE_ON = (function(){
               Curated with WHOLE LOTTA LOVE by Moving Arts Program.<br>
               Enquiries &amp; collaborations: PK · <a href="tel:+919849690077">98496 90077</a></p>
           </section>
-          <script src="/gigs.js"></script>
           <script>
           /* Other gigs coming up: built from /gigs.js, one card at a time, auto-advancing. */
           (function(){
@@ -953,6 +1007,15 @@ var FREE_ON = (function(){
           <button type="button" class="cta cta-block cta-gold" id="findBtn">FIND MY TICKETS</button>
           <div id="findResult"></div>
         </div>
+
+        <!-- ═══ 5f. THE PERMANENT TEXT — never changes between gigs (moved here from the top, Dec 2026) ═══ -->
+        <p>Welcome to a gig curated with a whole lotta love by Moving Arts Program.</p>
+        <p>Every rupee you pay here goes to the artists and the volunteers. MAP keeps nothing. We call it art contribution — music support money.</p>
+        <p>We work constantly to bring you the best music, and to use whatever technology it takes to make attending a gig completely hassle-free.</p>
+        <p>Thank you for booking with us. 🙏</p>
+        <span class="ripple">Let there be songs to fill the air…</span>
+        <p class="ripple-credit">— RIPPLE, GRATEFUL DEAD</p>
+        <p>Thanks again.</p>
 
         <!-- ═══ 6. BACK TO HOME ═══ -->
         <div class="page-home-end">
@@ -1301,6 +1364,36 @@ retryLoad = function(){
   retryLoadFirst();
 };
 if(!TICKET_MODE && !FREE_ON) setTimeout(showSlowNote, NET_WAIT);
+
+/* ---------- quick-book box at the top: follow the Sheet once it answers ---------- */
+(function(){
+  var box = document.getElementById("quickBook");
+  if(!box || TICKET_MODE || FREE_ON) return;
+  var renderEventQB = renderEvent;
+  renderEvent = function(){
+    renderEventQB();
+    if(!EVENT_LIVE) return;
+    var btn = document.getElementById("submitBtn"), qb = document.getElementById("qbBtn");
+    if(multiGig()){
+      document.getElementById("qbKick").textContent = "NOW BOOKING";
+      document.getElementById("qbName").textContent = EVENTS.length + " GIGS ON SALE";
+      document.getElementById("qbWhen").textContent = "Pick yours below.";
+      document.getElementById("qbPrice").textContent = "";
+    } else {
+      document.getElementById("qbName").textContent = EVENT.name;
+      document.getElementById("qbWhen").textContent = [EVENT.date, EVENT.time, EVENT.venue].filter(function(x){ return x && x !== "—"; }).join(" · ");
+      document.getElementById("qbPrice").textContent = EVENT.price ? tierLine() : "";
+    }
+    qb.textContent = (btn && btn.disabled && !BUSY) ? btn.textContent + " ↓" : "BOOK NOW ↓";
+    box.hidden = false;
+  };
+  document.getElementById("qbBtn").addEventListener("click", function(e){
+    e.preventDefault();
+    var f = document.getElementById("formWrap");
+    if(f && f.scrollIntoView) f.scrollIntoView({behavior: "smooth", block: "start"});
+    mapTrack("quick_book_click", {event_name: EVENT_LIVE ? EVENT.name : document.getElementById("qbName").textContent});
+  });
+})();
 
 /* ---------- validation ---------- */
 function showErr(msg){
@@ -2084,8 +2177,8 @@ function inAppBrowser_(){
   if(!app || TICKET_MODE) return;
   var android = /Android/i.test(navigator.userAgent || "");
   document.getElementById("inappText").textContent = android
-    ? "You're in " + app + "'s browser. Paying with GPay works best in Chrome — tap the button below, then book there."
-    : "You're in " + app + "'s browser. Paying with GPay works best in Safari or Chrome — tap ··· at the top right, choose \"Open in external browser\", then book there.";
+    ? "You're in " + app + "'s browser. Booking works right here, but GPay works best in Chrome. To pay there instead, tap Open this page in Chrome."
+    : "You're in " + app + "'s browser. Booking works right here, but GPay works best in Safari or Chrome. To pay there instead, tap ··· at the top right and choose \"Open in external browser\".";
   if(android){
     var b = document.getElementById("inappBtn");
     b.href = "intent://" + location.host + location.pathname + location.search +
