@@ -435,6 +435,13 @@ input[type=range].wa-vol::-moz-range-thumb{
 .dead-cta-big{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.5;color:#fff;letter-spacing:.04em;}
 .dead-cta-sub{font-size:13px;color:var(--vu);}
 .dead-cta:hover,.dead-cta:focus-visible{box-shadow:0 0 22px rgba(255,47,176,.6);}
+/* Rock Revival: same pill as the Dead link, in rock-show green */
+.rr-cta,.rr-cta:visited{background:linear-gradient(180deg,#1f4a1f 0%,#0d220d 100%);border-color:rgba(124,252,0,.55);box-shadow:0 0 14px rgba(124,252,0,.3);}
+.rr-cta:hover,.rr-cta:focus-visible{box-shadow:0 0 22px rgba(124,252,0,.55);}
+/* plain link under OUR PROGRAMS to the Upcoming Gigs page */
+#siteNavPlaylist .pl-foot{text-align:center;padding:2px 10px 8px;}
+#siteNavPlaylist .pl-foot a{display:inline-block;padding:10px 6px;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.6;color:var(--vu);text-decoration:none;letter-spacing:.04em;}
+#siteNavPlaylist .pl-foot a:hover,#siteNavPlaylist .pl-foot a:focus-visible{color:#fff;text-shadow:0 0 8px rgba(255,225,53,.8);}
 .wa-dead-btn .feni-sub{color:var(--vu);text-shadow:0 0 6px rgba(255,225,53,.75);}
 /* Tie-dye (owner, 7 Dec 2026): a slowly turning rainbow spiral behind the label, with a soft dark veil so the text stays readable. Size unchanged. */
 .wa-toggle.wa-dead-btn{position:relative;overflow:hidden;isolation:isolate;background:#2a1622;}
@@ -811,6 +818,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
       "image": "https://movingartsprogram.com/map-og.jpg",
       "description": "Moving Arts Program is a pro-bono live music platform based in Goa, India, founded by filmmaker Prashant Kumar. It curates and produces six recurring concert series across North and South Goa, spotlighting original, independent, and non-commercial music.",
       "founder": { "@type": "Person", "name": "Prashant Kumar" },
+      "foundingDate": "2023",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "02, Celebrity Kingdom Palace, Behind Laxmi Temple, Benaulim",
@@ -1103,6 +1111,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
       <div class="page" id="page-rock">
         <h2 class="page-title">ROCK REVIVAL FESTIVAL</h2>
         <p class="page-kicker">Rock isn't dead. It just needs a reminder.</p>
+        <a class="dead-cta rr-cta" href="/rock-revival/" onclick="mapTrack('rock_page_click',{from:'home_section_top'})"><span class="dead-cta-big">&#127928; NEXT ROCK REVIVAL</span><span class="dead-cta-sub">line-up &middot; tickets &middot; parking &amp; FAQ &rarr;</span></a>
         <figure class="poster"><img width="360" height="399" decoding="async" loading="lazy" src="/rock-revival-festival-poster.jpg" alt="Rock Revival Festival — poster"><figcaption>TAP TO ZOOM</figcaption></figure>
         <p>Every three to four months, MAP turns the volume all the way up. Rock Revival celebrates the music that shaped us — hard rock, classic rock, metal — played loud, played live, played with everything these bands have got.</p>
         <h3>THE FORMAT</h3>
@@ -1162,7 +1171,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
         <h3>ABOUT THE FOUNDER</h3>
         <p>Prashant is a filmmaker, advertising veteran, a serial entrepreneur and passionate music promoter. He has directed hundreds of ads and documentaries and been part of many start-ups. He made his feature film debut with Mithai—a Telugu dark comedy tribute to The Big Lebowski. In true Lebowski fashion, the film tanked theatrically across 24 countries, only to later achieve a massive cult following in the digital space garnering more than 10 million views after being taken off from Amazon Prime.</p>
         <p>Following this "commercial debacle," Prashant relocated to Goa in 2019, pivoting to his first true love: music.</p>
-        <p>A music connoisseur at heart who has been promoting gigs and independent artists since 2003, Prashant launched his Goa music promotion initiative in 2021. For him, this isn't a career—it's a passion project.</p>
+        <p>A music connoisseur at heart who has been promoting gigs and independent artists since 2003, Prashant founded Moving Arts Program in Goa in 2023. For him, this isn't a career—it's a passion project.</p>
         <div class="page-home-end"><button type="button" class="wa-btn" onclick="showPage('home')" aria-label="Home" title="Home">⌂</button></div>
       </div>
 
@@ -1244,6 +1253,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
       <li data-page="outcasts" tabindex="0"><span class="pl-name">05. The Outcasts</span><span class="pl-dur">2×/YR</span></li>
       <li data-page="vinyl" tabindex="0"><span class="pl-name">06. Vinyl Resurrection w/ Bobby</span><span class="pl-dur">SESSIONS</span></li>
     </ul>
+    <div class="pl-foot"><a href="/gigs/" onclick="mapTrack('all_gigs_click',{from:'home_programs'})">&#128197; ALL UPCOMING GIGS IN GOA &rarr;</a></div>
   </div>
 </div>
 

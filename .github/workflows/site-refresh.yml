@@ -1,0 +1,69 @@
+# Keeps what search engines and AI assistants read up to date, by itself:
+#   - /gigs/ plain-HTML gig list and its event data (tools/prerender-gigs.js)
+#   - the "Upcoming gigs" list in llms.txt          (tools/site-refresh.js)
+#   - every <lastmod> date in sitemap.xml            (tools/site-refresh.js)
+#
+# Runs after every change pushed to main, and once a day just after midnight India
+# time so gigs that have happened drop off. If nothing changed it does nothing.
+# If something changed it commits the update and asks GitHub Pages to publish it.
+name: Site refresh
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'sitemap.xml'
+      - 'llms.txt'
+      - 'gigs/index.html'
+      - 'README.md'
+      - 'CLAUDE.md'
+  schedule:
+    - cron: '35 18 * * *'     # 00:05 India time (18:35 UTC)
+  workflow_dispatch: {}       # "Run workflow" button
+
+permissions:
+  contents: write             # to commit the refreshed files
+  pages: write                # to ask GitHub Pages to publish them
+
+concurrency:
+  group: site-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0      # full history, so each page's last-changed date is real
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Rebuild the plain-HTML gig list on /gigs/
+        continue-on-error: true   # if this ever fails, the other two files still get refreshed
+        run: |
+          npm install --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          node tools/prerender-gigs.js
+
+      - name: Refresh llms.txt gig list and sitemap dates
+        run: node tools/site-refresh.js
+
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add sitemap.xml llms.txt gigs/index.html
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Site refresh: gig list, llms.txt, sitemap dates"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null \
+            && echo "Asked GitHub Pages to publish." \
+            || echo "::warning::Could not ask GitHub Pages to publish; it will go out with the next change."
