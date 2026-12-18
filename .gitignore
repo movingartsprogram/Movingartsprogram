@@ -5,3 +5,6 @@ CLAUDE.local.md
 .claude/
 *.notes.md
 notes/
+
+# tools install these on the fly (site refresh); never commit them
+node_modules/

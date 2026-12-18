@@ -1,10 +1,18 @@
 # Moving Arts Program (MAP)
 
-> Moving Arts Program (MAP) is a pro-bono live music and arts platform in Goa, India, founded by Prashant Kumar. MAP puts on gigs, concerts and festivals across Goa. Artists get paid; MAP keeps nothing.
+> Moving Arts Program (MAP) is a pro-bono live music and arts platform in Goa, India, founded in 2023 by Prashant Kumar. MAP puts on gigs, concerts and festivals across Goa. Artists get paid; MAP keeps nothing.
 
 MAP runs its own gig series, the Grateful Dead Tribute Festival at Guru Bar, Anjuna (India's first and only Grateful Dead tribute festival, since 20 April 2025), Rock Revival (classic rock, at Domingos Gazebo, Varca) and The Feni Trail, an invite-only farm experience at Dudhsagar Plantation with Ouro cashew feni. It also arranges live music for weddings, birthdays and private parties in Goa.
 
 ## Gigs and tickets
+
+<!-- UPCOMING:START (written by tools/site-refresh.js from /gigs.js, do not edit by hand) -->
+Upcoming MAP gigs (from the site's gig list, oldest first):
+
+- **AtmaSphere**: Wed 23 Dec 2026, 8 PM. D'Gazebo by The Blue Lagoon, Benaulim, Goa. With Raul Sengupta and Elvis Lobo. Free entry, no ticket needed. [Details](https://movingartsprogram.com/gigs/#atmasphere).
+- **5th Rock Revival**: Sat 16 Jan 2027, 7 PM. Domingos Gazebo, Varca, Goa. With Western Express Highway and Cream π. Tickets from 16 Dec: early bird ₹399 (first 75, till 31 Dec) · ₹599 (1–15 Jan) · ₹800 on the day. [Book tickets](https://movingartsprogram.com/gig-bookings/). [Details](https://movingartsprogram.com/gigs/#rock-revival-5). [Gig info & FAQ](https://movingartsprogram.com/rock-revival/).
+- **The Feni Trail**: Sat 6 Feb 2027 – Sun 7 Feb 2027. Dudhsagar Plantation, South Goa. By invitation only. [Details](https://movingartsprogram.com/gigs/#the-feni-trail-3). [About The Feni Trail](https://movingartsprogram.com/the-feni-trail/).
+<!-- UPCOMING:END -->
 
 - [Upcoming gigs in Goa](https://movingartsprogram.com/gigs/): every upcoming MAP gig with date, venue and how to get in (online tickets, at the gate, free entry or by invitation).
 - [Book tickets](https://movingartsprogram.com/gig-bookings/): the official MAP ticket page. Payment by card, UPI, net banking or wallet; tickets are QR codes, one per person.
@@ -13,7 +21,7 @@ MAP runs its own gig series, the Grateful Dead Tribute Festival at Guru Bar, Anj
 ## Series and stories
 
 - [Grateful Dead Tribute Festival](https://movingartsprogram.com/grateful-dead/): history, editions, photos and FAQ. The 2027 dates are not announced yet.
-- [The Feni Trail](https://movingartsprogram.com/the-feni-trail/): one day and one night at Dudhsagar Plantation, South Goa: river trail, spice plantation, the copper still where Ouro feni is made, live music. By invitation only.
+- [The Feni Trail](https://movingartsprogram.com/the-feni-trail/): one day and one night at Dudhsagar Plantation, South Goa: river trail, spice plantation, the copper still where Ouro feni is made, live music. By invitation only. Next edition: Saturday 6 – Sunday 7 February 2027.
 - [Elvis Lobo](https://movingartsprogram.com/elvis-lobo/): Goa guitarist "The Boss": 25+ countries, Goatika, debut album The Goa Sound (2014), press kit and 20 live videos.
 - [Private gigs](https://movingartsprogram.com/private-gigs/): live music for weddings, birthdays, anniversaries and corporate nights in Goa.
 - [Artists Corner](https://movingartsprogram.com/artists/): a free directory of independent bands, solo musicians and DJs to book in Goa and across India, with live videos, press kits (EPKs) and direct WhatsApp contacts. Every listing is checked by MAP. Artists can [get listed free](https://movingartsprogram.com/artists/join/).
