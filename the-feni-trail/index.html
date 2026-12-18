@@ -28,12 +28,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/crimsonpro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts served from this site (was Google Fonts): one less server to reach, faster inside Instagram's browser */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600 700;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2');}
+@font-face{font-family:'Crimson Pro';font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/crimsonpro-latin.woff2) format('woff2');}
+@font-face{font-family:'Crimson Pro';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/crimsonpro-italic-latin.woff2) format('woff2');}
+@font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/spacemono-latin.woff2) format('woff2');}</style>
 <link rel="preload" as="image" href="img/river.webp" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="img/reel-poster.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Space+Mono&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Space+Mono&display=swap"></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -216,7 +219,7 @@ a.inline:hover{text-decoration-color:var(--gold);}
 .chapter:nth-of-type(even){background:var(--forest-2);}
 .chap-no{
   display:flex;align-items:center;gap:14px;margin-bottom:22px;
-  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--gold);
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;color:var(--gold);
 }
 .chap-no::after{content:'';flex:1;height:1px;background:var(--gold-line);transform-origin:left;}
 .center .chap-no{justify-content:center;}
@@ -225,8 +228,8 @@ a.inline:hover{text-decoration-color:var(--gold);}
 /* ---------- fixed chrome: scroll progress + home pill ---------- */
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:50;background:var(--gold);transform:scaleX(0);transform-origin:left;}
 .home-pill{
-  position:fixed;top:14px;left:14px;z-index:40;padding:8px 14px;border-radius:999px;
-  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+  position:fixed;top:14px;left:14px;z-index:40;padding:11px 16px;border-radius:999px;
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
   color:var(--gold);background:rgba(8,22,16,.55);border:1px solid var(--gold-line);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .3s,color .3s;
 }
@@ -306,8 +309,8 @@ a.inline:hover{text-decoration-color:var(--gold);}
 .partner img{flex:0 0 auto;}
 .partner .dud{width:52px;height:52px;}
 .partner .ouro{height:38px;width:auto;}
-.partner span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.24em;line-height:1.5;text-align:left;text-transform:uppercase;}
-.partner small{display:block;font-family:'Space Mono',monospace;font-size:8.5px;letter-spacing:.16em;color:var(--cream-dim);text-transform:uppercase;margin-top:3px;}
+.partner span{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;line-height:1.5;text-align:left;text-transform:uppercase;}
+.partner small{display:block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--cream-dim);text-transform:uppercase;margin-top:3px;}
 .partner.ouro-link{flex-direction:column;gap:0;}
 .partner.ouro-link small{text-align:center;}
 .partners .divider{width:1px;height:46px;background:var(--gold-line);}
@@ -317,7 +320,7 @@ a.inline:hover{text-decoration-color:var(--gold);}
 /* the film: the Insta reel, framed like the slides */
 .reel{width:min(100%,340px);margin:28px auto 6px;padding:6px;border:1px solid var(--gold-line);background:rgba(5,12,8,.6);}
 .reel video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#050c08;}
-.reel figcaption{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding:10px 4px 4px;}
+.reel figcaption{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding:10px 4px 4px;}
 .hero .headline{font-family:'Fraunces',Georgia,serif;font-weight:700;color:var(--cream);line-height:1.05;margin:0;max-width:none;font-size:clamp(56px,15vw,112px);letter-spacing:-.01em;}
 .hero .headline .w{display:inline-block;}
 .hero h1.kicker{line-height:1.6;font-weight:400;color:var(--gold);}
@@ -325,11 +328,41 @@ a.inline:hover{text-decoration-color:var(--gold);}
 .hero .gold-italic{font-size:24px;margin-top:16px;}
 .scroll-cue{
   position:absolute;left:50%;bottom:26px;z-index:2;transform:translateX(-50%);
-  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--gold);text-decoration:none;
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;color:var(--gold);text-decoration:none;
   display:flex;flex-direction:column;align-items:center;gap:8px;
 }
 .scroll-cue::after{content:'';width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top;}
 @keyframes cue{0%{transform:scaleY(0);}50%{transform:scaleY(1);}100%{transform:scaleY(1);opacity:0;}}
+
+/* ---------- first screen: say what it is, then the button (no fade-in) ---------- */
+.map-logo.small{width:150px;margin-bottom:20px;padding:10px 16px;border-radius:18px;}
+.hero-title{font-family:'Fraunces',Georgia,serif;font-weight:700;color:var(--cream);line-height:1;margin:0 0 16px;
+  font-size:clamp(50px,13.5vw,100px);letter-spacing:-.01em;}
+.hero-title .h1-sub{display:block;margin-top:14px;font-family:'Space Mono',monospace;font-weight:400;font-size:12px;text-shadow:0 1px 10px rgba(8,22,16,.95);
+  letter-spacing:.22em;line-height:1.6;text-transform:uppercase;color:var(--gold);}
+.hero .hero-what{font-size:21px;line-height:1.45;max-width:32ch;margin:0 auto 16px;color:var(--cream);text-shadow:0 1px 14px rgba(8,22,16,.95),0 0 2px rgba(8,22,16,.8);}
+.hero-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto;padding:0;list-style:none;}
+.hero-facts li{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi);
+  padding:6px 12px;border:1px solid var(--gold-line);border-radius:999px;background:rgba(8,22,16,.78);text-shadow:0 1px 6px rgba(8,22,16,.9);}
+.hero .btn.wa{margin-top:20px;}
+.hero .hero-note{font-size:17px;color:var(--cream);margin:12px auto 0;text-shadow:0 0 3px rgba(8,22,16,1),0 1px 14px rgba(8,22,16,1),0 0 26px rgba(8,22,16,.85);}
+.hero .partners{margin:30px auto 0;}
+.hero .headline.film{margin-top:34px;font-size:clamp(40px,10vw,76px);}
+
+/* ---------- floating "I'm interested" ---------- */
+.float-interest{
+  position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;
+  display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;white-space:nowrap;
+  font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+  color:var(--forest);background:var(--gold);border:1px solid var(--gold-hi);
+  box-shadow:0 12px 30px rgba(0,0,0,.55);
+  transform:translate(-50%,160%);opacity:0;pointer-events:none;
+  transition:transform .45s var(--ease),opacity .35s;
+}
+.float-interest.show{transform:translate(-50%,0);opacity:1;pointer-events:auto;}
+/* room under the footer so the floating button never sits on top of HOME */
+footer.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+.float-interest:hover{background:var(--gold-hi);}
 
 /* ======================= THE PLAN ======================= */
 .plan .sub{font-style:italic;color:var(--gold);font-size:22px;margin:-6px 0 0;}
@@ -346,7 +379,7 @@ a.inline:hover{text-decoration-color:var(--gold);}
 .plan-list .n{
   position:absolute;left:-52px;top:12px;width:35px;height:35px;border-radius:50%;z-index:1;
   display:flex;align-items:center;justify-content:center;
-  font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);
+  font-family:'Space Mono',monospace;font-size:12px;color:var(--gold);
   background:var(--forest-2);border:1px solid var(--gold-line);transition:background .5s,color .5s,border-color .5s,box-shadow .5s;
 }
 .plan-list li.lit .n{background:var(--gold);color:var(--forest);border-color:var(--gold);box-shadow:0 0 0 6px rgba(201,166,72,.12);}
@@ -374,7 +407,7 @@ a.inline:hover{text-decoration-color:var(--gold);}
 .tile:hover img{transform:scale(1.06);}
 .tile figcaption{
   position:absolute;left:14px;bottom:14px;background:rgba(8,20,13,.85);
-  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.24em;color:var(--gold);padding:5px 9px;
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:var(--gold);padding:5px 9px;
 }
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;border-top:1px solid var(--gold-line);padding-top:20px;}
 .cols .kicker{margin-bottom:8px;}
@@ -458,7 +491,7 @@ a.inline:hover{text-decoration-color:var(--gold);}
 .then-now img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.4s ease;}
 .then-now img.today{opacity:0;}
 .then-now.is-today img.today{opacity:1;}
-.then-now .labels{display:flex;justify-content:space-between;margin-top:8px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.24em;}
+.then-now .labels{display:flex;justify-content:space-between;margin-top:8px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;}
 .then-now .labels span{color:var(--cream-dim);transition:color .6s;}
 .then-now:not(.is-today) .labels .l-then,.then-now.is-today .labels .l-now{color:var(--gold);}
 .then-now .bar{height:1px;background:var(--gold-line);margin-top:8px;position:relative;}
@@ -481,7 +514,7 @@ a.inline:hover{text-decoration-color:var(--gold);}
 .edition img{width:100%;height:100%;object-fit:cover;display:block;transform:none;}
 .edition .play{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(8,22,16,.7);border:1px solid var(--gold);}
 .edition .play::after{content:'';position:absolute;left:17px;top:13px;border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent var(--gold);}
-.edition .cap{display:block;padding:10px 6px 6px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
+.edition .cap{display:block;padding:10px 6px 6px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
 .edition .cap b{display:block;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(17px,4.4vw,21px);letter-spacing:0;text-transform:none;color:var(--cream);margin-top:4px;}
 @media (max-width:420px){.editions{grid-template-columns:1fr;}}
 .interest{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(24px,6.4vw,32px);color:var(--cream);margin:36px 0 8px;}
@@ -504,7 +537,7 @@ a.inline:hover{text-decoration-color:var(--gold);}
 .faq details p{margin:10px 0 0;}
 
 footer{
-  display:flex;justify-content:space-between;align-items:center;font-family:'Space Mono',monospace;font-size:11px;
+  display:flex;justify-content:space-between;align-items:center;font-family:'Space Mono',monospace;font-size:12px;
   letter-spacing:.3em;color:var(--gold);padding:26px 0 40px;
 }
 footer a{text-decoration:none;}
@@ -567,9 +600,21 @@ function gtag(){dataLayer.push(arguments);}
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="fx" data-fx="fireflies" data-count="18" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker rv" style="--d:100ms">A Moving Arts Program original</p>
-    <img class="map-logo rv" style="--d:250ms" src="/map-logo-arts-and-beyond.png" width="320" height="182" alt="Moving Arts Program — Arts &amp; Beyond">
-    <div class="partners rv" style="--d:420ms">
+    <!-- FIRST SCREEN: what it is, when, and the button. No fade-in here on purpose:
+         visitors from Instagram decide in about two seconds. -->
+    <p class="kicker">A Moving Arts Program original</p>
+    <img class="map-logo small" src="/map-logo-arts-and-beyond.png" width="320" height="182" alt="Moving Arts Program — Arts &amp; Beyond">
+    <h1 class="hero-title">The Feni Trail<span class="h1-sub">An offbeat Goa farm experience, for a selected few</span></h1>
+    <p class="hero-what">One day and one night on a working farm in hidden South Goa: a river trail, the cashew feni still, a natural pool, barbecue, and Elvis Lobo live under the sky.</p>
+    <ul class="hero-facts" aria-label="At a glance">
+      <li>1 day · 1 night</li>
+      <li>By invitation</li>
+      <!-- the line to change per edition: when the next one is (matches THE PLAN dates below) -->
+      <li>Next: Sat 6 – Sun 7 Feb</li>
+    </ul>
+    <a class="btn wa feni-interest" id="feniInterestTop" data-loc="top" href="https://wa.me/919849690077?text=Yess%20I%20am%20interested%20in%20the%20next%20one%2C%20please%20let%20me%20know%20when%20is%20the%20next%20one%20happening." target="_blank" rel="noopener noreferrer">Yess, I'm interested <span class="arr">&rarr;</span></a>
+    <p class="hero-note">Tap to say hello on WhatsApp. We'll send you the invite.</p>
+    <div class="partners">
       <a class="partner" href="https://www.dudhsagarplantation.com" target="_blank" rel="noopener noreferrer" title="Dudhsagar Plantation">
         <picture><source srcset="img/dudhsagar-logo.webp" type="image/webp"><img class="dud" src="img/dudhsagar-logo.png" width="90" height="90" alt="Dudhsagar Plantation logo"></picture>
         <span>Dudhsagar<br>Plantation</span>
@@ -580,17 +625,16 @@ function gtag(){dataLayer.push(arguments);}
         <small>Spiced premium cashew feni</small>
       </a>
     </div>
-    <h1 class="kicker rv" style="--d:560ms">The Feni Trail &nbsp;·&nbsp; an offbeat Goa farm experience, for a selected few</h1>
-    <p class="headline film"><span class="w" style="--d:750ms">This is</span> <span class="w" style="--d:950ms">how it goes.</span></p>
-    <figure class="reel rv" style="--d:1150ms">
+    <p class="headline film"><span class="w" style="--d:300ms">This is</span> <span class="w" style="--d:500ms">how it goes.</span></p>
+    <figure class="reel rv">
       <video id="feniReel" controls playsinline preload="none" width="720" height="1280" poster="img/reel-poster.webp" aria-label="The Feni Trail film: a day and a night on the farm, with Elvis Lobo on guitar">
         <source src="video/feni-trail-reel.mp4" type="video/mp4">
       </video>
       <figcaption>Tap to play &nbsp;·&nbsp; sound on &nbsp;·&nbsp; 2 min</figcaption>
     </figure>
-    <hr class="rule rv" style="--d:1300ms">
-    <p class="rv" style="--d:1400ms">One day, one night, one farm, a selected few. Hosted by us, only on invitation.</p>
-    <p class="gold-italic rv" style="--d:1550ms">See you at the next one.</p>
+    <hr class="rule rv">
+    <p class="rv">One day, one night, one farm, a selected few. Hosted by us, only on invitation.</p>
+    <p class="gold-italic rv">See you at the next one.</p>
   </div>
   <a class="scroll-cue" href="#plan">THE PLAN</a>
 </header>
@@ -765,7 +809,7 @@ function gtag(){dataLayer.push(arguments);}
     </div>
     <p class="interest rv">Yess, I am interested in the next one.</p>
     <p class="rv">Say hello on WhatsApp. If you're interested, we'll send you the invite for the next one.</p>
-    <a class="btn wa rv" id="feniInterestBtn" href="https://wa.me/919849690077?text=Yess%20I%20am%20interested%20in%20the%20next%20one%2C%20please%20let%20me%20know%20when%20is%20the%20next%20one%20happening." target="_blank" rel="noopener noreferrer">Yess, I'm interested <span class="arr">&rarr;</span></a>
+    <a class="btn wa rv feni-interest" id="feniInterestBtn" data-loc="bottom" href="https://wa.me/919849690077?text=Yess%20I%20am%20interested%20in%20the%20next%20one%2C%20please%20let%20me%20know%20when%20is%20the%20next%20one%20happening." target="_blank" rel="noopener noreferrer">Yess, I'm interested <span class="arr">&rarr;</span></a>
   </div>
 </section>
 
@@ -783,6 +827,9 @@ function gtag(){dataLayer.push(arguments);}
 </section>
 
 <footer class="wrap"><span>THE FENI TRAIL</span><a href="/">&#8962; HOME</a></footer>
+
+<!-- floating "I'm interested": shows while reading, hides when either big button or the film is on screen -->
+<a class="float-interest feni-interest" id="feniInterestFloat" data-loc="floating" href="https://wa.me/919849690077?text=Yess%20I%20am%20interested%20in%20the%20next%20one%2C%20please%20let%20me%20know%20when%20is%20the%20next%20one%20happening." target="_blank" rel="noopener noreferrer" tabindex="-1">Yess, I'm interested <span aria-hidden="true">&rarr;</span></a>
 
 <script>
 (function(){
@@ -863,6 +910,25 @@ function gtag(){dataLayer.push(arguments);}
   window.addEventListener('resize', onScroll);
   onScroll();
 
+  /* ---- floating "I'm interested": only when neither big button is in view ---- */
+  var flt = document.getElementById('feniInterestFloat');
+  var bigBtns = [document.getElementById('feniInterestTop'), document.getElementById('feniInterestBtn'), document.querySelector('.hero .reel')].filter(Boolean);
+  if(flt && bigBtns.length && 'IntersectionObserver' in window){
+    var inView = new Set();
+    var setFloat = function(){
+      var show = inView.size === 0 && window.scrollY > 200;
+      flt.classList.toggle('show', show);
+      flt.tabIndex = show ? 0 : -1;
+      flt.setAttribute('aria-hidden', show ? 'false' : 'true');
+    };
+    var bio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) inView.add(e.target); else inView.delete(e.target); });
+      setFloat();
+    });
+    bigBtns.forEach(function(b){ bio.observe(b); });
+    window.addEventListener('scroll', setFloat, {passive:true});
+  }
+
   /* ---- 1984 → today crossfade: auto, tap to switch ---- */
   var tn = document.getElementById('thenNow'), timer = null;
   function flip(){ tn.classList.toggle('is-today'); }
@@ -885,7 +951,7 @@ function gtag(){dataLayer.push(arguments);}
 document.addEventListener("click", function(e){
   var a = e.target.closest("a"); if(!a || typeof gtag !== "function") return;
   try{
-    if(a.id === "feniInterestBtn") gtag("event", "feni_next_interest", {method:"whatsapp"});
+    if(a.classList.contains("feni-interest")) gtag("event", "feni_next_interest", {method:"whatsapp", location:a.getAttribute("data-loc") || "bottom"});
     if(/^feniEd[12]$/.test(a.id)) gtag("event", "feni_edition_click", {edition:+a.id.slice(-1)});
     else if(a.id === "feniFilm1" || a.id === "feniFilm2") gtag("event", "feni_film_click", {edition:+a.id.slice(-1)});
     else if(a.href.indexOf("ourodegoa.in") > -1) gtag("event", "partner_click", {partner:"ouro"});
