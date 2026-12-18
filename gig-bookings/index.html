@@ -1373,7 +1373,12 @@ if(!TICKET_MODE && !FREE_ON) setTimeout(showSlowNote, NET_WAIT);
   var renderEventQB = renderEvent;
   renderEvent = function(){
     renderEventQB();
-    if(!EVENT_LIVE) return;
+    if(!EVENT_LIVE){
+      /* the Sheet hasn't answered yet (or failed and the page is retrying): don't invite a booking the form can't take */
+      var sb = document.getElementById("submitBtn"), q = document.getElementById("qbBtn");
+      if(sb && sb.disabled && !BUSY){ q.textContent = "LOADING THE GIG…"; q.classList.add("qb-off"); }
+      return;
+    }
     var btn = document.getElementById("submitBtn"), qb = document.getElementById("qbBtn");
     var off = !!(btn && btn.disabled && !BUSY);
     if(multiGig() && PICKED < 0){
