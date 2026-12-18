@@ -522,6 +522,7 @@ body.ticket-mode #tierNote,body.ticket-mode .poster-wrap{display:none !important
 .qb-price{font-family:'VT323',monospace;font-size:19px;line-height:1.15;color:#fff;margin:0 0 6px;}
 .qb-price:empty{display:none;}
 .qb .cta{font-size:13px;padding:14px 18px;margin-top:6px;}
+.qb .cta.qb-off{opacity:.55;box-shadow:none;filter:saturate(.6);}
 
 /* ---------- readability pass (Dec 2026): nothing smaller than ~10px, buttons a thumb can hit ---------- */
 .wa-titlebar,.wa-content-title,.wa-pl-title{font-size:11.5px;}
@@ -1374,7 +1375,8 @@ if(!TICKET_MODE && !FREE_ON) setTimeout(showSlowNote, NET_WAIT);
     renderEventQB();
     if(!EVENT_LIVE) return;
     var btn = document.getElementById("submitBtn"), qb = document.getElementById("qbBtn");
-    if(multiGig()){
+    var off = !!(btn && btn.disabled && !BUSY);
+    if(multiGig() && PICKED < 0){
       document.getElementById("qbKick").textContent = "NOW BOOKING";
       document.getElementById("qbName").textContent = EVENTS.length + " GIGS ON SALE";
       document.getElementById("qbWhen").textContent = "Pick yours below.";
@@ -1382,9 +1384,11 @@ if(!TICKET_MODE && !FREE_ON) setTimeout(showSlowNote, NET_WAIT);
     } else {
       document.getElementById("qbName").textContent = EVENT.name;
       document.getElementById("qbWhen").textContent = [EVENT.date, EVENT.time, EVENT.venue].filter(function(x){ return x && x !== "—"; }).join(" · ");
-      document.getElementById("qbPrice").textContent = EVENT.price ? tierLine() : "";
+      /* when it can't be booked, say why (the Sheet's notice) instead of a price nobody can pay */
+      document.getElementById("qbPrice").textContent = off ? (EVENT.notice || "") : (EVENT.price ? tierLine() : "");
     }
-    qb.textContent = (btn && btn.disabled && !BUSY) ? btn.textContent + " ↓" : "BOOK NOW ↓";
+    qb.textContent = off ? btn.textContent : "BOOK NOW ↓";
+    qb.classList.toggle("qb-off", off);
     box.hidden = false;
   };
   document.getElementById("qbBtn").addEventListener("click", function(e){
