@@ -154,7 +154,7 @@ body::after{
 .bb-noposter{display:grid;place-items:center;font-size:22px;color:var(--mag);background:rgba(255,47,176,.08);
   text-shadow:0 0 8px rgba(255,47,176,.6);}
 .bb-text{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;overflow:hidden;}
-.bb-name{font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.5;color:var(--vu);
+.bb-name{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.5;color:var(--vu);
   text-shadow:0 0 6px rgba(255,225,53,.45);overflow-wrap:anywhere;}
 .bb-line{font-family:'VT323',monospace;font-size:14px;line-height:1.05;color:var(--phos);}
 .bb-tag{font-family:'VT323',monospace;font-size:14px;line-height:1.05;color:var(--vu);}
@@ -163,8 +163,8 @@ body::after{
 .bb-count{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);white-space:nowrap;
   font-family:'VT323',monospace;font-size:13px;line-height:1;color:#fff;background:var(--mag);
   border-radius:var(--r-pill);padding:2px 5px 1px;box-shadow:0 0 6px rgba(255,47,176,.7);}
-.bb-book{align-self:flex-start;font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:.3px;
-  color:#0a1f0a;text-decoration:none;border-radius:var(--r-pill);padding:3px 9px;margin:1px 0;
+.bb-book{align-self:flex-start;font-family:Tahoma,Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:.3px;
+  color:#0a1f0a;text-decoration:none;border-radius:var(--r-pill);padding:6px 12px;margin:2px 0;
   background:linear-gradient(180deg,#b8ff66 0%, var(--phos) 45%, #57bd00 100%);
   box-shadow:0 0 8px rgba(124,252,0,.45), inset 0 1px 2px rgba(255,255,255,.4);}
 .bb-book:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
@@ -187,13 +187,13 @@ body::after{
   text-shadow:0 0 4px #4f4;
 }
 .wa-track-title{
-  font-family:'VT323',monospace;color:var(--phos);font-size:11.5px;letter-spacing:.5px;
+  font-family:'VT323',monospace;color:var(--phos);font-size:14px;letter-spacing:.5px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   border-top:1px solid #143214;margin-top:4px;padding-top:3px;
 }
 .wa-meta{
   display:flex;gap:5px;margin-top:5px;font-family:Tahoma,Arial,sans-serif;
-  font-size:8px;color:var(--phos);flex-wrap:wrap;
+  font-size:9.5px;color:var(--phos);flex-wrap:wrap;
 }
 .wa-meta span{
   border:none;border-radius:var(--r-pill);padding:2px 7px;
@@ -208,23 +208,23 @@ body::after{
 }
 .wa-chip{
   display:flex;align-items:center;gap:4px;width:100%;
-  font-family:Tahoma,Arial,sans-serif;font-size:8px;letter-spacing:.3px;
+  font-family:Tahoma,Arial,sans-serif;font-size:10.5px;letter-spacing:.3px;
   border:none;border-radius:var(--r-pill);
-  padding:4px 9px;min-height:21px;color:var(--phos);
+  padding:5px 10px;min-height:30px;color:var(--phos);
   text-decoration:none;white-space:nowrap;
   background:linear-gradient(180deg,#123a12 0%, #0a220a 100%);
   box-shadow:0 4px 8px rgba(0,0,0,.4),
              inset 0 2px 3px rgba(180,255,160,.16),
              inset 0 -3px 5px rgba(0,0,0,.55);
 }
-.wa-chip svg{width:9px;height:9px;flex:0 0 auto;}
+.wa-chip svg{width:12px;height:12px;flex:0 0 auto;}
 .wa-chip:active{
   filter:brightness(1.2);transform:translateY(1px);
   box-shadow:inset 0 3px 6px rgba(0,0,0,.6), inset 0 -1px 2px rgba(180,255,160,.1);
 }
 .subscribe-label{
   display:block;width:100%;text-align:center;
-  font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:1.5px;
+  font-family:Tahoma,Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:1.5px;
   color:var(--mag);padding:2px 0 6px;
   animation:wa-subscribe-blink 1.3s steps(1,end) infinite;
 }
@@ -281,8 +281,8 @@ body::after{
 }
 .wa-media-toggle{position:absolute;top:12px;right:12px;z-index:10;display:flex;gap:4px;}
 .wa-media-btn{
-  font-family:'Press Start 2P',monospace;font-size:7px;color:var(--phos);
-  background:rgba(6,16,6,.75);border:none;padding:5px 9px;
+  font-family:'Press Start 2P',monospace;font-size:8px;color:var(--phos);
+  background:rgba(6,16,6,.75);border:none;padding:9px 11px;
   cursor:pointer;border-radius:var(--r-pill);
   box-shadow:0 3px 6px rgba(0,0,0,.5),
              inset 0 1px 2px rgba(124,252,0,.25), inset 0 -2px 4px rgba(0,0,0,.6);
@@ -327,9 +327,9 @@ body::after{
 /* ---------- transport: squishy marshmallow keys ---------- */
 .wa-transport{display:flex;gap:6px;margin-top:11px;justify-content:center;flex-wrap:wrap;}
 .wa-btn{
-  width:42px;height:32px;
+  width:46px;height:40px;
   background:radial-gradient(130% 140% at 35% 18%, #6c6c78 0%, #3a3a44 60%, #2c2c34 100%);
-  border:none;border-radius:15px;color:#eee;font-size:11px;font-family:inherit;
+  border:none;border-radius:17px;color:#eee;font-size:13px;font-family:inherit;
   display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
   box-shadow:0 6px 10px rgba(0,0,0,.45),
              inset 0 3px 4px rgba(255,255,255,.26),
@@ -344,7 +344,7 @@ body::after{
 /* ---------- toggles / rows ---------- */
 .wa-sliders{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:11px;flex-wrap:wrap;}
 .wa-slider-group{display:flex;flex-direction:column;align-items:center;gap:3px;}
-.wa-slider-group label{font-family:Tahoma,Arial,sans-serif;font-size:8px;color:#ccc;}
+.wa-slider-group label{font-family:Tahoma,Arial,sans-serif;font-size:10px;color:#ccc;}
 input[type=range].wa-vol{
   -webkit-appearance:none;appearance:none;width:64px;height:12px;margin:0;
   background:linear-gradient(180deg,#0d0d11,#1e1e24);
@@ -366,10 +366,10 @@ input[type=range].wa-vol::-moz-range-thumb{
              inset 0 2px 3px rgba(255,255,255,.32), inset 0 -3px 4px rgba(0,0,0,.55);
 }
 .wa-toggle{
-  font-family:Tahoma,Arial,sans-serif;font-size:9px;color:#ccc;
+  font-family:Tahoma,Arial,sans-serif;font-size:11px;color:#ccc;
   border:none;border-radius:var(--r-pill);
-  padding:6px 13px;background:linear-gradient(180deg,#4c4c58 0%, #2c2c34 100%);
-  cursor:pointer;min-height:25px;display:inline-flex;align-items:center;text-decoration:none;
+  padding:7px 13px;background:linear-gradient(180deg,#4c4c58 0%, #2c2c34 100%);
+  cursor:pointer;min-height:36px;display:inline-flex;align-items:center;text-decoration:none;
   box-shadow:0 5px 9px rgba(0,0,0,.42), var(--clay-face-sm);
 }
 .wa-toggle:active{
@@ -405,8 +405,8 @@ input[type=range].wa-vol::-moz-range-thumb{
   animation:wa-white-glow 2.4s ease-in-out infinite;
 }
 .wa-feni-btn .feni-name{font-size:18px;font-weight:600;letter-spacing:3px;line-height:1;}
-.wa-feni-btn .feni-top{font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:2.5px;color:var(--phos);text-shadow:0 0 6px rgba(124,252,0,.85);}
-.wa-feni-btn .feni-sub{font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:2.5px;text-transform:uppercase;color:var(--mag);text-shadow:0 0 6px rgba(255,47,176,.85);}
+.wa-feni-btn .feni-top{font-family:Tahoma,Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:2.5px;color:var(--phos);text-shadow:0 0 6px rgba(124,252,0,.85);}
+.wa-feni-btn .feni-sub{font-family:Tahoma,Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:2.5px;text-transform:uppercase;color:var(--mag);text-shadow:0 0 6px rgba(255,47,176,.85);}
 /* ARTISTS CORNER: full-width pink pill under Feni Trail + Grateful Dead */
 .wa-toggle.wa-artists-btn{
   display:flex;width:100%;justify-content:center;text-align:center;line-height:1.25;
@@ -426,7 +426,7 @@ input[type=range].wa-vol::-moz-range-thumb{
 .wa-duo-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .wa-duo-row .wa-feni-btn{padding:9px 6px;min-height:58px;min-width:0;text-align:center;}
 .wa-duo-row .feni-name{font-size:14px;letter-spacing:1.2px;white-space:nowrap;}
-.wa-duo-row .feni-top,.wa-duo-row .feni-sub{font-size:8px;letter-spacing:1.4px;white-space:nowrap;}
+.wa-duo-row .feni-top,.wa-duo-row .feni-sub{font-size:9px;letter-spacing:1.1px;white-space:nowrap;}
 .wa-toggle.wa-dead-btn{background:linear-gradient(180deg,#5a2a3e 0%,#2a1622 100%);animation-name:wa-rose-glow;gap:2px;}
 .wa-dead-btn .dead-icon{display:block;line-height:0;height:18px;margin-top:-3px;}
 .wa-dead-btn .dead-icon svg{height:18px;width:auto;filter:drop-shadow(0 0 4px rgba(224,40,79,.7));}
@@ -1005,7 +1005,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
 
       <div class="wa-support-row">
         <button type="button" class="wa-toggle on wa-green-btn" onclick="showPage('privategigs')">Customised Private Gigs</button>
-        <a class="wa-toggle on wa-book-btn" href="/gig-bookings/" title="Book your seats for the next MAP gig">&#127915; TICKET TO RIDE</a>
+        <a class="wa-toggle on wa-book-btn" href="/gig-bookings/" title="Book your seats for the next MAP gig" aria-label="Ticket to Ride: book tickets for the next MAP gig">&#127915; TICKET TO RIDE</a>
         <button type="button" class="wa-toggle on wa-support-btn" onclick="showPage('money')">Support the Music</button>
       </div>
 
