@@ -338,9 +338,9 @@ a.inline:hover{text-decoration-color:var(--gold);}
 .map-logo.small{width:150px;margin-bottom:20px;padding:10px 16px;border-radius:18px;}
 .hero-title{font-family:'Fraunces',Georgia,serif;font-weight:700;color:var(--cream);line-height:1;margin:0 0 16px;
   font-size:clamp(50px,13.5vw,100px);letter-spacing:-.01em;}
-.hero-title .h1-sub{display:block;margin-top:14px;font-family:'Space Mono',monospace;font-weight:400;font-size:12px;
+.hero-title .h1-sub{display:block;margin-top:14px;font-family:'Space Mono',monospace;font-weight:400;font-size:12px;text-shadow:0 1px 10px rgba(8,22,16,.95);
   letter-spacing:.22em;line-height:1.6;text-transform:uppercase;color:var(--gold);}
-.hero .hero-what{font-size:21px;line-height:1.45;max-width:32ch;margin:0 auto 16px;color:var(--cream);}
+.hero .hero-what{font-size:21px;line-height:1.45;max-width:32ch;margin:0 auto 16px;color:var(--cream);text-shadow:0 1px 14px rgba(8,22,16,.95),0 0 2px rgba(8,22,16,.8);}
 .hero-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto;padding:0;list-style:none;}
 .hero-facts li{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi);
   padding:6px 12px;border:1px solid var(--gold-line);border-radius:999px;background:rgba(8,22,16,.55);}
@@ -360,6 +360,8 @@ a.inline:hover{text-decoration-color:var(--gold);}
   transition:transform .45s var(--ease),opacity .35s;
 }
 .float-interest.show{transform:translate(-50%,0);opacity:1;pointer-events:auto;}
+/* room under the footer so the floating button never sits on top of HOME */
+footer.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
 .float-interest:hover{background:var(--gold-hi);}
 
 /* ======================= THE PLAN ======================= */
@@ -826,7 +828,7 @@ function gtag(){dataLayer.push(arguments);}
 
 <footer class="wrap"><span>THE FENI TRAIL</span><a href="/">&#8962; HOME</a></footer>
 
-<!-- floating "I'm interested": shows while reading, hides when either big button is on screen -->
+<!-- floating "I'm interested": shows while reading, hides when either big button or the film is on screen -->
 <a class="float-interest feni-interest" id="feniInterestFloat" data-loc="floating" href="https://wa.me/919849690077?text=Yess%20I%20am%20interested%20in%20the%20next%20one%2C%20please%20let%20me%20know%20when%20is%20the%20next%20one%20happening." target="_blank" rel="noopener noreferrer" tabindex="-1">Yess, I'm interested <span aria-hidden="true">&rarr;</span></a>
 
 <script>
@@ -910,7 +912,7 @@ function gtag(){dataLayer.push(arguments);}
 
   /* ---- floating "I'm interested": only when neither big button is in view ---- */
   var flt = document.getElementById('feniInterestFloat');
-  var bigBtns = [document.getElementById('feniInterestTop'), document.getElementById('feniInterestBtn')].filter(Boolean);
+  var bigBtns = [document.getElementById('feniInterestTop'), document.getElementById('feniInterestBtn'), document.querySelector('.hero .reel')].filter(Boolean);
   if(flt && bigBtns.length && 'IntersectionObserver' in window){
     var inView = new Set();
     var setFloat = function(){
