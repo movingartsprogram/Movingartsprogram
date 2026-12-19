@@ -87,7 +87,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
      "name": "I want to book an artist",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Tap WhatsApp or Call on their card to talk to them directly, and download their EPK (press kit) for line-up, rider and fees. Want MAP to handle it all (artist, sound, the whole evening)? Tap Book through MAP."
+      "text": "Tap an artist to open their page. Tap WhatsApp or Call to talk to them directly, and download their EPK (press kit) for line-up, rider and fees. Want MAP to handle it all (artist, sound, the whole evening)? Tap Book through MAP."
      }
     },
     {
@@ -300,6 +300,7 @@ dd{margin:0;font-size:18px;line-height:1.4;color:#cfe9cf;}
 }
 
 
+
 /* ---------- artists corner ---------- */
 .btn{display:block;text-align:center;text-decoration:none;font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.5;
   color:#0a1f0a;background:linear-gradient(180deg,#b8ff66 0%,var(--phos) 45%,#57bd00 100%);
@@ -307,22 +308,22 @@ dd{margin:0;font-size:18px;line-height:1.4;color:#cfe9cf;}
   box-shadow:inset 0 2px 3px rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.5);cursor:pointer;width:100%;}
 .btn:focus-visible{outline:2px solid var(--vu);outline-offset:3px;}
 .btn[disabled]{opacity:.5;cursor:wait;}
-.top-ctas{margin:4px 0 14px;}
+.top-ctas{margin:16px 0 4px;}
 details{border:1px solid var(--phos-line);border-radius:var(--r-sm);background:rgba(124,252,0,.04);margin:0 0 7px;padding:0 12px;}
 summary{cursor:pointer;list-style:none;font-size:19px;line-height:1.3;color:var(--phos);padding:9px 22px 9px 0;position:relative;}
 summary::-webkit-details-marker{display:none;}
 summary::after{content:"+";position:absolute;right:0;top:8px;color:var(--vu);}
 details[open] summary::after{content:"–";}
 details p{margin:0 0 10px;}
-.tools{margin:0 0 10px;}
-.tools input[type=search]{width:100%;font:inherit;font-size:19px;color:var(--phos);background:var(--lcd-deep);
-  border:1px solid var(--phos-line);border-radius:var(--r-pill);padding:7px 14px;margin-bottom:8px;}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
-.chip{font:inherit;font-size:16px;line-height:1;color:var(--phos);background:transparent;border:1px solid var(--phos-line);
-  border-radius:var(--r-pill);padding:5px 11px;cursor:pointer;}
-.chip[aria-pressed=true]{background:var(--phos);color:#0a1f0a;border-color:var(--phos);}
-.chip:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
-.hero{display:block;margin:12px 0 10px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--phos-line);box-shadow:0 10px 26px rgba(0,0,0,.55);}
+[hidden]{display:none !important;}
+
+/* One line under the stage: what bookers get, and the door for artists. */
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;margin:0 0 12px;}
+.sub p{margin:0;color:#8fc98f;font-size:17px;line-height:1.3;}
+.sub a{white-space:nowrap;font-size:17px;}
+
+/* ---------- the stage (hero) ---------- */
+.hero{margin:12px 0 10px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--phos-line);box-shadow:0 10px 26px rgba(0,0,0,.55);background:#040506;}
 .stg{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#040506;container-type:inline-size;isolation:isolate;}
 .stg>*{position:absolute;pointer-events:none;}
 .stg-bg,.stg-fx{inset:0;width:100%;height:100%;display:block;}
@@ -347,36 +348,189 @@ details p{margin:0 0 10px;}
 .stg-lens{animation:stgLens 3.2s ease-in-out infinite alternate;}
 @keyframes stgLens{from{opacity:.82;}to{opacity:1;}}
 @media (prefers-reduced-motion: reduce){.stg *{animation:none !important;}.stg-mote{display:none;}}
-.hero:focus-visible{outline:2px solid var(--vu);outline-offset:3px;}
-.status{color:var(--phos-dim);font-size:16px;margin:4px 0 8px;}
-.grid{display:grid;gap:14px;}
-@media (min-width:620px){.grid{grid-template-columns:repeat(auto-fit,minmax(280px,340px));justify-content:center;}}
-.card{background:#071407;border:1px solid var(--phos-line);border-radius:var(--r-md);overflow:hidden;
-  box-shadow:0 8px 20px rgba(0,0,0,.45);display:flex;flex-direction:column;scroll-margin-top:12px;}
-.pic{position:relative;aspect-ratio:16/10;background:#051105;}
-.pic img,.pic iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block;}
+
+/* ---------- the billboard: an LED screen hung on the back of the stage ---------- */
+.bb{left:12.5%;top:15.5%;width:75%;height:58%;pointer-events:auto;--ac:var(--phos);--acg:rgba(124,252,0,.5);}
+.bb::before,.bb::after{content:"";position:absolute;bottom:100%;width:2px;height:10cqw;background:linear-gradient(#26262e,#4a4a55);}
+.bb::before{left:14%;}.bb::after{right:14%;}
+.bb-screen{position:absolute;inset:0;overflow:hidden;border-radius:6px;background:#020302;border:1px solid #000;
+  box-shadow:0 0 0 3px #17171d,0 0 0 4px #000,0 0 28px var(--acg),0 14px 30px rgba(0,0,0,.75);transition:box-shadow .6s;}
+.bb-slide{position:absolute;inset:0;display:block;color:inherit;text-decoration:none;opacity:0;transition:opacity .6s ease;}
+.bb-slide.on{opacity:1;}
+.bb-slide:focus-visible{outline:2px solid var(--vu);outline-offset:-4px;}
+.bb-bg,.bb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;}
+.bb-bg{display:none;filter:blur(14px) brightness(.45) saturate(1.3);transform:scale(1.15);}
+.bb-slide.tall .bb-bg{display:block;}
+.bb-slide.tall .bb-img{object-fit:contain;object-position:88% 50%;}
+.bb-slide.on .bb-img{animation:bbKen 7s ease-out both;}
+@keyframes bbKen{from{transform:scale(1.07);}to{transform:scale(1);}}
+.bb-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 42%,rgba(0,0,0,.88) 100%);}
+.bb-slide.tall .bb-shade{background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0) 62%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 50%,rgba(0,0,0,.8) 100%);}
+.bb-txt{position:absolute;left:4.5%;right:24%;bottom:8%;display:flex;flex-direction:column;align-items:flex-start;gap:.5cqw;}
+.bb-slide.on .bb-txt{animation:bbUp .55s .15s ease-out both;}
+@keyframes bbUp{from{transform:translateY(12px);opacity:0;}to{transform:none;opacity:1;}}
+.bb-name{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;
+  font-size:clamp(19px,5.4cqw,46px);color:#fff;text-shadow:0 0 14px var(--acg),0 2px 4px rgba(0,0,0,.9);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+.bb-line{font-size:clamp(15px,2.6cqw,22px);line-height:1.1;color:var(--vu);text-shadow:0 1px 3px #000;
+  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bb-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.bb-go{position:absolute;right:4%;bottom:9%;font-family:'Press Start 2P',monospace;font-size:clamp(7px,1.3cqw,10px);line-height:1.4;
+  color:#0a1f0a;background:var(--ac);border-radius:var(--r-pill);padding:.9cqw 1.6cqw;box-shadow:0 0 14px var(--acg);white-space:nowrap;}
+.bb-slide.join{background:radial-gradient(90% 120% at 50% 110%,rgba(255,47,176,.35),rgba(0,0,0,0) 60%),repeating-linear-gradient(90deg,#060a06 0 22px,#091109 22px 44px);}
+.bb-join{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.6cqw;padding:8% 12% 4%;}
+.bb-join .bb-name{font-size:clamp(18px,6.4cqw,54px);-webkit-line-clamp:3;}
+.bb-join .bb-line{white-space:normal;}
+.bb-join .bb-go{position:static;}
+.bb-ini{position:absolute;inset:0;display:grid;place-items:center;font-family:'Press Start 2P',monospace;font-size:11cqw;color:var(--ac);
+  background:radial-gradient(circle at 50% 40%,#173d17,#020302 70%);text-shadow:0 0 18px var(--acg);padding-bottom:10%;}
+/* LED texture: fine pixel grid + scanlines over the picture, so it reads as a screen, not a photo */
+.bb-led{position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,rgba(0,0,0,0) 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 1px,rgba(0,0,0,0) 1px 3px);}
+.bb-glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 38%);}
+.bb-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:2.4% 3.2%;pointer-events:none;
+  font-family:'Press Start 2P',monospace;font-size:clamp(7px,1.15cqw,9px);line-height:1.4;}
+.bb-now,.bb-count{background:rgba(0,0,0,.62);border-radius:var(--r-pill);padding:4px 8px;}
+.bb-now{color:var(--ac);text-shadow:0 0 8px var(--acg);}
+.bb-count{color:#fff;letter-spacing:.08em;}
+.bb-count:empty{display:none;}
+.bb-nav{all:unset;box-sizing:border-box;position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;font-size:24px;line-height:1;color:#fff;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.22);
+  opacity:.75;transition:opacity .2s,background .2s;}
+.bb-nav:hover{opacity:1;background:rgba(0,0,0,.75);}
+.bb-nav:focus-visible{outline:2px solid var(--vu);outline-offset:2px;opacity:1;}
+.bb-prev{left:1.6%;}.bb-next{right:1.6%;}
+.bb-slides{position:absolute;inset:0;}
+.bb-tr{display:flex;align-items:center;gap:8px;}
+.bb-pp{all:unset;box-sizing:border-box;pointer-events:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  cursor:pointer;font-size:10px;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);opacity:.7;}
+.bb-pp:hover,.bb-pp:focus-visible{opacity:1;}
+.bb-pp:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.bb-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);}
+.bb-prog i{display:block;height:100%;width:0;background:var(--ac);box-shadow:0 0 8px var(--acg);animation:bbProg var(--dwell,4.8s) linear forwards;}
+@keyframes bbProg{to{width:100%;}}
+.bb.paused .bb-prog i{animation-play-state:paused;}
+.bb.still .bb-prog{display:none;}
+
+/* LED ticker along the stage apron: every listed act, always moving */
+.zip{position:relative;height:30px;overflow:hidden;background:#050505;border-top:1px solid #000;box-shadow:inset 0 2px 6px rgba(0,0,0,.9);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.zip::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,rgba(0,0,0,0) 1px 3px);}
+.zip-run{display:flex;width:max-content;height:100%;align-items:center;animation:zipRun var(--zd,40s) linear infinite;}
+.zip:hover .zip-run{animation-play-state:paused;}
+@keyframes zipRun{to{transform:translateX(-50%);}}
+.zip-g{display:flex;align-items:center;}
+.zi{display:inline-flex;align-items:baseline;gap:7px;padding:0 18px 0 0;white-space:nowrap;text-decoration:none;font-size:20px;line-height:1;
+  color:#ffb21e;text-shadow:0 0 6px rgba(255,170,20,.75);}
+.zi b{font-weight:normal;color:#ffd27a;letter-spacing:.06em;}
+.zi .zs{color:var(--mag);text-shadow:0 0 6px rgba(255,47,176,.8);}
+@media (prefers-reduced-motion: reduce){.zip-run{animation:none !important;}.bb-slide.on .bb-img,.bb-slide.on .bb-txt{animation:none !important;}}
+
+/* ---------- the directory ---------- */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px;}
+.tools input[type=search]{grid-column:1/-1;width:100%;font:inherit;font-size:19px;color:var(--phos);background:var(--lcd-deep);
+  border:1px solid var(--phos-line);border-radius:var(--r-pill);padding:7px 14px;margin:0;}
+.tools select{width:100%;min-width:0;font:inherit;font-size:18px;color:var(--phos);background-color:var(--lcd-deep);
+  border:1px solid var(--phos-line);border-radius:var(--r-pill);padding:6px 30px 6px 14px;-webkit-appearance:none;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237CFC00' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;}
+.tools select.set{background-color:rgba(124,252,0,.14);}
+.tools input:focus-visible,.tools select:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+@media (min-width:620px){.tools{grid-template-columns:2fr 1fr 1fr;}.tools input[type=search]{grid-column:auto;}}
+.status{color:var(--phos-dim);font-size:16px;margin:2px 0 8px;display:flex;justify-content:space-between;gap:10px;}
+.status button{all:unset;cursor:pointer;color:var(--phos);text-decoration:underline;}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+@media (min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}}
+.tile{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#071407;border:1px solid var(--phos-line);
+  border-radius:var(--r-sm);overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.45);transition:transform .15s ease,border-color .15s ease;}
+.tile:hover{transform:translateY(-2px);border-color:var(--phos-dim);}
+.tile:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.tpic{position:relative;aspect-ratio:4/3;background:#051105;overflow:hidden;}
+.tpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;}
+.tpic .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:'Press Start 2P',monospace;font-size:22px;
+  color:var(--phos);background:radial-gradient(circle at 50% 40%,#173d17,#051105);text-shadow:0 0 12px rgba(124,252,0,.5);}
+.ttags{position:absolute;left:6px;top:6px;right:6px;display:flex;flex-wrap:wrap;gap:4px;}
+.tg{font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.4;border-radius:var(--r-pill);padding:3px 6px;white-space:nowrap;}
+.tg.played{background:var(--vu);color:#0d0d12;}
+.tg.new{background:var(--mag);color:#fff;}
+.tvid{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:10px;
+  color:#0a1f0a;background:var(--phos);box-shadow:0 0 10px rgba(124,252,0,.6);}
+.tbody{padding:7px 9px 9px;display:flex;flex-direction:column;gap:1px;}
+.tname{font-family:'Oswald',sans-serif;font-weight:600;font-size:17px;line-height:1.15;letter-spacing:.02em;text-transform:uppercase;color:var(--phos);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;}
+.tline{font-size:16px;line-height:1.2;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.more-btn{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;margin:12px 0 0;
+  font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.5;color:var(--phos);border:1px solid var(--phos-line);
+  border-radius:var(--r-pill);padding:11px 14px;background:rgba(124,252,0,.05);}
+.more-btn:hover{background:rgba(124,252,0,.12);}
+.more-btn:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+
+/* ---------- an artist's own page (#slug) ---------- */
+.back{display:inline-block;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.5;text-decoration:none;color:var(--phos);
+  border:1px solid var(--phos-line);border-radius:var(--r-pill);padding:8px 13px;margin:6px 0 12px;background:rgba(124,252,0,.05);}
+.back:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.pmedia{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--phos-line);background:#040506;
+  box-shadow:0 10px 26px rgba(0,0,0,.55);}
+.pmedia img,.pmedia iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;border:0;display:block;}
+.pmedia img.pbg{filter:blur(16px) brightness(.4) saturate(1.3);transform:scale(1.15);}
+.pmedia img.fit{object-fit:contain;object-position:50% 50%;}
+.pmedia .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:'Press Start 2P',monospace;font-size:44px;
+  color:var(--phos);background:radial-gradient(circle at 50% 40%,#173d17,#051105);text-shadow:0 0 12px rgba(124,252,0,.5);}
 .yt{all:unset;cursor:pointer;position:absolute;inset:0;}
 .yt:focus-visible{outline:2px solid var(--vu);outline-offset:-3px;}
-.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;
-  display:grid;place-items:center;font-size:24px;color:#0a1f0a;background:var(--phos);box-shadow:0 0 18px rgba(124,252,0,.6);}
-.ini{position:absolute;inset:0;display:grid;place-items:center;font-family:'Press Start 2P',monospace;font-size:34px;
-  color:var(--phos);background:radial-gradient(circle at 50% 40%,#173d17,#051105);text-shadow:0 0 12px rgba(124,252,0,.5);}
-.cbody{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1;}
-.badge{align-self:flex-start;font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.4;color:#0d0d12;
-  background:var(--vu);border-radius:var(--r-pill);padding:4px 9px;margin-bottom:4px;}
-.cname{font-family:'Oswald',sans-serif;font-weight:600;font-size:22px;letter-spacing:.02em;text-transform:uppercase;
-  color:var(--phos);margin:0;overflow-wrap:anywhere;}
-.cmeta{color:var(--gold);font-size:17px;}
-.cabout{font-size:17px;color:#bfe0bf;margin:4px 0 2px;overflow-wrap:anywhere;}
-.more{display:flex;gap:12px;flex-wrap:wrap;font-size:16px;}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto;padding-top:8px;}
-.abtn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-family:'Press Start 2P',monospace;font-size:8.5px;line-height:1.5;
-  border-radius:var(--r-pill);padding:10px 6px;border:1px solid var(--phos-line);color:var(--phos);overflow-wrap:anywhere;}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;
+  display:grid;place-items:center;font-size:25px;color:#0a1f0a;background:var(--phos);box-shadow:0 0 18px rgba(124,252,0,.6);}
+.pvids{display:flex;gap:8px;margin:8px 0 0;overflow-x:auto;padding-bottom:2px;}
+.pvid{all:unset;box-sizing:border-box;position:relative;flex:0 0 112px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;cursor:pointer;
+  border:1px solid var(--phos-line);opacity:.7;}
+.pvid[aria-pressed=true]{opacity:1;border-color:var(--phos);box-shadow:0 0 10px rgba(124,252,0,.45);}
+.pvid:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.pvid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.pvid span{position:absolute;left:5px;bottom:4px;font-size:15px;color:#fff;text-shadow:0 1px 3px #000;}
+.ptags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px;}
+.ptags .tg{font-size:8px;padding:4px 9px;}
+.pname{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(26px,7vw,40px);line-height:1.05;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--phos);margin:0 0 4px;text-shadow:0 0 10px rgba(124,252,0,.35);overflow-wrap:anywhere;}
+.pmeta{color:var(--gold);font-size:18px;line-height:1.3;margin:0 0 8px;}
+.pabout{font-size:18px;line-height:1.4;color:#cfe9cf;margin:0 0 6px;overflow-wrap:anywhere;}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.abtn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.5;
+  border-radius:var(--r-pill);padding:12px 8px;border:1px solid var(--phos-line);color:var(--phos);overflow-wrap:anywhere;background:none;cursor:pointer;}
 .abtn:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
 .abtn .ic{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:15px;line-height:1;vertical-align:-2px;margin-right:6px;}
 .abtn.wa{grid-column:1/-1;color:#0a1f0a;background:linear-gradient(180deg,#b8ff66,var(--phos) 45%,#57bd00);border-color:var(--line);}
 .abtn.map{grid-column:1/-1;color:#fff;background:linear-gradient(180deg,#ff6cc9,var(--mag) 50%,#c8188a);border-color:var(--line);}
 .abtn.epk{color:var(--vu);border-color:#6b5f14;}
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 0;padding-top:12px;border-top:1px dashed var(--phos-line);}
+.pnav a{display:block;text-decoration:none;border:1px solid var(--phos-line);border-radius:var(--r-sm);padding:7px 10px;background:rgba(124,252,0,.04);min-width:0;}
+.pnav a:hover{background:rgba(124,252,0,.1);}
+.pnav a:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.pnav small{display:block;font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.6;color:var(--phos-dim);}
+.pnav b{display:block;font-weight:normal;font-size:17px;line-height:1.2;color:var(--phos);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pnav .nx{text-align:right;}
+
+/* Phones: a taller stage so the billboard is big enough to read.
+   The lights and floor pools are re-aimed so they still hang from the fixtures
+   (the stage drawing is cropped at the sides at 4:3). */
+@media (max-width:560px){
+  .stg{aspect-ratio:4/3;}
+  .stg-beam{width:45%;}
+  .stg-beam.b0{left:-7.73% !important;}.stg-beam.b1{left:27.5% !important;}.stg-beam.b2{left:62.73% !important;}
+  .stg-pool{width:43.2%;}
+  .stg-pool.p0{left:-6.83% !important;}.stg-pool.p1{left:28.4% !important;}.stg-pool.p2{left:63.63% !important;}
+  .bb{left:4.5%;width:91%;top:15.5%;height:60%;}
+  .bb::before,.bb::after{height:12cqw;}
+  .bb-txt{right:24%;bottom:7%;}
+  .bb-go{right:3.5%;bottom:8%;}
+  .bb-nav{width:30px;height:30px;font-size:21px;top:31%;}
+  .bb-led{opacity:.25;}
+  .zi{font-size:19px;}
+}
+/* Small phones: the billboard keeps just name + one line (tags still show on the tiles). */
+@media (max-width:370px){
+  .bb-tags,.bb-join .bb-line{display:none;}
+  .bb-nav{width:26px;height:26px;font-size:19px;}
+}
 
 </style>
 </head>
@@ -389,12 +543,14 @@ details p{margin:0 0 10px;}
     <a class="tb-home" href="/" onclick="mapTrack('artists_home_click')">&#8962; HOME</a>
   </div>
 
-  <div class="lcd">
+  <div class="lcd" id="top">
 
     <h1>Artists Corner</h1>
     <p class="kicker">Live bands and musicians you can book, in Goa and beyond.</p>
-    <a class="hero" href="/artists/join/" onclick="mapTrack('artists_join_click',{from:'hero'})" aria-label="The stage is open: get listed free on the Artists Corner">
-      <div class="stg" role="img" aria-label="An empty stage with green, yellow and pink spotlights sweeping slowly through drifting smoke"><svg class="stg-bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+
+    <div id="home">
+    <div class="hero">
+      <div class="stg"><svg class="stg-bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 <defs>
  <linearGradient id="stgFold" x1="0" x2="96" gradientUnits="userSpaceOnUse" spreadMethod="repeat">
   <stop offset="0" stop-color="#040d06"/><stop offset=".22" stop-color="#091d0d"/><stop offset=".46" stop-color="#12301a"/>
@@ -442,7 +598,7 @@ details p{margin:0 0 10px;}
 <rect x="40" y="786" width="1520" height="4" fill="#9dff4a" opacity=".55"/>
 <rect x="40" y="790" width="1520" height="26" fill="url(#stgLip)" opacity=".28"/>
 <rect width="1600" height="1000" fill="url(#stgVig)"/>
-</svg><div class="stg-pool" style="left:2.62%;--d:0.95s;--dl:-0.25s;--dir:alternate;background:radial-gradient(closest-side,rgba(124,252,0,.5),rgba(124,252,0,.18) 45%,rgba(124,252,0,0))"></div><div class="stg-pool" style="left:32.00%;--d:1.18s;--dl:-0.8s;--dir:alternate-reverse;background:radial-gradient(closest-side,rgba(255,225,53,.5),rgba(255,225,53,.18) 45%,rgba(255,225,53,0))"></div><div class="stg-pool" style="left:61.38%;--d:1.04s;--dl:-0.5s;--dir:alternate;background:radial-gradient(closest-side,rgba(255,47,176,.5),rgba(255,47,176,.18) 45%,rgba(255,47,176,0))"></div><div class="stg-fog"></div><div class="stg-haze" style="top:44%;left:0%;--d:34s;--dl:-4s"></div><div class="stg-haze" style="top:56%;left:20%;--d:42s;--dl:-19s"></div><div class="stg-haze" style="top:30%;left:10%;--d:38s;--dl:-27s"></div><div class="stg-haze" style="top:62%;left:-5%;--d:30s;--dl:-12s"></div><div class="stg-beam" style="left:1.88%;--d:0.95s;--dl:-0.25s;--dir:alternate"><svg viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+</svg><div class="stg-pool p0" style="left:2.62%;--d:0.95s;--dl:-0.25s;--dir:alternate;background:radial-gradient(closest-side,rgba(124,252,0,.5),rgba(124,252,0,.18) 45%,rgba(124,252,0,0))"></div><div class="stg-pool p1" style="left:32.00%;--d:1.18s;--dl:-0.8s;--dir:alternate-reverse;background:radial-gradient(closest-side,rgba(255,225,53,.5),rgba(255,225,53,.18) 45%,rgba(255,225,53,0))"></div><div class="stg-pool p2" style="left:61.38%;--d:1.04s;--dl:-0.5s;--dir:alternate;background:radial-gradient(closest-side,rgba(255,47,176,.5),rgba(255,47,176,.18) 45%,rgba(255,47,176,0))"></div><div class="stg-fog"></div><div class="stg-haze" style="top:44%;left:0%;--d:34s;--dl:-4s"></div><div class="stg-haze" style="top:56%;left:20%;--d:42s;--dl:-19s"></div><div class="stg-haze" style="top:30%;left:10%;--d:38s;--dl:-27s"></div><div class="stg-haze" style="top:62%;left:-5%;--d:30s;--dl:-12s"></div><div class="bb paused" id="bb" role="region" aria-roledescription="carousel" aria-label="Artists on the billboard"><div class="bb-screen" id="bbScreen"><div class="bb-slides" id="bbSlides"></div><div class="bb-led"></div><div class="bb-glare"></div><div class="bb-top"><span class="bb-now" id="bbNow">&#9733; NOW SHOWING</span><span class="bb-tr"><span class="bb-count" id="bbCount"></span><button class="bb-pp" type="button" id="bbPP" aria-label="Pause the billboard">&#10074;&#10074;</button></span></div><button class="bb-nav bb-prev" type="button" id="bbPrev" aria-label="Previous artist">&lsaquo;</button><button class="bb-nav bb-next" type="button" id="bbNext" aria-label="Next artist">&rsaquo;</button><div class="bb-prog" id="bbProg"><i></i></div></div></div><div class="stg-beam b0" style="left:1.88%;--d:0.95s;--dl:-0.25s;--dir:alternate"><svg viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 <defs>
  <linearGradient id="stgBv0" x1="0" y1="74" x2="0" y2="900" gradientUnits="userSpaceOnUse">
   <stop offset="0" stop-color="#a6ff4d" stop-opacity=".9"/><stop offset=".3" stop-color="#a6ff4d" stop-opacity=".42"/>
@@ -454,7 +610,7 @@ details p{margin:0 0 10px;}
 <polygon points="262,74 338,74 545,920 55,920" fill="url(#stgBv0)" opacity=".42" filter="url(#stgBf0)"/>
 <polygon points="280,74 320,74 430,900 170,900" fill="url(#stgBv0)" opacity=".55" filter="url(#stgBc0)"/>
 <polygon points="293,74 307,74 345,860 255,860" fill="url(#stgBv0)" opacity=".35" filter="url(#stgBc0)"/>
-</svg></div><div class="stg-beam" style="left:31.25%;--d:1.18s;--dl:-0.8s;--dir:alternate-reverse"><svg viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+</svg></div><div class="stg-beam b1" style="left:31.25%;--d:1.18s;--dl:-0.8s;--dir:alternate-reverse"><svg viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 <defs>
  <linearGradient id="stgBv1" x1="0" y1="74" x2="0" y2="900" gradientUnits="userSpaceOnUse">
   <stop offset="0" stop-color="#fff0a0" stop-opacity=".9"/><stop offset=".3" stop-color="#fff0a0" stop-opacity=".42"/>
@@ -466,7 +622,7 @@ details p{margin:0 0 10px;}
 <polygon points="262,74 338,74 545,920 55,920" fill="url(#stgBv1)" opacity=".42" filter="url(#stgBf1)"/>
 <polygon points="280,74 320,74 430,900 170,900" fill="url(#stgBv1)" opacity=".55" filter="url(#stgBc1)"/>
 <polygon points="293,74 307,74 345,860 255,860" fill="url(#stgBv1)" opacity=".35" filter="url(#stgBc1)"/>
-</svg></div><div class="stg-beam" style="left:60.62%;--d:1.04s;--dl:-0.5s;--dir:alternate"><svg viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+</svg></div><div class="stg-beam b2" style="left:60.62%;--d:1.04s;--dl:-0.5s;--dir:alternate"><svg viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 <defs>
  <linearGradient id="stgBv2" x1="0" y1="74" x2="0" y2="900" gradientUnits="userSpaceOnUse">
   <stop offset="0" stop-color="#ff62c8" stop-opacity=".9"/><stop offset=".3" stop-color="#ff62c8" stop-opacity=".42"/>
@@ -479,27 +635,33 @@ details p{margin:0 0 10px;}
 <polygon points="280,74 320,74 430,900 170,900" fill="url(#stgBv2)" opacity=".55" filter="url(#stgBc2)"/>
 <polygon points="293,74 307,74 345,860 255,860" fill="url(#stgBv2)" opacity=".35" filter="url(#stgBc2)"/>
 </svg></div><span class="stg-mote" style="left:57.2%;top:59%;--d:9.7s;--dl:-10.3s;--x:-1.9cqw"></span><span class="stg-mote" style="left:83.9%;top:70%;--d:10.7s;--dl:-2.2s;--x:-0.3cqw"></span><span class="stg-mote" style="left:12.9%;top:64%;--d:11.9s;--dl:-8.3s;--x:-2.7cqw"></span><span class="stg-mote" style="left:53.8%;top:71%;--d:11.4s;--dl:-7.8s;--x:0.7cqw"></span><span class="stg-mote" style="left:70.8%;top:33%;--d:7.2s;--dl:-10.6s;--x:0.6cqw"></span><span class="stg-mote" style="left:49.8%;top:58%;--d:10.5s;--dl:-2.3s;--x:-1.6cqw"></span><span class="stg-mote" style="left:55.3%;top:30%;--d:11.0s;--dl:-5.5s;--x:-1.3cqw"></span><span class="stg-mote" style="left:71.4%;top:46%;--d:8.9s;--dl:-2.8s;--x:-1.3cqw"></span><span class="stg-mote" style="left:28.0%;top:36%;--d:9.4s;--dl:-10.2s;--x:-0.7cqw"></span><span class="stg-mote" style="left:10.0%;top:43%;--d:8.3s;--dl:-10.9s;--x:-0.2cqw"></span><span class="stg-mote" style="left:81.4%;top:56%;--d:7.4s;--dl:-7.6s;--x:1.7cqw"></span><span class="stg-mote" style="left:50.1%;top:35%;--d:8.9s;--dl:-0.2s;--x:-0.5cqw"></span><span class="stg-mote" style="left:14.2%;top:45%;--d:11.2s;--dl:-0.1s;--x:-0.2cqw"></span><span class="stg-mote" style="left:45.0%;top:73%;--d:10.4s;--dl:-5.4s;--x:-1.9cqw"></span><span class="stg-mote" style="left:72.9%;top:56%;--d:10.9s;--dl:-1.4s;--x:-0.5cqw"></span><span class="stg-mote" style="left:10.0%;top:47%;--d:12.2s;--dl:-11.7s;--x:0.6cqw"></span><span class="stg-mote" style="left:16.7%;top:41%;--d:9.4s;--dl:-10.3s;--x:0.9cqw"></span><span class="stg-mote" style="left:11.3%;top:39%;--d:8.3s;--dl:-3.1s;--x:1.6cqw"></span><svg class="stg-fx" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><radialGradient id="stgFl0"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#a6ff4d" stop-opacity=".7"/><stop offset="1" stop-color="#a6ff4d" stop-opacity="0"/></radialGradient><radialGradient id="stgFl1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#fff0a0" stop-opacity=".7"/><stop offset="1" stop-color="#fff0a0" stop-opacity="0"/></radialGradient><radialGradient id="stgFl2"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#ff62c8" stop-opacity=".7"/><stop offset="1" stop-color="#ff62c8" stop-opacity="0"/></radialGradient></defs><rect x="324" y="22" width="12" height="20" fill="#1a1a20"/><path d="M292 40h76l-6 36h-64z" fill="url(#stgMetal)" stroke="#000" stroke-opacity=".6"/><path d="M286 74l-10 16M374 74l10 16" stroke="#18181d" stroke-width="5" stroke-linecap="round"/><ellipse class="stg-lens" style="animation-delay:-0.0s" cx="330" cy="78" rx="70" ry="30" fill="url(#stgFl0)"/><ellipse cx="330" cy="76" rx="30" ry="6" fill="#fffdf2"/><rect x="794" y="22" width="12" height="20" fill="#1a1a20"/><path d="M762 40h76l-6 36h-64z" fill="url(#stgMetal)" stroke="#000" stroke-opacity=".6"/><path d="M756 74l-10 16M844 74l10 16" stroke="#18181d" stroke-width="5" stroke-linecap="round"/><ellipse class="stg-lens" style="animation-delay:-1.1s" cx="800" cy="78" rx="70" ry="30" fill="url(#stgFl1)"/><ellipse cx="800" cy="76" rx="30" ry="6" fill="#fffdf2"/><rect x="1264" y="22" width="12" height="20" fill="#1a1a20"/><path d="M1232 40h76l-6 36h-64z" fill="url(#stgMetal)" stroke="#000" stroke-opacity=".6"/><path d="M1226 74l-10 16M1314 74l10 16" stroke="#18181d" stroke-width="5" stroke-linecap="round"/><ellipse class="stg-lens" style="animation-delay:-2.2s" cx="1270" cy="78" rx="70" ry="30" fill="url(#stgFl2)"/><ellipse cx="1270" cy="76" rx="30" ry="6" fill="#fffdf2"/></svg></div>
-    </a>
-    <p class="updated">Watch them play, download their press kit, and message them directly. Every listing is checked by Moving Arts Program before it goes up.</p>
+      <div class="zip" aria-hidden="true"><div class="zip-run" id="zip"></div></div>
+    </div>
 
-    <div class="top-ctas">
-      <a class="btn" href="/artists/join/" onclick="mapTrack('artists_join_click',{from:'top'})">&#127928; ARE YOU AN ARTIST? GET LISTED FREE</a>
+    <div class="sub">
+      <p>Tap an artist to watch them play, get their press kit and message them directly. Every listing is checked by MAP.</p>
+      <a href="/artists/join/" onclick="mapTrack('artists_join_click',{from:'sub'})">Artist? Get listed free &rsaquo;</a>
     </div>
 
     <div class="tools" id="tools" hidden>
       <input type="search" id="q" placeholder="Search a band or musician" aria-label="Search a band or musician" autocomplete="off">
-      <div class="chips" id="cityChips" role="group" aria-label="Filter by place"></div>
-      <div class="chips" id="genreChips" role="group" aria-label="Filter by genre"></div>
+      <select id="fPlace" aria-label="Filter by place"></select>
+      <select id="fGenre" aria-label="Filter by genre"></select>
     </div>
 
-    <p class="status" id="status" aria-live="polite">Loading artists&hellip;</p>
+    <div class="status" id="status" aria-live="polite">Loading artists&hellip;</div>
     <div class="grid" id="grid"></div>
+    <button class="more-btn" id="more" type="button" hidden></button>
+
+    <div class="top-ctas">
+      <a class="btn" href="/artists/join/" onclick="mapTrack('artists_join_click',{from:'bottom'})">&#127928; ARE YOU AN ARTIST? GET LISTED FREE</a>
+    </div>
 
     <section id="how">
       <h2>HOW IT WORKS</h2>
       <details>
         <summary>I want to book an artist</summary>
-        <p>Tap <strong>WhatsApp</strong> or <strong>Call</strong> on their card to talk to them directly, and download their <strong>EPK</strong> (press kit) for line-up, rider and fees. Want MAP to handle it all (artist, sound, the whole evening)? Tap <strong>Book through MAP</strong>.</p>
+        <p>Tap an artist to open their page. Tap <strong>WhatsApp</strong> or <strong>Call</strong> to talk to them directly, and download their <strong>EPK</strong> (press kit) for line-up, rider and fees. Want MAP to handle it all (artist, sound, the whole evening)? Tap <strong>Book through MAP</strong>.</p>
       </details>
       <details>
         <summary>I'm an artist. How do I get listed?</summary>
@@ -513,13 +675,15 @@ details p{margin:0 0 10px;}
         <summary>Something on a listing is wrong</summary>
         <p>Email MAP at <a href="mailto:movingartsp@gmail.com?subject=Artists%20Corner%20listing" onclick="mapTrack('artists_report_click')">movingartsp@gmail.com</a> and we'll fix or remove it.</p>
       </details>
+      <details id="about-corner">
+        <summary>About the Artists Corner</summary>
+        <p>The Artists Corner is a free directory of independent <strong>bands, solo musicians and DJs</strong> you can hire for gigs, weddings, private parties, restaurants, bars and festivals in Goa and across India.</p>
+        <p>Each listing has live videos, a downloadable <strong>EPK</strong> (electronic press kit) and direct WhatsApp and phone contacts. It is curated by <a href="/">Moving Arts Program (MAP)</a>, the pro-bono live music platform in Goa, and every artist is checked before they go up.</p>
+      </details>
     </section>
+    </div>
 
-    <section id="about-corner">
-      <h2>ABOUT THE ARTISTS CORNER</h2>
-      <p>The Artists Corner is a free directory of independent <strong>bands, solo musicians and DJs</strong> you can hire for gigs, weddings, private parties, restaurants, bars and festivals in Goa and across India.</p>
-      <p>Each listing has live videos, a downloadable <strong>EPK</strong> (electronic press kit) and direct WhatsApp and phone contacts. It is curated by <a href="/">Moving Arts Program (MAP)</a>, the pro-bono live music platform in Goa, and every artist is checked before they go up.</p>
-    </section>
+    <article id="profile" hidden></article>
 
     <div class="foot">
       Artists listed here take their own bookings. MAP checks each listing but is not part of deals made directly with an artist. To have MAP organise it, use Book through MAP.<br><br>
@@ -531,7 +695,7 @@ details p{margin:0 0 10px;}
 
 <script>
 /* Paste the "MAP Artists Corner" web app URL here (ends in /exec).
-   ?demo=1 in the address = PREVIEW with one sample card.
+   ?demo=1 in the address = PREVIEW with sample cards.
    Empty = no list yet (the page says "be the first"). */
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8ZkqrzcMiFETtkKHESpvER7P3sjphX8tsLZx6bBDxdiyEMCJg/exec";
 var MAP_WA = "919849690077";
@@ -539,54 +703,316 @@ var MAP_WA = "919849690077";
 (function(){
   "use strict";
   var DEMO = /[?&]demo=1/.test(location.search);
-  var grid = document.getElementById("grid"), statusEl = document.getElementById("status");
-  var all = [], fCity = "", fGenre = "", q = "";
+  var PAGE = 12;          // tiles shown before "Show more"
+  var BB_MAX = 12;        // most artists the billboard cycles through
+  var NEW_DAYS = 21;      // "NEW" tag for this many days after approval
+  var DWELL = 4800;       // ms each artist stays on the billboard
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function $(id){ return document.getElementById(id); }
+  var homeEl = $("home"), pvEl = $("profile"), gridEl = $("grid"), statusEl = $("status"), moreBtn = $("more");
+  var all = [], list = [], fPlace = "", fGenre = "", q = "", shown = PAGE;
+  var BASE_TITLE = document.title;
 
   var SAMPLE = [
     {slug:"sample-band", band:"Your Band Here", city:"Mumbai", genre:"Jazz, Funk / Soul", contact:"Sample contact", phone:"910000000000",
-     about:"SAMPLE CARD. This is how a listing looks; the real one is written by the band.", instagram:"movingartsprogram", videos:[], photo:"", epk:"#", played:false}
+     about:"SAMPLE CARD. This is how a listing looks; the real one is written by the band.", instagram:"movingartsprogram", videos:[], photo:"", epk:"#", played:true, added:""}
   ];
 
+  /* ---------- helpers ---------- */
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
   function initials(s){ return s.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){ return w[0]; }).join("").toUpperCase(); }
   function safeUrl(u){ return /^https:\/\//.test(u) ? u : (DEMO && u === "#" ? "#" : ""); }
+  function gl(a){ return String(a.genre || "").split(/\s*,\s*/).filter(Boolean); }
+  /* "London, United Kingdom (available for India / Goa bookings)" -> "London" */
+  function place(a){ var c = String(a.city || "").replace(/\s*\([^)]*\)\s*/g, " ").split(",")[0].trim(); return c || String(a.city || ""); }
+  /* Filter groups: anywhere in Goa counts as Goa */
+  function region(a){ return /\bgoa\b/i.test(String(a.city || "").replace(/\([^)]*\)/g, "")) ? "Goa" : place(a); }
+  function oneLine(a){ var g = gl(a).filter(function(x){ return x !== "Other"; }).slice(0,2).join(", "); return (g ? g + " · " : "") + place(a); }
+  function isNew(a){
+    if(!a.added) return false;
+    var d = (Date.now() - Date.parse(a.added + "T00:00:00+05:30")) / 864e5;
+    return d >= 0 && d <= NEW_DAYS;
+  }
+  function yt(v, big){ return "https://i.ytimg.com/vi/" + v + "/" + (big ? "maxresdefault" : "hqdefault") + ".jpg"; }
+  function big(u){ return u.replace(/([?&]sz=)w\d+/, "$1w1280"); }
+  function find(slug){ for(var i = 0; i < all.length; i++) if(all[i].slug === slug) return all[i]; return null; }
+  function tags(a, box){
+    if(a.played) box.appendChild(el("span", "tg played", "★ PLAYED AT MAP"));
+    if(isNew(a)) box.appendChild(el("span", "tg new", "NEW"));
+    return box;
+  }
+  /* The artist's picture: their photo, else a frame from their first video. */
+  function picImg(a, large, cls, onTall){
+    var v = (a.videos || [])[0], im;
+    if(a.photo){
+      im = el("img", cls); im.src = large ? big(a.photo) : a.photo;
+      if(onTall) im.addEventListener("load", function(){ if(im.naturalHeight > im.naturalWidth * .9) onTall(); });
+    } else if(v){
+      im = el("img", cls);
+      if(large){
+        im.src = yt(v, true);
+        var fb = function(){ if(!im.dataset.fb){ im.dataset.fb = "1"; im.src = yt(v, false); } };
+        im.addEventListener("error", fb);
+        im.addEventListener("load", function(){ if(im.naturalWidth <= 120) fb(); });   // YouTube's "no HD frame" placeholder
+      } else im.src = yt(v, false);
+    } else return null;
+    im.alt = ""; im.decoding = "async";
+    return im;
+  }
 
-  function card(a){
-    var c = el("article", "card"); c.id = a.slug;
-    var pic = el("div", "pic");
-    var vid = (a.videos || [])[0];
-    if(vid){
-      var b = el("button", "yt"); b.type = "button"; b.setAttribute("aria-label", "Play a video of " + a.band);
-      var img = el("img"); img.loading = "lazy"; img.alt = a.band + " playing live"; img.width = 480; img.height = 360;
-      img.src = a.photo || ("https://img.youtube.com/vi/" + vid + "/hqdefault.jpg");
-      b.appendChild(img); b.appendChild(el("span", "play", "▶"));
-      b.addEventListener("click", function(){
-        var f = document.createElement("iframe");
-        f.src = "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0&playsinline=1";
-        f.title = a.band + " video"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
-        pic.replaceChildren(f); mapTrack("artist_video", {artist:a.slug});
+  /* ---------- the billboard ---------- */
+  var bb = {el:$("bb"), slides:$("bbSlides"), set:[], key:"", i:0, cur:null, why:{}};
+  var COLORS = [["var(--phos)","rgba(124,252,0,.5)"],["var(--mag)","rgba(255,47,176,.55)"],["var(--vu)","rgba(255,225,53,.5)"]];
+  bb.el.style.setProperty("--dwell", DWELL + "ms");
+
+  function filtersOn(){ return !!(fPlace || fGenre || q); }
+  function bbFiltered(){ return filtersOn() && list.length > 0; }   // no match: the billboard keeps showing everyone
+  function featured(){
+    var src = bbFiltered() ? list.slice() : all.slice();
+    if(!bbFiltered() && src.length > BB_MAX){
+      var played = src.filter(function(a){ return a.played; });
+      var rest = src.filter(function(a){ return !a.played; }).sort(function(x, y){ return String(y.added).localeCompare(String(x.added)); });
+      src = played.concat(rest);
+    }
+    return src.slice(0, BB_MAX);
+  }
+  function bbSlide(item, n){
+    var s = el("a", "bb-slide");
+    if(item.join){
+      s.href = "/artists/join/"; s.className += " join";
+      s.setAttribute("aria-label", "Artists: get your name on this billboard. Get listed free.");
+      s.addEventListener("click", function(){ mapTrack("artists_join_click", {from:"billboard"}); });
+      var j = el("span", "bb-join");
+      j.appendChild(el("span", "bb-name", "Your name in lights"));
+      j.appendChild(el("span", "bb-line", "Artists: get on this stage. Listing is free."));
+      j.appendChild(el("span", "bb-go", "GET LISTED ›"));
+      s.appendChild(j);
+      return s;
+    }
+    var a = item.a;
+    s.href = "#" + a.slug;
+    s.setAttribute("aria-label", a.band + ". " + oneLine(a) + ". Open their page.");
+    s.addEventListener("click", function(){ mapTrack("artist_billboard_click", {artist:a.slug}); });
+    var im = picImg(a, true, "bb-img", function(){ s.classList.add("tall"); });
+    if(im){
+      var bg = el("img", "bb-bg"); bg.alt = ""; bg.src = im.src; bg.decoding = "async";
+      im.addEventListener("load", function(){ if(bg.src !== im.src) bg.src = im.src; });
+      s.appendChild(bg); s.appendChild(im);
+    } else s.appendChild(el("span", "bb-ini", initials(a.band)));
+    s.appendChild(el("span", "bb-shade"));
+    var t = el("span", "bb-txt");
+    var tg = tags(a, el("span", "bb-tags")); if(tg.childNodes.length) t.appendChild(tg);
+    t.appendChild(el("span", "bb-name", a.band));
+    t.appendChild(el("span", "bb-line", oneLine(a)));
+    s.appendChild(t);
+    s.appendChild(el("span", "bb-go", "VIEW ›"));
+    return s;
+  }
+  function bbShow(i){
+    var n = bb.set.length; if(!n) return;
+    bb.i = (i % n + n) % n;
+    var item = bb.set[bb.i], s = bbSlide(item, bb.i), old = bb.cur;
+    var c = COLORS[bb.i % COLORS.length];
+    bb.el.style.setProperty("--ac", c[0]); bb.el.style.setProperty("--acg", c[1]);
+    bb.slides.appendChild(s);
+    void s.offsetWidth; s.classList.add("on");
+    if(old){ old.classList.remove("on"); old.setAttribute("tabindex", "-1"); old.setAttribute("aria-hidden", "true"); setTimeout(function(){ if(old.parentNode) old.parentNode.removeChild(old); }, 700); }
+    bb.cur = s;
+    var artists = bb.set.filter(function(x){ return !x.join; }).length;
+    $("bbNow").textContent = item.join ? "★ YOUR SPOT" : "★ NOW SHOWING";
+    $("bbCount").textContent = item.join ? "" : (pad(bb.i + 1) + " / " + pad(artists));
+    var prog = $("bbProg"), bar = el("i"); prog.replaceChildren(bar);
+    bar.addEventListener("animationend", function(){ bbShow(bb.i + 1); });
+    // preload the next picture so the change is instant
+    var nx = bb.set[(bb.i + 1) % n]; if(nx && nx.a){ var p = picImg(nx.a, true, ""); }
+  }
+  function pad(x){ return (x < 10 ? "0" : "") + x; }
+  function bbPause(reason, on){
+    if(on) bb.why[reason] = 1; else delete bb.why[reason];
+    var paused = Object.keys(bb.why).length > 0;
+    bb.el.classList.toggle("paused", paused);
+    var pp = $("bbPP"), user = !!bb.why.user;
+    pp.innerHTML = user ? "&#9654;" : "&#10074;&#10074;";
+    pp.setAttribute("aria-label", user ? "Play the billboard" : "Pause the billboard");
+  }
+  function bbBuild(){
+    var f = featured();
+    var key = f.map(function(a){ return a.slug; }).join("|");
+    if(key === bb.key && bb.set.length) return;
+    bb.key = key;
+    bb.set = f.map(function(a){ return {a:a}; });
+    if(!bbFiltered()) bb.set.push({join:true});
+    var start = f.length ? Math.floor(Math.random() * f.length) : 0;   // a fair turn at the first slot for every artist
+    if(bbFiltered()) start = 0;
+    var many = bb.set.length > 1;
+    $("bbPrev").hidden = $("bbNext").hidden = $("bbPP").hidden = !many;
+    bb.el.classList.toggle("still", RM || !many);
+    bbPause("rm", RM || !many);
+    bbShow(start);
+  }
+  $("bbPrev").addEventListener("click", function(){ bbShow(bb.i - 1); mapTrack("billboard_nav", {dir:"prev"}); });
+  $("bbNext").addEventListener("click", function(){ bbShow(bb.i + 1); mapTrack("billboard_nav", {dir:"next"}); });
+  $("bbPP").addEventListener("click", function(){ bbPause("user", !bb.why.user); });
+  bb.el.addEventListener("mouseenter", function(){ bbPause("hover", true); });
+  bb.el.addEventListener("mouseleave", function(){ bbPause("hover", false); });
+  bb.el.addEventListener("focusin", function(){ bbPause("focus", true); });
+  bb.el.addEventListener("focusout", function(e){ if(!bb.el.contains(e.relatedTarget)) bbPause("focus", false); });
+  document.addEventListener("visibilitychange", function(){ bbPause("hidden", document.hidden); });
+  if("IntersectionObserver" in window) new IntersectionObserver(function(es){ bbPause("off", !es[0].isIntersecting); }).observe(bb.el);
+  /* swipe on phones */
+  (function(){
+    var sx = null, sy = 0, swiped = false, sc = $("bbScreen");
+    sc.addEventListener("touchstart", function(e){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, {passive:true});
+    sc.addEventListener("touchend", function(e){
+      if(sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if(Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){ swiped = true; bbShow(bb.i + (dx < 0 ? 1 : -1)); mapTrack("billboard_nav", {dir:"swipe"}); }
+    });
+    sc.addEventListener("click", function(e){ if(swiped){ e.preventDefault(); swiped = false; } }, true);
+  })();
+
+  /* ---------- the LED ticker ---------- */
+  function zipBuild(){
+    var z = $("zip"); z.replaceChildren();
+    if(!all.length){ z.parentNode.hidden = true; return; }
+    z.parentNode.hidden = false;
+    function group(){
+      var g = el("span", "zip-g");
+      all.forEach(function(a){
+        var x = el("a", "zi"); x.href = "#" + a.slug; x.tabIndex = -1;
+        x.appendChild(el("span", "zs", "★")); x.appendChild(el("b", "", a.band.toUpperCase())); x.appendChild(el("span", "", oneLine(a)));
+        g.appendChild(x);
       });
-      pic.appendChild(b);
-    } else if(a.photo){
-      var im = el("img"); im.loading = "lazy"; im.alt = a.band; im.src = a.photo; pic.appendChild(im);
+      var j = el("a", "zi"); j.href = "/artists/join/"; j.tabIndex = -1;
+      j.appendChild(el("span", "zs", "★")); j.appendChild(el("b", "", "ARTISTS: GET LISTED FREE"));
+      g.appendChild(j);
+      return g;
+    }
+    z.appendChild(group()); z.appendChild(group());
+    var w = z.firstChild.getBoundingClientRect().width || 900;
+    z.style.setProperty("--zd", Math.max(18, w / 55) + "s");   // same reading speed however long the list gets
+  }
+
+  /* ---------- the directory ---------- */
+  function tile(a){
+    var t = el("a", "tile"); t.href = "#" + a.slug;
+    t.setAttribute("aria-label", a.band + ", " + oneLine(a));
+    var p = el("div", "tpic"), im = picImg(a, false, "");
+    if(im){ im.loading = "lazy"; im.width = 400; im.height = 300; p.appendChild(im); }
+    else p.appendChild(el("div", "ini", initials(a.band)));
+    var tg = tags(a, el("div", "ttags")); if(tg.childNodes.length) p.appendChild(tg);
+    if((a.videos || []).length){ var v = el("span", "tvid", "▶"); v.setAttribute("aria-hidden", "true"); p.appendChild(v); }
+    t.appendChild(p);
+    var b = el("div", "tbody");
+    b.appendChild(el("span", "tname", a.band));
+    b.appendChild(el("span", "tline", oneLine(a)));
+    t.appendChild(b);
+    t.addEventListener("click", function(){ mapTrack("artist_tile_click", {artist:a.slug}); });
+    return t;
+  }
+  function fillSelect(sel, label, values, cur){
+    sel.replaceChildren();
+    var o = el("option", "", label); o.value = ""; sel.appendChild(o);
+    values.forEach(function(v){ var x = el("option", "", v); x.value = v; sel.appendChild(x); });
+    sel.value = values.indexOf(cur) >= 0 ? cur : "";
+    sel.classList.toggle("set", !!sel.value);
+    return sel.value;
+  }
+  function uniq(fn){ var s = {}; all.forEach(function(a){ [].concat(fn(a)).forEach(function(v){ if(v) s[v] = 1; }); }); return Object.keys(s).sort(); }
+  function filters(){
+    fPlace = fillSelect($("fPlace"), "Anywhere", uniq(region), fPlace);
+    fGenre = fillSelect($("fGenre"), "Any genre", uniq(gl), fGenre);
+  }
+  function render(reset){
+    if(reset) shown = PAGE;
+    list = all.filter(function(a){
+      return (!fPlace || region(a) === fPlace) && (!fGenre || gl(a).indexOf(fGenre) >= 0) &&
+             (!q || (a.band + " " + a.genre + " " + a.city).toLowerCase().indexOf(q) >= 0);
+    });
+    gridEl.replaceChildren.apply(gridEl, list.slice(0, shown).map(tile));
+    var left = list.length - shown;
+    moreBtn.hidden = left <= 0;
+    moreBtn.textContent = "SHOW " + Math.min(left, PAGE) + " MORE (" + left + " LEFT)";
+    statusEl.replaceChildren();
+    if(list.length){
+      statusEl.appendChild(el("span", "", DEMO ? "PREVIEW: sample cards, not real listings." :
+        (filtersOn() ? list.length + " of " + all.length + " artists" : all.length + (all.length === 1 ? " artist" : " artists"))));
     } else {
-      pic.appendChild(el("div", "ini", initials(a.band)));
+      statusEl.appendChild(el("span", "", all.length ? "No artist matches that." : "No artists listed yet. Be the first: get listed free below."));
     }
-    c.appendChild(pic);
+    if(filtersOn()){
+      var c = el("button", "", "Clear"); c.type = "button";
+      c.addEventListener("click", function(){ fPlace = fGenre = q = ""; $("q").value = ""; filters(); render(true); });
+      statusEl.appendChild(c);
+    }
+    bbBuild();
+  }
+  $("q").addEventListener("input", function(e){ q = e.target.value.trim().toLowerCase(); render(true); });
+  $("fPlace").addEventListener("change", function(e){ fPlace = e.target.value; e.target.classList.toggle("set", !!fPlace); render(true); mapTrack("artists_filter", {place:fPlace}); });
+  $("fGenre").addEventListener("change", function(e){ fGenre = e.target.value; e.target.classList.toggle("set", !!fGenre); render(true); mapTrack("artists_filter", {genre:fGenre}); });
+  moreBtn.addEventListener("click", function(){
+    var first = shown; shown += PAGE; render(false);
+    var t = gridEl.children[first]; if(t) t.focus({preventScroll:true});
+  });
 
-    var body = el("div", "cbody");
-    if(a.played) body.appendChild(el("div", "badge", "★ PLAYED AT MAP"));
-    body.appendChild(el("h3", "cname", a.band));
-    body.appendChild(el("div", "cmeta", gl(a).join(", ") + " · " + a.city));
-    if(a.about) body.appendChild(el("p", "cabout", a.about));
-    if((a.videos || []).length > 1){
-      var more = el("div", "more");
-      a.videos.slice(1).forEach(function(v, i){
-        var l = el("a", "", "▶ Video " + (i + 2)); l.href = "https://youtu.be/" + v; l.target = "_blank"; l.rel = "noopener noreferrer";
-        more.appendChild(l);
-      });
-      body.appendChild(more);
+  /* ---------- an artist's page: /artists/#slug ---------- */
+  function profile(a){
+    pvEl.replaceChildren();
+    var back = el("a", "back", "‹ ALL ARTISTS"); back.href = location.pathname + location.search;
+    back.addEventListener("click", function(e){ e.preventDefault(); goHome(); });
+    pvEl.appendChild(back);
+
+    var vids = a.videos || [], media = el("div", "pmedia");
+    function poster(v){
+      media.replaceChildren();
+      var src = (v === vids[0] || !v) && a.photo ? big(a.photo) : (v ? yt(v, true) : "");
+      if(src){
+        var isPhoto = src.indexOf("i.ytimg.com") < 0;
+        var bg = el("img", "pbg"); bg.alt = ""; bg.src = src; media.appendChild(bg);
+        var im = el("img", isPhoto ? "fit" : ""); im.alt = a.band + (v ? " playing live" : ""); im.src = src;
+        if(!isPhoto){ im.addEventListener("load", function(){ if(im.naturalWidth <= 120 && !im.dataset.fb){ im.dataset.fb = 1; im.src = bg.src = yt(v, false); } });
+                      im.addEventListener("error", function(){ if(!im.dataset.fb){ im.dataset.fb = 1; im.src = bg.src = yt(v, false); } }); }
+        media.appendChild(im);
+      } else media.appendChild(el("div", "ini", initials(a.band)));
+      if(v){
+        var b = el("button", "yt"); b.type = "button"; b.setAttribute("aria-label", "Play a video of " + a.band);
+        b.appendChild(el("span", "play", "▶"));
+        b.addEventListener("click", function(){ play(v); });
+        media.appendChild(b);
+      }
     }
+    function play(v){
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + v + "?autoplay=1&rel=0&playsinline=1";
+      f.title = a.band + " video"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+      media.replaceChildren(f); mapTrack("artist_video", {artist:a.slug});
+    }
+    poster(vids[0]);
+    pvEl.appendChild(media);
+
+    if(vids.length > 1){
+      var row = el("div", "pvids"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "Videos");
+      vids.forEach(function(v, i){
+        var b = el("button", "pvid"); b.type = "button"; b.setAttribute("aria-pressed", String(i === 0));
+        b.setAttribute("aria-label", "Video " + (i + 1));
+        var im = el("img"); im.alt = ""; im.loading = "lazy"; im.src = yt(v, false); b.appendChild(im);
+        b.appendChild(el("span", "", "▶ " + (i + 1)));
+        b.addEventListener("click", function(){
+          [].forEach.call(row.children, function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+          play(v);
+        });
+        row.appendChild(b);
+      });
+      pvEl.appendChild(row);
+    }
+
+    var tg = tags(a, el("div", "ptags")); if(tg.childNodes.length) pvEl.appendChild(tg);
+    var nm = el("h2", "pname", a.band); if(!tg.childNodes.length) nm.style.marginTop = "14px";
+    pvEl.appendChild(nm);
+    var gs = gl(a).filter(function(x){ return x !== "Other"; });
+    pvEl.appendChild(el("p", "pmeta", (gs.length ? gs.join(", ") + " · " : "") + a.city));
+    if(a.about) pvEl.appendChild(el("p", "pabout", a.about));
 
     var acts = el("div", "acts");
     function act(cls, label, href, ev, newTab){
@@ -600,6 +1026,7 @@ var MAP_WA = "919849690077";
       if(newTab && !waOnPhone){ x.target = "_blank"; x.rel = "noopener noreferrer"; }
       x.addEventListener("click", function(e){ if(DEMO && href === "#"){ e.preventDefault(); alert("Preview: this button works once real artists are listed."); } mapTrack(ev, {artist:a.slug}); });
       acts.appendChild(x);
+      return x;
     }
     var demoLink = DEMO && a.phone === "910000000000";
     act("wa", "💬 WHATSAPP " + a.contact.split(" ")[0].toUpperCase(),
@@ -609,37 +1036,67 @@ var MAP_WA = "919849690077";
     var epk = safeUrl(a.epk || "");
     if(epk) act("epk", "📄 PRESS KIT (EPK)", epk, "artist_epk", true);
     if(a.instagram) act("ig", "📸 INSTAGRAM", "https://instagram.com/" + encodeURIComponent(a.instagram), "artist_instagram", true);
+    var sh = el("button", "abtn share"); sh.type = "button";
+    var shIc = el("span", "ic", "🔗"); shIc.setAttribute("aria-hidden", "true"); sh.appendChild(shIc); sh.appendChild(document.createTextNode("SHARE"));
+    sh.addEventListener("click", function(){
+      var url = location.origin + location.pathname + "#" + a.slug;
+      mapTrack("artist_share", {artist:a.slug});
+      if(navigator.share){ navigator.share({title:a.band + " · Artists Corner", url:url}).catch(function(){}); return; }
+      if(navigator.clipboard) navigator.clipboard.writeText(url).then(function(){ sh.lastChild.textContent = "LINK COPIED"; setTimeout(function(){ sh.lastChild.textContent = "SHARE"; }, 2000); });
+    });
+    acts.appendChild(sh);
     act("map", "★ BOOK THROUGH MAP",
       "https://wa.me/" + MAP_WA + "?text=" + encodeURIComponent("Hi MAP! I found " + a.band + " on the Artists Corner and would like you to organise a booking. Date: , place: , type of event: "),
       "artist_book_map", true);
-    body.appendChild(acts);
-    c.appendChild(body);
-    return c;
+    // keep the grid tidy: an odd number of half-width buttons gets the last one full width
+    var halves = [].filter.call(acts.children, function(x){ return !/\b(wa|map)\b/.test(x.className); });
+    if(halves.length % 2) halves[halves.length - 1].style.gridColumn = "1/-1";
+    pvEl.appendChild(acts);
+
+    var seq = list.indexOf(a) >= 0 ? list : all, k = seq.indexOf(a);
+    if(seq.length > 1){
+      var nav = el("nav", "pnav"); nav.setAttribute("aria-label", "More artists");
+      [[k - 1, "‹ PREVIOUS", ""], [k + 1, "NEXT ›", "nx"]].forEach(function(d){
+        var o = seq[(d[0] + seq.length) % seq.length], l = el("a", d[2]); l.href = "#" + o.slug;
+        l.appendChild(el("small", "", d[1])); l.appendChild(el("b", "", o.band));
+        l.addEventListener("click", function(e){ e.preventDefault(); location.replace("#" + o.slug); });
+        nav.appendChild(l);
+      });
+      pvEl.appendChild(nav);
+    }
   }
 
-  function chips(box, values, current, set){
-    box.replaceChildren();
-    ["All"].concat(values).forEach(function(v){
-      var b = el("button", "chip", v); b.type = "button";
-      b.setAttribute("aria-pressed", String((v === "All" && !current) || v === current));
-      b.addEventListener("click", function(){ set(v === "All" ? "" : v); render(); });
-      box.appendChild(b);
-    });
+  /* ---------- routing between the list and an artist's page ---------- */
+  var homeY = 0, cameFromList = false, booted = false;
+  if("scrollRestoration" in history) history.scrollRestoration = "manual";
+  /* page switches jump straight there (the site scrolls smoothly elsewhere) */
+  function jump(y){ try { window.scrollTo({top:y, left:0, behavior:"instant"}); } catch(e){ window.scrollTo(0, y); } }
+  function goHome(){
+    if(cameFromList){ history.back(); return; }
+    history.pushState(null, "", location.pathname + location.search);
+    route();
   }
-  function gl(a){ return String(a.genre || "").split(/\s*,\s*/).filter(Boolean); }
-  function uniq(key){ var s = {}; all.forEach(function(a){ (key === "genre" ? gl(a) : [a[key]]).forEach(function(v){ s[v] = 1; }); }); return Object.keys(s).sort(); }
-
-  function render(){
-    chips(document.getElementById("cityChips"), uniq("city"), fCity, function(v){ fCity = v; });
-    chips(document.getElementById("genreChips"), uniq("genre"), fGenre, function(v){ fGenre = v; });
-    var list = all.filter(function(a){
-      return (!fCity || a.city === fCity) && (!fGenre || gl(a).indexOf(fGenre) >= 0) &&
-             (!q || (a.band + " " + a.genre + " " + a.city).toLowerCase().indexOf(q) >= 0);
-    });
-    grid.replaceChildren.apply(grid, list.map(card));
-    statusEl.textContent = list.length ? (DEMO ? "PREVIEW: sample cards, not real listings." : list.length + (list.length === 1 ? " artist" : " artists")) :
-      (all.length ? "No artist matches that. Try All." : "No artists listed yet. Be the first: get listed free above.");
+  function route(){
+    var slug = decodeURIComponent(location.hash.slice(1)), a = slug && find(slug);
+    if(a){
+      if(!homeEl.hidden){ homeY = window.scrollY; cameFromList = booted; }
+      profile(a);
+      homeEl.hidden = true; pvEl.hidden = false;
+      bbPause("away", true);
+      document.title = a.band + " · Artists Corner | MAP";
+      var top = $("top").getBoundingClientRect().top + window.scrollY - 12;
+      jump(Math.max(0, top));
+      mapTrack("artist_view", {artist:a.slug});
+    } else if(homeEl.hidden || !slug){
+      var wasAway = homeEl.hidden;
+      pvEl.hidden = true; pvEl.replaceChildren(); homeEl.hidden = false;
+      bbPause("away", false);
+      document.title = BASE_TITLE;
+      if(wasAway) jump(homeY);
+      cameFromList = false;
+    }
   }
+  window.addEventListener("hashchange", route);
 
   var ldDone = false;
   function ld(){
@@ -652,12 +1109,14 @@ var MAP_WA = "919849690077";
     document.head.appendChild(s);
   }
 
-  function start(list){
-    all = list; document.getElementById("tools").hidden = !all.length; render(); ld();
-    if(location.hash){ var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t) t.scrollIntoView(); }
+  var startedOnce = false;
+  function start(data){
+    all = data || [];
+    $("tools").hidden = !all.length;
+    filters(); render(!startedOnce); zipBuild(); ld();
+    if(!startedOnce || (pvEl.hidden && location.hash.length > 1)) route();
+    startedOnce = booted = true;
   }
-
-  document.getElementById("q").addEventListener("input", function(e){ q = e.target.value.trim().toLowerCase(); render(); });
 
   if(DEMO){ start(SAMPLE); return; }
   if(!SCRIPT_URL){ start([]); return; }
@@ -666,6 +1125,7 @@ var MAP_WA = "919849690077";
   fetch(SCRIPT_URL + "?action=list").then(function(r){ return r.json(); }).then(function(d){
     if(!d || !d.ok) throw 0;
     try { localStorage.setItem(CK, JSON.stringify({t:Date.now(), list:d.artists})); } catch(e){}
+    if(JSON.stringify(d.artists) === JSON.stringify(all) && startedOnce) return;   // nothing new: leave the billboard running
     start(d.artists);
   }).catch(function(){ if(!all.length) statusEl.textContent = "Couldn't load the artists. Check your internet and refresh."; });
 })();
