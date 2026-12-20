@@ -30,12 +30,29 @@
    - The website picks up changes within 5 minutes. To show them at
      once: menu "Artists Corner" -> "Update website now".
    - To take a band down, set Approved to "No".
+   - LAST CHECKED: put the date you last checked a listing. The artist's
+     page shows "Checked by MAP · <month year>". Re-check once a year.
+   - The booker fields (pitch, act type, originals/covers, events,
+     languages) come from the sign-up form. You can fill or fix them for
+     older listings by hand. Act type: Solo, Duo, Trio, Band or DJ.
+     Originals / covers: Originals, Covers or Both. Events: any of
+     Weddings, Corporate events, Cafés & bars, Private parties,
+     Festivals & concerts, separated by commas.
+
+   UPDATING TO THIS VERSION (Dec 2026): paste this whole file, or (on a
+   phone or DeX, where long pastes break) the short loader Claude gives
+   you, which fetches this file from the website repo at a fixed commit.
+   Save, Run "setup" once (it adds the new columns at the end and keeps
+   every row; with the loader, Google also asks to "connect to an
+   external service": allow it), then Deploy -> Manage deployments ->
+   pencil -> Version: New version -> Deploy.
    ===================================================================== */
 
 var TAB = "Artists";
 var HEADERS = ["Submitted", "Approved", "Played at MAP", "Band", "Slug", "Based in", "Genre",
   "Contact name", "Phone", "Instagram", "YouTube 1", "YouTube 2", "YouTube 3", "About",
-  "Photo", "EPK file", "EPK link", "Email", "Consent", "ID", "Live email sent"];
+  "Photo", "EPK file", "EPK link", "Email", "Consent", "ID", "Live email sent",
+  "Last checked", "One-line pitch", "Act type", "Originals / covers", "Events", "Languages"];
 var SITE = "https://movingartsprogram.com/artists/";
 var MAP_EMAIL = "movingartsp@gmail.com";
 var MAX_EPK_BYTES = 10 * 1024 * 1024;     // 10 MB
@@ -44,17 +61,26 @@ var MAX_PER_DAY = 40;                     // spam brake
 var GENRES = ["Rock", "Classic Rock", "Metal", "Blues", "Jazz", "Funk / Soul", "Folk", "Indie",
   "Pop", "Bollywood", "Electronic / DJ", "World / Fusion", "Classical", "Acoustic / Singer-songwriter",
   "Hip-hop", "Other"];
+var ACTS = ["Solo", "Duo", "Trio", "Band", "DJ"];
+var REPS = ["Originals", "Covers", "Both"];
+var EVENTS = ["Weddings", "Corporate events", "Cafés & bars", "Private parties", "Festivals & concerts"];
 
 /* ---------- one-time set-up ---------- */
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(TAB) || ss.insertSheet(TAB);
+  var sh = fit_(ss.getSheetByName(TAB) || ss.insertSheet(TAB));
+  if (sh.getMaxRows() < 1000) sh.insertRowsAfter(sh.getMaxRows(), 1000 - sh.getMaxRows());
   sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
   sh.setFrozenRows(1);
   var yn = SpreadsheetApp.newDataValidation().requireValueInList(["Pending", "Yes", "No"], true).build();
   sh.getRange(2, 2, 999, 1).setDataValidation(yn);
   var played = SpreadsheetApp.newDataValidation().requireValueInList(["Yes", "No"], true).build();
   sh.getRange(2, 3, 999, 1).setDataValidation(played);
+  sh.getRange(2, HEADERS.indexOf("Last checked") + 1, 999, 1).setNumberFormat("d mmm yyyy");
+  sh.getRange(2, HEADERS.indexOf("Act type") + 1, 999, 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(ACTS, true).build());
+  sh.getRange(2, HEADERS.indexOf("Originals / covers") + 1, 999, 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(REPS, true).build());
   var first = ss.getSheets()[0];
   if (first.getName() !== TAB && first.getLastRow() === 0) ss.deleteSheet(first);
 
@@ -73,7 +99,7 @@ function onOpen() {
 }
 
 function clearCache() {
-  CacheService.getScriptCache().remove("list_v1");
+  CacheService.getScriptCache().remove("list_v2");
   try { SpreadsheetApp.getActiveSpreadsheet().toast("Website will show the changes now."); } catch (e) {}
 }
 
@@ -82,11 +108,12 @@ function doGet(e) {
   var action = (e && e.parameter && e.parameter.action) || "list";
   if (action !== "list") return json_({ ok: false, error: "unknown action" });
   var cache = CacheService.getScriptCache();
-  var hit = cache.get("list_v1");
+  var hit = cache.get("list_v2");
   if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
 
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB);
-  var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, HEADERS.length).getValues() : [];
+  var w = Math.min(HEADERS.length, sh.getMaxColumns());
+  var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, w).getValues() : [];
   var col = {};
   HEADERS.forEach(function (h, i) { col[h] = i; });
   var out = [];
@@ -108,12 +135,18 @@ function doGet(e) {
       photo: photo ? "https://drive.google.com/thumbnail?id=" + photo + "&sz=w800" : "",
       epk: epk ? "https://drive.google.com/uc?export=download&id=" + epk : String(r[col["EPK link"]] || ""),
       played: String(r[col["Played at MAP"]]).trim().toLowerCase() === "yes",
-      added: r[col["Submitted"]] instanceof Date ? Utilities.formatDate(r[col["Submitted"]], "Asia/Kolkata", "yyyy-MM-dd") : ""
+      added: r[col["Submitted"]] instanceof Date ? Utilities.formatDate(r[col["Submitted"]], "Asia/Kolkata", "yyyy-MM-dd") : "",
+      checked: r[col["Last checked"]] instanceof Date ? Utilities.formatDate(r[col["Last checked"]], "Asia/Kolkata", "yyyy-MM-dd") : "",
+      pitch: String(r[col["One-line pitch"]] || "").trim(),
+      act: pick_(r[col["Act type"]], ACTS),
+      rep: pick_(r[col["Originals / covers"]], REPS),
+      events: String(r[col["Events"]] || "").split(/\s*,\s*/).map(function (x) { return pick_(x, EVENTS); }).filter(Boolean),
+      languages: String(r[col["Languages"]] || "").trim()
     });
   });
   out.sort(function (a, b) { return (b.played - a.played) || a.band.localeCompare(b.band); });
   var body = JSON.stringify({ ok: true, artists: out });
-  try { cache.put("list_v1", body, 300); } catch (err) {}
+  try { cache.put("list_v2", body, 300); } catch (err) {}
   return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -142,6 +175,12 @@ function doPost(e) {
     var vids = (d.videos || []).slice(0, 3).map(ytId_).filter(Boolean);
     var epkLink = /^https:\/\/[^\s"'<>]{4,300}$/.test(String(d.epkLink || "")) ? String(d.epkLink) : "";
     if (!d.epk && !epkLink) return json_({ ok: false, error: "Please upload your EPK as a PDF, or paste a link to it." });
+    if (!d.photo) return json_({ ok: false, error: "Please add a photo: a live shot works best." });
+    var pitch = clean_(d.pitch, 60);
+    var act = pick_(d.act, ACTS), rep = pick_(d.rep, REPS);
+    var evs = (Array.isArray(d.events) ? d.events : []).map(function (x) { return pick_(x, EVENTS); }).filter(Boolean);
+    evs = evs.filter(function (x, i) { return evs.indexOf(x) === i; });
+    var langs = clean_(d.languages, 60);
 
     /* spam brake: one sign-up per phone number every 10 minutes, MAX_PER_DAY a day */
     var cache = CacheService.getScriptCache();
@@ -175,13 +214,14 @@ function doPost(e) {
     }
 
     lock.waitLock(20000);
-    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB);
+    var sh = fit_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB));
     var slugs = sh.getLastRow() > 1 ? sh.getRange(2, 5, sh.getLastRow() - 1, 1).getValues().map(function (r) { return String(r[0]); }) : [];
     var slug = slugBase, n = 2;
     while (slugs.indexOf(slug) >= 0) slug = slugBase + "-" + (n++);
     sh.appendRow([new Date(), "Pending", "No", band, slug, city, genre, contact, "'" + phone, insta,
       vids[0] || "", vids[1] || "", vids[2] || "", about, photoId, epkId, epkLink, email,
-      "Agreed " + Utilities.formatDate(new Date(), "Asia/Kolkata", "d MMM yyyy HH:mm"), id]);
+      "Agreed " + Utilities.formatDate(new Date(), "Asia/Kolkata", "d MMM yyyy HH:mm"), id,
+      "", "", pitch, act, rep, evs.join(", "), langs]);
     lock.releaseLock();
 
     cache.put("p_" + phone, "1", 600);
@@ -190,7 +230,8 @@ function doPost(e) {
     try {
       MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
         "Artists Corner: new sign-up from " + band,
-        band + " (" + genre + ", " + city + ")\nContact: " + contact + ", +" + phone +
+        band + " (" + genre + ", " + city + ")\n" + (pitch ? "\"" + pitch + "\"\n" : "") +
+        [act, rep, evs.join(", "), langs].filter(Boolean).join(" · ") + "\nContact: " + contact + ", +" + phone +
         "\n\nCheck it and set Approved to Yes or No:\n" + SpreadsheetApp.getActiveSpreadsheet().getUrl());
     } catch (mailErr) {}
 
@@ -220,7 +261,7 @@ function setupEmails() {
     if (t.getHandlerFunction() === "onApprove") ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger("onApprove").forSpreadsheet(ss).onEdit().create();
-  var sh = ss.getSheetByName(TAB);
+  var sh = fit_(ss.getSheetByName(TAB));
   sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
   MailApp.getRemainingDailyQuota();   // asks for the email permission now
   Logger.log("Done. Setting Approved to Yes now emails the artist.");
@@ -234,7 +275,7 @@ function onApprove(e) {
   var col = {};
   HEADERS.forEach(function (h, i) { col[h] = i; });
   for (var row = Math.max(2, e.range.getRow()); row <= e.range.getLastRow(); row++) {
-    var r = sh.getRange(row, 1, 1, HEADERS.length).getValues()[0];
+    var r = sh.getRange(row, 1, 1, Math.min(HEADERS.length, sh.getMaxColumns())).getValues()[0];
     if (String(r[col["Approved"]]).trim().toLowerCase() !== "yes") continue;
     if (r[col["Live email sent"]]) continue;                      // only once per artist
     var email = String(r[col["Email"]] || "").trim();
@@ -254,7 +295,7 @@ function onApprove(e) {
       sh.getRange(row, col["Live email sent"] + 1).setValue(new Date());
     } catch (err) {}
   }
-  CacheService.getScriptCache().remove("list_v1");   // show the approval on the website at once
+  CacheService.getScriptCache().remove("list_v2");   // show the approval on the website at once
 }
 
 function mailArtist_(to, subject, body) {
@@ -262,6 +303,12 @@ function mailArtist_(to, subject, body) {
 }
 
 /* ---------- helpers ---------- */
+/* Every header needs its own column; a new Google Sheet has only 26 (A to Z). */
+function fit_(sh) {
+  var have = sh.getMaxColumns();
+  if (have < HEADERS.length) sh.insertColumnsAfter(have, HEADERS.length - have);
+  return sh;
+}
 function clean_(s, max) {
   return String(s || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
 }
@@ -269,6 +316,12 @@ function ytId_(u) {
   var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
   if (m) return m[1];
   return /^[A-Za-z0-9_-]{11}$/.test(String(u || "").trim()) ? String(u).trim() : "";
+}
+/* Keep only values from the fixed list (any letter case), spelled the list's way. */
+function pick_(v, list) {
+  var t = String(v || "").trim().toLowerCase();
+  for (var i = 0; i < list.length; i++) if (list[i].toLowerCase() === t) return list[i];
+  return "";
 }
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
