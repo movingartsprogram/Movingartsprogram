@@ -199,11 +199,46 @@ picture{display:contents;}
 .ng-text b{font-weight:normal;color:#fff;}
 .ng-go{font-size:26px;line-height:1;color:var(--vu);}
 
-/* ===== book Elvis ===== */
-.book-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 24px;}
-.cta.book{font-size:13px;padding:14px 24px;}
-.book-note{flex:1 1 220px;font-size:17px;line-height:1.25;color:#a8c8a8;}
-@media (max-width:480px){ .cta.book{display:block;width:100%;text-align:center;} }
+/* ===== bookings & enquiries: a quiet gold panel, not a shouty button ===== */
+.enquiry{
+  margin:22px 0 26px;padding:18px 18px 16px;border-radius:16px;text-align:center;
+  background:radial-gradient(120% 140% at 50% 0%, rgba(201,166,72,.14), rgba(0,0,0,.25) 70%);
+  border:1px solid rgba(201,166,72,.55);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6), 0 10px 22px rgba(0,0,0,.45);
+}
+.enq-title{
+  font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;letter-spacing:1px;color:#e9d08a;
+  border:0;padding:0;margin:0 0 6px;text-shadow:0 0 10px rgba(201,166,72,.35);
+}
+.enq-line{margin:0 0 14px;font-size:18px;line-height:1.3;color:#d9c79a;}
+.enq-line .nw{white-space:nowrap;}
+.enq-btn{
+  display:inline-block;font-family:Tahoma,Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1.2px;
+  color:#1a1405;background:linear-gradient(180deg,#f3e1a6 0%, #c9a648 55%, #8e7224 100%);
+  border:1px solid #000;border-radius:var(--r-pill);padding:13px 26px;cursor:pointer;
+  box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 2px 3px rgba(255,255,255,.5), inset 0 -3px 5px rgba(60,40,0,.35);
+}
+.enq-btn:hover{filter:brightness(1.07);}
+.enq-btn:focus-visible{outline:2px solid #f3e1a6;outline-offset:3px;}
+.enq-btn[aria-expanded="true"]{display:none;}
+.enq-form{display:grid;grid-template-columns:1fr;gap:10px;text-align:left;margin-top:4px;}
+.enq-form[hidden]{display:none;}
+.enq-form label{display:flex;flex-direction:column;gap:4px;font-size:17px;line-height:1.2;color:#d9c79a;}
+.enq-form label small{color:#9c8c64;font-size:15px;}
+.enq-form input,.enq-form select,.enq-form textarea{
+  font:inherit;font-size:18px;color:#f6ecd0;background:rgba(0,0,0,.45);border:1px solid rgba(201,166,72,.45);
+  border-radius:10px;padding:8px 11px;width:100%;min-width:0;color-scheme:dark;
+}
+.enq-form textarea{resize:vertical;min-height:70px;}
+.enq-form input:focus-visible,.enq-form select:focus-visible,.enq-form textarea:focus-visible{outline:2px solid #e9d08a;outline-offset:1px;}
+.enq-form .enq-btn{justify-self:center;margin-top:4px;}
+.enq-err{margin:0;color:#ff9fd4;font-size:17px;}
+.enq-err[hidden]{display:none;}
+.enq-foot{margin:0;font-size:15px;line-height:1.3;color:#8f8466;text-align:center;}
+@media (min-width:620px){
+  .enq-form{grid-template-columns:1fr 1fr;column-gap:14px;}
+  .enq-form .wide{grid-column:1/-1;}
+}
 
 /* ===== the story, one chapter at a time ===== */
 .tabs{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 12px;}
@@ -455,10 +490,25 @@ function gtag(){dataLayer.push(arguments);}
       <div class="pl-foot">20 nights, filmed at MAP gigs. Tap a title to play it here &mdash; or watch the lot on <a href="https://youtube.com/@movingartsprogramgoa" target="_blank" rel="noopener noreferrer">our YouTube channel</a>.</div>
     </div>
 
-    <div class="book-row">
-      <a class="cta pink book" href="https://wa.me/919849690077?text=Hi%20MAP!%20I%27d%20like%20to%20book%20Elvis%20Lobo.%20Date%3A%20%2C%20place%3A%20%2C%20type%20of%20event%3A%20" target="_blank" rel="noopener noreferrer" data-ev="artist_book_map">&#128172; BOOK ELVIS ON WHATSAPP</a>
-      <span class="book-note">Gigs, private parties, weddings and festivals: MAP sets it up with Elvis.</span>
-    </div>
+    <section class="enquiry" id="booking" aria-labelledby="enqTitle">
+      <h2 class="enq-title" id="enqTitle">BOOKINGS &amp; ENQUIRIES</h2>
+      <p class="enq-line">Concerts &middot; Festivals &middot; <span class="nw">Private &amp; corporate events</span></p>
+      <button class="enq-btn" id="enqOpen" type="button" aria-expanded="false" aria-controls="enqForm">SEND A BOOKING ENQUIRY</button>
+      <form class="enq-form" id="enqForm" hidden novalidate>
+        <label>Your name *<input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>Type of event<select name="type">
+          <option value="">Choose&hellip;</option>
+          <option>Concert</option><option>Festival</option><option>Private party</option>
+          <option>Wedding</option><option>Corporate event</option><option>Other</option>
+        </select></label>
+        <label>Date<input name="date" type="date"></label>
+        <label>City or venue<input name="place" maxlength="100"></label>
+        <label class="wide">Anything else <small>(guests, set length, solo or with band)</small><textarea name="note" maxlength="500" rows="3"></textarea></label>
+        <p class="enq-err" id="enqErr" role="alert" hidden>Please add your name.</p>
+        <button class="enq-btn wide" type="submit">CONTINUE ON WHATSAPP &rsaquo;</button>
+        <p class="enq-foot wide">Your enquiry opens in WhatsApp with these details filled in. Nothing is sent until you press send there.</p>
+      </form>
+    </section>
 
     <blockquote class="pullquote">"The sound should come from heart, then transmitted to brain, directing the fingers to move — sound should always come from heart."</blockquote>
 
@@ -772,6 +822,43 @@ function gtag(){dataLayer.push(arguments);}
     };
     document.body.appendChild(s);
   }
+})();
+
+/* ---------- booking enquiry: a short brief, sent on to WhatsApp ---------- */
+(function(){
+  "use strict";
+  var WA = "919849690077";
+  function mapTrack(name, params){ try{ if(typeof gtag === "function") gtag("event", name, params || {}); }catch(err){} }
+  var open = document.getElementById('enqOpen'), form = document.getElementById('enqForm'), err = document.getElementById('enqErr');
+  if(!open || !form) return;
+  open.addEventListener('click', function(){
+    form.hidden = false; open.setAttribute('aria-expanded', 'true');
+    form.elements.name.focus();
+    mapTrack("booking_enquiry_open", {map_page: "elvis_lobo"});
+  });
+  form.elements.name.addEventListener('input', function(){ if(this.value.trim()) err.hidden = true; });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = form.elements, name = f.name.value.trim();
+    if(!name){ err.hidden = false; f.name.focus(); return; }
+    err.hidden = true;
+    var when = "";
+    if(f.date.value){
+      try{ when = new Date(f.date.value + "T12:00:00").toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short", year:"numeric"}); }
+      catch(x){ when = f.date.value; }
+    }
+    var lines = ["Hello! A booking enquiry for Elvis Lobo.", "", "Name: " + name];
+    if(f.type.value) lines.push("Event: " + f.type.value);
+    if(when) lines.push("Date: " + when);
+    if(f.place.value.trim()) lines.push("City / venue: " + f.place.value.trim());
+    if(f.note.value.trim()) lines.push("Details: " + f.note.value.trim());
+    lines.push("", "(from movingartsprogram.com/elvis-lobo)");
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
+    mapTrack("booking_enquiry_send", {map_page: "elvis_lobo", event_type: f.type.value || "not given"});
+    /* phones: same tab hands over to the WhatsApp app reliably (in-app browsers block new tabs) */
+    if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) location.href = url;
+    else window.open(url, "_blank", "noopener");
+  });
 })();
 
 /* ---------- one delegated listener for everything else worth counting ---------- */
