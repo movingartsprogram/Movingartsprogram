@@ -307,9 +307,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 .msg.err{border:1px solid var(--mag);background:rgba(255,47,176,.08);color:#ffd7ef;}
 .msg.ok{border:1px solid var(--phos);background:rgba(124,252,0,.08);color:var(--phos);}
 .or{color:var(--phos-dim);font-size:16px;text-align:center;margin:-4px 0;}
-.count{display:block;text-align:right;color:var(--phos-dim);font-size:15px;margin-top:3px;}
-.count.full{color:var(--vu);}
-[hidden]{display:none !important;}
 </style>
 </head>
 <body>
@@ -334,33 +331,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 
     <form id="f" novalidate>
       <label>Band or artist name *<input name="band" maxlength="80" required autocomplete="organization"></label>
-      <label>One line about your act * <small>(up to 60 characters: this shows on the stage billboard)</small><input name="pitch" maxlength="60" required placeholder="e.g. Soulful Bollywood and ghazals, solo or with band"><span class="count" id="pitchCount">0 / 60</span></label>
-      <div class="row2">
-        <label>Based in *<select name="place" required>
-          <option value="">Choose&hellip;</option>
-          <option>North Goa</option><option>South Goa</option><option>Goa (North &amp; South)</option>
-          <option>Mumbai</option><option>Bengaluru</option><option>Delhi NCR</option><option>Pune</option>
-          <option value="other">Other city&hellip;</option>
-        </select></label>
-        <label id="cityOther" hidden>Your city *<input name="city" maxlength="60" placeholder="e.g. Kolkata, London"></label>
-      </div>
+      <label>Based in (city) *<input name="city" maxlength="60" required placeholder="e.g. Goa, Mumbai"></label>
       <fieldset class="genres" id="genres">
         <legend>Genre * <small>(choose up to 3)</small></legend>
         <div class="gwrap"><label class="gchip"><input type="checkbox" name="genre" value="Rock"><span>Rock</span></label><label class="gchip"><input type="checkbox" name="genre" value="Classic Rock"><span>Classic Rock</span></label><label class="gchip"><input type="checkbox" name="genre" value="Metal"><span>Metal</span></label><label class="gchip"><input type="checkbox" name="genre" value="Blues"><span>Blues</span></label><label class="gchip"><input type="checkbox" name="genre" value="Jazz"><span>Jazz</span></label><label class="gchip"><input type="checkbox" name="genre" value="Funk / Soul"><span>Funk / Soul</span></label><label class="gchip"><input type="checkbox" name="genre" value="Folk"><span>Folk</span></label><label class="gchip"><input type="checkbox" name="genre" value="Indie"><span>Indie</span></label><label class="gchip"><input type="checkbox" name="genre" value="Pop"><span>Pop</span></label><label class="gchip"><input type="checkbox" name="genre" value="Bollywood"><span>Bollywood</span></label><label class="gchip"><input type="checkbox" name="genre" value="Electronic / DJ"><span>Electronic / DJ</span></label><label class="gchip"><input type="checkbox" name="genre" value="World / Fusion"><span>World / Fusion</span></label><label class="gchip"><input type="checkbox" name="genre" value="Classical"><span>Classical</span></label><label class="gchip"><input type="checkbox" name="genre" value="Acoustic / Singer-songwriter"><span>Acoustic / Singer-songwriter</span></label><label class="gchip"><input type="checkbox" name="genre" value="Hip-hop"><span>Hip-hop</span></label><label class="gchip"><input type="checkbox" name="genre" value="Other"><span>Other</span></label></div>
       </fieldset>
-      <fieldset class="genres" id="acts">
-        <legend>You play as *</legend>
-        <div class="gwrap"><label class="gchip"><input type="radio" name="act" value="Solo"><span>Solo</span></label><label class="gchip"><input type="radio" name="act" value="Duo"><span>Duo</span></label><label class="gchip"><input type="radio" name="act" value="Trio"><span>Trio</span></label><label class="gchip"><input type="radio" name="act" value="Band"><span>Band</span></label><label class="gchip"><input type="radio" name="act" value="DJ"><span>DJ</span></label></div>
-      </fieldset>
-      <fieldset class="genres" id="reps">
-        <legend>You play *</legend>
-        <div class="gwrap"><label class="gchip"><input type="radio" name="rep" value="Originals"><span>Originals</span></label><label class="gchip"><input type="radio" name="rep" value="Covers"><span>Covers</span></label><label class="gchip"><input type="radio" name="rep" value="Both"><span>Both</span></label></div>
-      </fieldset>
-      <fieldset class="genres" id="events">
-        <legend>Events you play <small>(choose any)</small></legend>
-        <div class="gwrap"><label class="gchip"><input type="checkbox" name="events" value="Weddings"><span>Weddings</span></label><label class="gchip"><input type="checkbox" name="events" value="Corporate events"><span>Corporate events</span></label><label class="gchip"><input type="checkbox" name="events" value="Cafés & bars"><span>Cafés &amp; bars</span></label><label class="gchip"><input type="checkbox" name="events" value="Private parties"><span>Private parties</span></label><label class="gchip"><input type="checkbox" name="events" value="Festivals & concerts"><span>Festivals &amp; concerts</span></label></div>
-      </fieldset>
-      <label>Languages you sing in <small>(optional)</small><input name="languages" maxlength="60" placeholder="e.g. English, Hindi, Konkani"></label>
       <div class="row2">
         <label>Booking contact name *<input name="contact" maxlength="60" required autocomplete="name"></label>
         <label>WhatsApp / phone number * <small>with country code</small><input name="phone" type="tel" inputmode="tel" required placeholder="+91 98xxx xxxxx" autocomplete="tel"></label>
@@ -373,7 +348,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
         <label>YouTube link 3<input name="yt3" type="url"></label>
       </div>
       <label>Instagram<input name="instagram" maxlength="100" placeholder="@yourband"></label>
-      <label>Photo * <small>(a live shot of you playing, landscape if you can. No posters, logos or screenshots: it goes on the stage billboard.)</small><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+      <label>Photo <small>(JPG or PNG; we shrink it for you)</small><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
       <label>EPK (press kit) as a PDF <small>(up to 10 MB)</small><input name="epk" type="file" accept="application/pdf,.pdf"></label>
       <p class="or">or</p>
       <label>Link to your EPK <small>(Google Drive, Dropbox or your website)</small><input name="epkLink" type="url" placeholder="https://..."></label>
@@ -422,16 +397,6 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     }); });
   }
 
-  f.elements.place.addEventListener("change", function(){
-    var other = this.value === "other";
-    document.getElementById("cityOther").hidden = !other;
-    if(other) f.elements.city.focus();
-  });
-  var pc = document.getElementById("pitchCount");
-  f.elements.pitch.addEventListener("input", function(){
-    var n = this.value.length; pc.textContent = n + " / 60"; pc.classList.toggle("full", n >= 55);
-  });
-
   f.querySelectorAll('input[name=genre]').forEach(function(box){
     box.addEventListener("change", function(){
       var on = f.querySelectorAll('input[name=genre]:checked');
@@ -443,16 +408,9 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     e.preventDefault(); errEl.hidden = true;
     var v = function(n){ return (f.elements[n].value || "").trim(); };
     if(!v("band")) return fail("Please add your band or artist name.", f.elements.band);
-    if(!v("pitch")) return fail("Please add one line about your act.", f.elements.pitch);
-    var city = f.elements.place.value === "other" ? v("city") : f.elements.place.value;
-    if(!city) return fail(f.elements.place.value === "other" ? "Please add your city." : "Please choose where you're based.", f.elements.place.value === "other" ? f.elements.city : f.elements.place);
+    if(!v("city")) return fail("Please add the city you're based in.", f.elements.city);
     var genres = Array.prototype.filter.call(f.querySelectorAll('input[name=genre]'), function(x){ return x.checked; }).map(function(x){ return x.value; });
     if(!genres.length) return fail("Please choose at least one genre.", f.querySelector('input[name=genre]'));
-    var act = (f.querySelector('input[name=act]:checked') || {}).value || "";
-    if(!act) return fail("Please choose how you play: solo, duo, trio, band or DJ.", f.querySelector('input[name=act]'));
-    var rep = (f.querySelector('input[name=rep]:checked') || {}).value || "";
-    if(!rep) return fail("Please choose originals, covers or both.", f.querySelector('input[name=rep]'));
-    var events = Array.prototype.filter.call(f.querySelectorAll('input[name=events]'), function(x){ return x.checked; }).map(function(x){ return x.value; });
     if(!v("contact")) return fail("Please add a contact name.", f.elements.contact);
     var phone = v("phone").replace(/\D/g, "");
     if(phone.length === 10) phone = "91" + phone;
@@ -461,8 +419,6 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     var vids = [v("yt1"), v("yt2"), v("yt3")].filter(Boolean);
     for(var i = 0; i < vids.length; i++) if(!ytId(vids[i])) return fail("One of the YouTube links doesn't look right: " + vids[i], f.elements["yt" + (i + 1)]);
     var epkFile = f.elements.epk.files[0], epkLink = v("epkLink");
-    var photoFile = f.elements.photo.files[0];
-    if(!photoFile) return fail("Please add a photo: a live shot of you playing works best.", f.elements.photo);
     if(!epkFile && !epkLink) return fail("Please upload your EPK as a PDF, or paste a link to it.", f.elements.epk);
     if(epkFile && !/pdf$/i.test(epkFile.type || epkFile.name)) return fail("The EPK must be a PDF.", f.elements.epk);
     if(epkFile && epkFile.size > 10 * 1024 * 1024) return fail("Your EPK is over 10 MB. Paste a link to it instead.", f.elements.epkLink);
@@ -470,8 +426,9 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     if(!f.elements.consent.checked) return fail("Please tick the box to agree.", f.elements.consent);
 
     go.disabled = true; go.textContent = "SENDING… DON'T CLOSE THIS PAGE";
+    var photoFile = f.elements.photo.files[0];
     Promise.all([photoFile ? shrink(photoFile) : "", epkFile ? readAs(epkFile) : ""]).then(function(r){
-      var data = {band:v("band"), city:city, pitch:v("pitch"), act:act, rep:rep, events:events, languages:v("languages"), genre:genres[0], genres:genres, contact:v("contact"), phone:phone, email:v("email"),
+      var data = {band:v("band"), city:v("city"), genre:genres[0], genres:genres, contact:v("contact"), phone:phone, email:v("email"),
         about:v("about"), videos:vids, instagram:v("instagram"), photo:r[0], epk:r[1], epkLink:epkLink,
         consent:true, website:v("website")};
       mapTrack("artist_join_submit", {genre:genres.join(", ")});
