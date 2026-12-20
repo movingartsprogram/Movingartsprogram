@@ -738,7 +738,7 @@ var MAP_WA = "919849690077";
   var SAMPLE = [
     {slug:"sample-band", band:"Your Band Here", city:"Mumbai", genre:"Jazz, Funk / Soul", contact:"Sample contact", phone:"910000000000",
      about:"SAMPLE CARD. This is how a listing looks; the real one is written by the band.", instagram:"movingartsprogram", videos:[], photo:"", epk:"#", played:true, added:"",
-     pitch:"Late-night jazz and soul, three-piece", act:"Trio", rep:"Both", events:["Weddings","Cafés & bars"], languages:"English, Hindi", featured:true, checked:""}
+     pitch:"Late-night jazz and soul, three-piece", act:"Trio", rep:"Both", events:["Weddings","Cafés & bars"], languages:"English, Hindi", checked:""}
   ];
 
   /* ---------- helpers ---------- */
@@ -796,9 +796,6 @@ var MAP_WA = "919849690077";
       var played = src.filter(function(a){ return a.played; });
       var rest = src.filter(function(a){ return !a.played; }).sort(function(x, y){ return String(y.added).localeCompare(String(x.added)); });
       src = played.concat(rest);
-    }
-    if(!bbFiltered()){   // "Featured" = Yes in the Sheet puts an artist at the front of the stage
-      src = src.filter(function(a){ return a.featured; }).concat(src.filter(function(a){ return !a.featured; }));
     }
     return src.slice(0, BB_MAX);
   }
@@ -868,8 +865,7 @@ var MAP_WA = "919849690077";
     bb.key = key;
     bb.set = f.map(function(a){ return {a:a}; });
     if(!bbFiltered()) bb.set.push({join:true});
-    var nf = bbFiltered() ? 0 : f.filter(function(a){ return a.featured; }).length;
-    var start = f.length ? Math.floor(Math.random() * (nf || f.length)) : 0;   // Featured artists open the stage, taking turns; otherwise a fair turn for every artist
+    var start = f.length ? Math.floor(Math.random() * f.length) : 0;   // a fair turn at the first slot for every artist
     if(bbFiltered()) start = 0;
     var many = bb.set.length > 1;
     $("bbPrev").hidden = $("bbNext").hidden = $("bbPP").hidden = !many;

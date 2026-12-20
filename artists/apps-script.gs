@@ -30,9 +30,6 @@
    - The website picks up changes within 5 minutes. To show them at
      once: menu "Artists Corner" -> "Update website now".
    - To take a band down, set Approved to "No".
-   - FEATURED: set "Featured" to "Yes" and that artist opens the stage
-     billboard when someone visits (several Featured artists take turns).
-     The others still play on the stage after them (up to 12 artists).
    - LAST CHECKED: put the date you last checked a listing. The artist's
      page shows "Checked by MAP · <month year>". Re-check once a year.
    - The booker fields (pitch, act type, originals/covers, events,
@@ -55,7 +52,7 @@ var TAB = "Artists";
 var HEADERS = ["Submitted", "Approved", "Played at MAP", "Band", "Slug", "Based in", "Genre",
   "Contact name", "Phone", "Instagram", "YouTube 1", "YouTube 2", "YouTube 3", "About",
   "Photo", "EPK file", "EPK link", "Email", "Consent", "ID", "Live email sent",
-  "Featured", "Last checked", "One-line pitch", "Act type", "Originals / covers", "Events", "Languages"];
+  "Last checked", "One-line pitch", "Act type", "Originals / covers", "Events", "Languages"];
 var SITE = "https://movingartsprogram.com/artists/";
 var MAP_EMAIL = "movingartsp@gmail.com";
 var MAX_EPK_BYTES = 10 * 1024 * 1024;     // 10 MB
@@ -79,7 +76,6 @@ function setup() {
   sh.getRange(2, 2, 999, 1).setDataValidation(yn);
   var played = SpreadsheetApp.newDataValidation().requireValueInList(["Yes", "No"], true).build();
   sh.getRange(2, 3, 999, 1).setDataValidation(played);
-  sh.getRange(2, HEADERS.indexOf("Featured") + 1, 999, 1).setDataValidation(played);
   sh.getRange(2, HEADERS.indexOf("Last checked") + 1, 999, 1).setNumberFormat("d mmm yyyy");
   sh.getRange(2, HEADERS.indexOf("Act type") + 1, 999, 1).setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(ACTS, true).build());
@@ -140,7 +136,6 @@ function doGet(e) {
       epk: epk ? "https://drive.google.com/uc?export=download&id=" + epk : String(r[col["EPK link"]] || ""),
       played: String(r[col["Played at MAP"]]).trim().toLowerCase() === "yes",
       added: r[col["Submitted"]] instanceof Date ? Utilities.formatDate(r[col["Submitted"]], "Asia/Kolkata", "yyyy-MM-dd") : "",
-      featured: String(r[col["Featured"]] || "").trim().toLowerCase() === "yes",
       checked: r[col["Last checked"]] instanceof Date ? Utilities.formatDate(r[col["Last checked"]], "Asia/Kolkata", "yyyy-MM-dd") : "",
       pitch: String(r[col["One-line pitch"]] || "").trim(),
       act: pick_(r[col["Act type"]], ACTS),
@@ -226,7 +221,7 @@ function doPost(e) {
     sh.appendRow([new Date(), "Pending", "No", band, slug, city, genre, contact, "'" + phone, insta,
       vids[0] || "", vids[1] || "", vids[2] || "", about, photoId, epkId, epkLink, email,
       "Agreed " + Utilities.formatDate(new Date(), "Asia/Kolkata", "d MMM yyyy HH:mm"), id,
-      "", "No", "", pitch, act, rep, evs.join(", "), langs]);
+      "", "", pitch, act, rep, evs.join(", "), langs]);
     lock.releaseLock();
 
     cache.put("p_" + phone, "1", 600);
