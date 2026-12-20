@@ -3,7 +3,7 @@
 **Website: [movingartsprogram.com](https://movingartsprogram.com)**
 
 Moving Arts Program (MAP) is a pro-bono live music and arts platform in Goa, India,
-founded in 2023 by filmmaker Prashant Kumar. We put on gigs, concerts and festivals in Goa:
+founded in 2021 by filmmaker Prashant Kumar. We put on gigs, concerts and festivals in Goa:
 the Grateful Dead Tribute, Rock Revival, Elvis Lobo, Unaccompanied and The Feni Trail.
 
 - Upcoming gigs in Goa: [movingartsprogram.com/gigs/](https://movingartsprogram.com/gigs/)
