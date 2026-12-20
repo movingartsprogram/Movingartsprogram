@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elvis Lobo — Goa Guitarist "The Boss" | Story &amp; Live Videos</title>
-<meta name="description" content="Elvis Lobo, &quot;The Boss&quot;: Goa guitarist who has played 25+ countries, from Ozora to Sunburn. His story, debut album The Goa Sound and 20 live videos.">
+<title>Elvis Lobo, Goa Guitarist "The Boss": Live Videos, Gigs &amp; Bookings</title>
+<meta name="description" content="Elvis Lobo, &quot;The Boss&quot;: Goa guitarist who has played 25+ countries, Ozora to Sunburn. 20 live videos, upcoming gigs in Goa and booking enquiries.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://movingartsprogram.com/elvis-lobo/">
-<meta property="og:title" content="Elvis Lobo &quot;The Boss&quot; | Goa Guitarist, Story &amp; Live Videos">
-<meta property="og:description" content="Goa's genre-blending guitar legend: 25+ countries, Ozora to Sunburn, debut album The Goa Sound, and 20 live videos straight from The Boss Den.">
+<meta property="og:title" content="Elvis Lobo &quot;The Boss&quot; | Goa Guitarist: Live Videos, Gigs &amp; Bookings">
+<meta property="og:description" content="Goa's genre-blending guitar legend: 25+ countries, Ozora to Sunburn, debut album The Goa Sound. 20 live videos, upcoming gigs and booking enquiries.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://movingartsprogram.com/elvis-lobo/">
 <meta property="og:image" content="https://movingartsprogram.com/elvis-lobo/elvis-lobo-og-2.jpg">
@@ -15,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Elvis Lobo with his headless electric guitar against an orange-lit wall, with the words Elvis Lobo, The Boss, Goa guitarist, live at MAP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Elvis Lobo &quot;The Boss&quot; | Goa Guitarist, Story &amp; Live Videos">
-<meta name="twitter:description" content="Goa's genre-blending guitar legend: 25+ countries, Ozora to Sunburn, debut album The Goa Sound, and 20 live videos straight from The Boss Den.">
+<meta name="twitter:title" content="Elvis Lobo &quot;The Boss&quot; | Goa Guitarist: Live Videos, Gigs &amp; Bookings">
+<meta name="twitter:description" content="Goa's genre-blending guitar legend: 25+ countries, Ozora to Sunburn, debut album The Goa Sound. 20 live videos, upcoming gigs and booking enquiries.">
 <meta name="twitter:image" content="https://movingartsprogram.com/elvis-lobo/elvis-lobo-og-2.jpg">
 <link rel="preload" href="/fonts/pressstart2p-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -185,19 +186,46 @@ picture{display:contents;}
   .photo-hint{display:none;}
 }
 
-/* ===== next gig (from /gigs.js) ===== */
-.next-gig{
-  display:flex;align-items:center;gap:10px;margin:-8px 0 20px;padding:9px 12px;border-radius:14px;text-decoration:none;
-  background:rgba(255,225,53,.07);border:1px solid rgba(255,225,53,.45);color:#fff2a8;
+/* ===== upcoming MAP gigs (from /gigs.js via elvis-gigs.js) ===== */
+.egigs{margin:0 0 22px;}
+.egigs h2{margin-top:0;}
+.egigs[hidden]{display:none;}
+.eg-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.eg-a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px;row-gap:2px;
+  padding:8px 12px 8px 8px;border-radius:14px;text-decoration:none;color:#fff2a8;
+  background:rgba(255,225,53,.06);border:1px solid rgba(255,225,53,.42);transition:background .15s ease;}
+.eg-a:hover{background:rgba(255,225,53,.13);}
+.eg-a:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.eg-date{grid-row:1 / span 2;width:54px;text-align:center;border-radius:10px;background:var(--vu);color:#0d0d12;padding:6px 0 5px;
+  display:flex;flex-direction:column;font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.6;box-shadow:0 0 12px rgba(255,225,53,.35);}
+.eg-date b{font-weight:normal;font-size:15px;line-height:1.35;}
+.eg-body{min-width:0;display:flex;flex-direction:column;gap:1px;}
+.eg-name{font-family:Tahoma,Arial,sans-serif;font-weight:bold;font-size:14px;letter-spacing:.3px;color:#fff;}
+.eg-when{font-size:17px;line-height:1.2;color:#e9dc9a;}
+.eg-with{font-size:15px;line-height:1.2;color:#a89f70;}
+.eg-tag{font-family:Tahoma,Arial,sans-serif;font-size:10px;font-weight:bold;letter-spacing:.5px;color:var(--vu);white-space:nowrap;}
+.eg-foot{margin:8px 2px 0;font-size:16px;}
+.eg-foot a{color:var(--vu);text-underline-offset:3px;}
+@media (max-width:480px){
+  .eg-a{grid-template-columns:auto 1fr;}
+  .eg-tag{grid-column:2;}
 }
-.next-gig[hidden]{display:none;}
-.next-gig:hover{background:rgba(255,225,53,.14);}
-.next-gig:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
-.ng-label{font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.4;color:#0d0d12;background:var(--vu);
-  border-radius:var(--r-pill);padding:5px 8px;white-space:nowrap;}
-.ng-text{flex:1;min-width:0;font-size:18px;line-height:1.2;}
-.ng-text b{font-weight:normal;color:#fff;}
-.ng-go{font-size:26px;line-height:1;color:var(--vu);}
+
+/* ===== questions (also given to Google and AI assistants as FAQ data) ===== */
+.faq details{border:1px solid rgba(124,252,0,.3);border-radius:12px;background:rgba(0,0,0,.22);margin:0 0 8px;padding:0 14px;}
+.faq summary{cursor:pointer;list-style:none;position:relative;padding:11px 26px 11px 0;font-family:Tahoma,Arial,sans-serif;
+  font-size:13px;font-weight:bold;letter-spacing:.3px;line-height:1.35;color:#c8ffc8;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+";position:absolute;right:0;top:9px;font-size:18px;color:var(--vu);}
+.faq details[open] summary::after{content:"\2013";}
+.faq summary:focus-visible{outline:2px solid var(--vu);outline-offset:2px;border-radius:6px;}
+.faq details p{font-size:18px;line-height:1.35;margin:0 0 12px;}
+.faq a{color:var(--phos);text-underline-offset:3px;}
+
+/* ===== footer links ===== */
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:16px;}
+.foot-links a{color:#8fae8f;text-underline-offset:3px;}
+.foot-links a:hover{color:var(--phos);}
 
 /* ===== bookings & enquiries: a quiet gold panel, not a shouty button ===== */
 .enquiry{
@@ -363,9 +391,11 @@ footer{margin-top:36px;font-size:13px;color:#6f8f6f;}
       "name": "Elvis Lobo — Goa Guitarist \"The Boss\"",
       "inLanguage": "en",
       "dateModified": "2026-12-20",
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://movingartsprogram.com/elvis-lobo/elvis-lobo-og-2.jpg", "width": 1200, "height": 630 },
       "isPartOf": { "@id": "https://movingartsprogram.com/#website" },
       "publisher": { "@id": "https://movingartsprogram.com/#organization" },
       "mainEntity": { "@id": "https://movingartsprogram.com/#elvis-lobo" },
+      "video": [{ "@id": "https://movingartsprogram.com/elvis-lobo/#video-Yh-ktECKObs" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-9WmECYTNhm0" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-hd8l83opw38" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-O67BPItwlZs" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-2XoLOAWaLzs" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-5WVsOjvjSEw" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-caYwXm5Rvwk" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-CUMDop6xo2I" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-F2bAsne_GqI" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-u1aKt3anCXo" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-tsmKt7yXSAU" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-POBsfozeKFQ" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-eyu928pd124" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-uM-UgW_8Xrw" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-U8jOlOFzcyc" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-Db7UhRLFh6U" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-bXlf6LWi-aA" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-cKVD4ls2Qic" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-1yQ4YYLpLRA" }, { "@id": "https://movingartsprogram.com/elvis-lobo/#video-c9TjLTc5KcA" }],
       "breadcrumb": { "@id": "https://movingartsprogram.com/elvis-lobo/#breadcrumb" }
     },
     {
@@ -380,6 +410,13 @@ footer{margin-top:36px;font-size:13px;color:#6f8f6f;}
         "https://www.instagram.com/elvislobogoa/"
       ],
       "homeLocation": { "@type": "Place", "name": "Goa, India" },
+      "mainEntityOfPage": { "@id": "https://movingartsprogram.com/elvis-lobo/#page" },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "booking enquiries",
+        "telephone": "+91-98496-90077",
+        "url": "https://movingartsprogram.com/elvis-lobo/#booking"
+      },
       "knowsAbout": ["Guitar", "Fusion", "Jazz", "Blues", "Rock", "Psychedelic music", "World music"],
       "subjectOf": [
         { "@type": "Article", "headline": "Art Escape and the Elvis Lobo project", "url": "https://goastreets.com/art-escape-elvis-loo-project/", "publisher": { "@type": "Organization", "name": "Goa Streets" } },
@@ -407,6 +444,468 @@ footer{margin-top:36px;font-size:13px;color:#6f8f6f;}
       "byArtist": { "@id": "https://movingartsprogram.com/#elvis-lobo" }
     },
     {
+     "@type": "FAQPage",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#faq",
+     "mainEntity": [
+      {
+       "@type": "Question",
+       "name": "Who is Elvis Lobo?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elvis Lobo, known across Goa as \"The Boss\", is a Goan guitarist and bandleader. He blends blues, jazz, rock, psychedelia and world fusion into a sound of his own, and has carried it to more than 25 countries and to festival stages across Europe and India."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "What is The Goa Sound?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Goa Sound is Elvis Lobo's debut album, launched in May 2014: ten tracks, five years in the making. Musicians in Goa, Europe and Israel added oud, santoor, didgeridoo and djembe to his guitar, and the album was mastered in England."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Which festivals has Elvis Lobo played?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With Goatika Creative Lab he has played the main stage at Ozora in Hungary and Antaris in Germany, and the Space Jungle stage at Sunburn Goa. Festivals on his list also include Boom Festival (Portugal), Newcastle Mela (UK), The Big Chill Goa and Goa International Jazz Live."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Does Elvis Lobo play solo or with a band?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. He plays solo, from his Unaccompanied sets to Solos & Sundowners with guitar and loopers, and he leads his own band, the Elvis Lobo Project."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Where can I see Elvis Lobo live in Goa?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Elvis is Moving Arts Program's most frequent collaborator. You'll find him at the Grateful Dead Tribute Festival, Unaccompanied, The Classics and the Frogs & Feni sessions on The Feni Trail. His upcoming MAP gigs are listed at the top of this page and on movingartsprogram.com/gigs/."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "How do I book Elvis Lobo for an event?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use Bookings & Enquiries on this page: add your name, the type of event, the date and the place, and it opens WhatsApp (+91 98496 90077) with your enquiry filled in. Concerts, festivals, private and corporate events."
+       }
+      },
+      {
+       "@type": "Question",
+       "name": "Where can I watch Elvis Lobo play?",
+       "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This page has 20 live videos of Elvis Lobo filmed at Moving Arts Program gigs, from Solos & Sundowners at People's Beach Shack, Benaulim to The Classics at Saltamontes, Anjuna. More are on MAP's YouTube channel."
+       }
+      }
+     ]
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-Yh-ktECKObs",
+     "name": "Elvis Lobo: The Sunset Adventures, solo guitar and loopers at sunset, live at People's Beach Shack, Benaulim, Goa (Solos & Sundowners, 15 Dec 2026)",
+     "description": "Elvis Lobo: The Sunset Adventures, solo guitar and loopers at sunset, live at People's Beach Shack, Benaulim, Goa (Solos & Sundowners, 15 Dec 2026). A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/Yh-ktECKObs/hqdefault.jpg",
+     "uploadDate": "2026-12-16T06:22:10Z",
+     "embedUrl": "https://www.youtube.com/embed/Yh-ktECKObs",
+     "url": "https://www.youtube.com/watch?v=Yh-ktECKObs",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT2H58S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-9WmECYTNhm0",
+     "name": "Elvis Lobo: Frogs & Feni Sessions II, live at Dudhsagar Plantation, Goa",
+     "description": "Elvis Lobo: Frogs & Feni Sessions II, live at Dudhsagar Plantation, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/9WmECYTNhm0/hqdefault.jpg",
+     "uploadDate": "2026-12-01T03:30:09Z",
+     "embedUrl": "https://www.youtube.com/embed/9WmECYTNhm0",
+     "url": "https://www.youtube.com/watch?v=9WmECYTNhm0",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT1H18M5S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-hd8l83opw38",
+     "name": "Elvis Lobo and Ravi Iyer jam, live at Guru Bar, Anjuna, Goa",
+     "description": "Elvis Lobo and Ravi Iyer jam, live at Guru Bar, Anjuna, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/hd8l83opw38/hqdefault.jpg",
+     "uploadDate": "2026-12-02T03:30:34Z",
+     "embedUrl": "https://www.youtube.com/embed/hd8l83opw38",
+     "url": "https://www.youtube.com/watch?v=hd8l83opw38",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT1H20M21S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-O67BPItwlZs",
+     "name": "Elvis Lobo: Frogs & Feni Sessions, live at Dudhsagar Plantation, Goa",
+     "description": "Elvis Lobo: Frogs & Feni Sessions, live at Dudhsagar Plantation, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/O67BPItwlZs/hqdefault.jpg",
+     "uploadDate": "2026-10-21T06:42:06Z",
+     "embedUrl": "https://www.youtube.com/embed/O67BPItwlZs",
+     "url": "https://www.youtube.com/watch?v=O67BPItwlZs",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT1H35M"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-2XoLOAWaLzs",
+     "name": "Elvis Lobo & Friends: The Lost Drives, live at Hungry Shark, Goa",
+     "description": "Elvis Lobo & Friends: The Lost Drives, live at Hungry Shark, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/2XoLOAWaLzs/hqdefault.jpg",
+     "uploadDate": "2026-10-11T04:30:11Z",
+     "embedUrl": "https://www.youtube.com/embed/2XoLOAWaLzs",
+     "url": "https://www.youtube.com/watch?v=2XoLOAWaLzs",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT54M3S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-5WVsOjvjSEw",
+     "name": "Elvis Lobo & Friends ft. Alyse: Sympathy for the Devil, live at Hungry Shark, Goa",
+     "description": "Elvis Lobo & Friends ft. Alyse: Sympathy for the Devil, live at Hungry Shark, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/5WVsOjvjSEw/hqdefault.jpg",
+     "uploadDate": "2026-10-10T04:30:24Z",
+     "embedUrl": "https://www.youtube.com/embed/5WVsOjvjSEw",
+     "url": "https://www.youtube.com/watch?v=5WVsOjvjSEw",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT6M5S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-caYwXm5Rvwk",
+     "name": "Elvis Lobo: The Dark Knight Sessions, live in Goa",
+     "description": "Elvis Lobo: The Dark Knight Sessions, live in Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/caYwXm5Rvwk/hqdefault.jpg",
+     "uploadDate": "2024-03-22T19:50:48Z",
+     "embedUrl": "https://www.youtube.com/embed/caYwXm5Rvwk",
+     "url": "https://www.youtube.com/watch?v=caYwXm5Rvwk",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT53M20S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-CUMDop6xo2I",
+     "name": "Elvis Lobo with Cliffy on drums and Joe on bass: The Limited Edition Gigs, Goa",
+     "description": "Elvis Lobo with Cliffy on drums and Joe on bass: The Limited Edition Gigs, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/CUMDop6xo2I/hqdefault.jpg",
+     "uploadDate": "2023-08-31T16:31:51Z",
+     "embedUrl": "https://www.youtube.com/embed/CUMDop6xo2I",
+     "url": "https://www.youtube.com/watch?v=CUMDop6xo2I",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT2M59S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-F2bAsne_GqI",
+     "name": "Elvis Lobo: This Is Jazz Part 1, live at Silva Heritage, Benaulim, Goa",
+     "description": "Elvis Lobo: This Is Jazz Part 1, live at Silva Heritage, Benaulim, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/F2bAsne_GqI/hqdefault.jpg",
+     "uploadDate": "2025-10-20T08:53:24Z",
+     "embedUrl": "https://www.youtube.com/embed/F2bAsne_GqI",
+     "url": "https://www.youtube.com/watch?v=F2bAsne_GqI",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT48M59S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-u1aKt3anCXo",
+     "name": "Elvis Lobo & Friends: Going Down, a Jeff Beck improvisation, live in Goa",
+     "description": "Elvis Lobo & Friends: Going Down, a Jeff Beck improvisation, live in Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/u1aKt3anCXo/hqdefault.jpg",
+     "uploadDate": "2025-06-21T04:09:42Z",
+     "embedUrl": "https://www.youtube.com/embed/u1aKt3anCXo",
+     "url": "https://www.youtube.com/watch?v=u1aKt3anCXo",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT7M33S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-tsmKt7yXSAU",
+     "name": "Elvis Lobo: Birthday Bash Part 1, live at Guru Bar, Anjuna, Goa",
+     "description": "Elvis Lobo: Birthday Bash Part 1, live at Guru Bar, Anjuna, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/tsmKt7yXSAU/hqdefault.jpg",
+     "uploadDate": "2026-04-30T15:07:57Z",
+     "embedUrl": "https://www.youtube.com/embed/tsmKt7yXSAU",
+     "url": "https://www.youtube.com/watch?v=tsmKt7yXSAU",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT2H48M9S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-POBsfozeKFQ",
+     "name": "Elvis Lobo: This Is Jazz Part 2, live at Silva Heritage, Benaulim, Goa",
+     "description": "Elvis Lobo: This Is Jazz Part 2, live at Silva Heritage, Benaulim, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/POBsfozeKFQ/hqdefault.jpg",
+     "uploadDate": "2025-10-20T13:05:09Z",
+     "embedUrl": "https://www.youtube.com/embed/POBsfozeKFQ",
+     "url": "https://www.youtube.com/watch?v=POBsfozeKFQ",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT1H13M55S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-eyu928pd124",
+     "name": "Elvis Lobo and Tatyana: The Classics duet Part 1, live at Saltamontes, Anjuna, Goa",
+     "description": "Elvis Lobo and Tatyana: The Classics duet Part 1, live at Saltamontes, Anjuna, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/eyu928pd124/hqdefault.jpg",
+     "uploadDate": "2026-04-18T08:28:07Z",
+     "embedUrl": "https://www.youtube.com/embed/eyu928pd124",
+     "url": "https://www.youtube.com/watch?v=eyu928pd124",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT52M31S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-uM-UgW_8Xrw",
+     "name": "Elvis Lobo and Tatyana: The Classics duet Part 2, live at Saltamontes, Anjuna, Goa",
+     "description": "Elvis Lobo and Tatyana: The Classics duet Part 2, live at Saltamontes, Anjuna, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/uM-UgW_8Xrw/hqdefault.jpg",
+     "uploadDate": "2026-04-18T08:37:27Z",
+     "embedUrl": "https://www.youtube.com/embed/uM-UgW_8Xrw",
+     "url": "https://www.youtube.com/watch?v=uM-UgW_8Xrw",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT1H9M21S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-U8jOlOFzcyc",
+     "name": "Elvis Lobo: Awake the Dead Sessions Part 1, live in Goa",
+     "description": "Elvis Lobo: Awake the Dead Sessions Part 1, live in Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/U8jOlOFzcyc/hqdefault.jpg",
+     "uploadDate": "2026-06-20T13:32:51Z",
+     "embedUrl": "https://www.youtube.com/embed/U8jOlOFzcyc",
+     "url": "https://www.youtube.com/watch?v=U8jOlOFzcyc",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT37M17S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-Db7UhRLFh6U",
+     "name": "Elvis Lobo: Awake the Dead Sessions Part 2, live in Goa",
+     "description": "Elvis Lobo: Awake the Dead Sessions Part 2, live in Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/Db7UhRLFh6U/hqdefault.jpg",
+     "uploadDate": "2026-06-20T13:37:42Z",
+     "embedUrl": "https://www.youtube.com/embed/Db7UhRLFh6U",
+     "url": "https://www.youtube.com/watch?v=Db7UhRLFh6U",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT44M53S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-bXlf6LWi-aA",
+     "name": "Elvis Lobo: Birthday Bash Part 2, live at Guru Bar, Anjuna, Goa",
+     "description": "Elvis Lobo: Birthday Bash Part 2, live at Guru Bar, Anjuna, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/bXlf6LWi-aA/hqdefault.jpg",
+     "uploadDate": "2026-04-30T15:07:20Z",
+     "embedUrl": "https://www.youtube.com/embed/bXlf6LWi-aA",
+     "url": "https://www.youtube.com/watch?v=bXlf6LWi-aA",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT56M31S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-cKVD4ls2Qic",
+     "name": "Elvis Lobo: solo nylon-string guitar set, Unaccompanied at Saltamontes, Anjuna, Goa",
+     "description": "Elvis Lobo: solo nylon-string guitar set, Unaccompanied at Saltamontes, Anjuna, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/cKVD4ls2Qic/hqdefault.jpg",
+     "uploadDate": "2026-05-06T17:27:41Z",
+     "embedUrl": "https://www.youtube.com/embed/cKVD4ls2Qic",
+     "url": "https://www.youtube.com/watch?v=cKVD4ls2Qic",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT29M18S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-1yQ4YYLpLRA",
+     "name": "The Classics with Elvis Lobo, Karim, Tatyana, Cliffy and Alex Yurushkin Part 1, live at Saltamontes, Anjuna, Goa",
+     "description": "The Classics with Elvis Lobo, Karim, Tatyana, Cliffy and Alex Yurushkin Part 1, live at Saltamontes, Anjuna, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/1yQ4YYLpLRA/hqdefault.jpg",
+     "uploadDate": "2026-06-08T07:05:14Z",
+     "embedUrl": "https://www.youtube.com/embed/1yQ4YYLpLRA",
+     "url": "https://www.youtube.com/watch?v=1yQ4YYLpLRA",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT47M33S"
+    },
+    {
+     "@type": "VideoObject",
+     "@id": "https://movingartsprogram.com/elvis-lobo/#video-c9TjLTc5KcA",
+     "name": "The Classics with Elvis Lobo, Karim, Tatyana, Cliffy and Alex Yurushkin Part 2, live at Saltamontes, Anjuna, Goa",
+     "description": "The Classics with Elvis Lobo, Karim, Tatyana, Cliffy and Alex Yurushkin Part 2, live at Saltamontes, Anjuna, Goa. A live video filmed by Moving Arts Program.",
+     "thumbnailUrl": "https://i.ytimg.com/vi/c9TjLTc5KcA/hqdefault.jpg",
+     "uploadDate": "2026-06-08T07:08:34Z",
+     "embedUrl": "https://www.youtube.com/embed/c9TjLTc5KcA",
+     "url": "https://www.youtube.com/watch?v=c9TjLTc5KcA",
+     "about": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "actor": {
+      "@id": "https://movingartsprogram.com/#elvis-lobo"
+     },
+     "publisher": {
+      "@id": "https://movingartsprogram.com/#organization"
+     },
+     "duration": "PT53M41S"
+    },
+    {
       "@type": "BreadcrumbList",
       "@id": "https://movingartsprogram.com/elvis-lobo/#breadcrumb",
       "itemListElement": [
@@ -417,6 +916,73 @@ footer{margin-top:36px;font-size:13px;color:#6f8f6f;}
   ]
 }
 </script>
+<!-- ELVIS-GIGS-LD:START -->
+<script type="application/ld+json" id="elvisGigsLd">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ItemList",
+   "name": "Upcoming Moving Arts Program gigs with Elvis Lobo",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "MusicEvent",
+      "@id": "https://movingartsprogram.com/gigs/#atmasphere",
+      "name": "AtmaSphere",
+      "startDate": "2026-12-23T20:00:00+05:30",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "description": "A music and dance fusion project of artistic cultures and influences, unified in the common purpose of an internationally renowned duo: Raul Sengupta (tabla, congas, darbukka, drums and electronics) and Elvis Lobo (guitar), embracing a one-world view outside the traditional paradigms. At the all-new D'Gazebo by The Blue Lagoon, by the swimming pool, Benaulim. Curated with WHOLE LOTTA LOVE by Moving Arts Program. Powered by Ouro.",
+      "image": [
+       "https://movingartsprogram.com/gigs/img/atmasphere.jpg"
+      ],
+      "url": "https://movingartsprogram.com/gigs/#atmasphere",
+      "location": {
+       "@type": "Place",
+       "name": "D'Gazebo by The Blue Lagoon",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Benaulim",
+        "addressRegion": "Goa",
+        "addressCountry": "IN"
+       }
+      },
+      "performer": [
+       {
+        "@type": "PerformingGroup",
+        "name": "Raul Sengupta"
+       },
+       {
+        "@type": "Person",
+        "@id": "https://movingartsprogram.com/#elvis-lobo",
+        "name": "Elvis Lobo"
+       }
+      ],
+      "organizer": {
+       "@type": "Organization",
+       "name": "Moving Arts Program",
+       "url": "https://movingartsprogram.com/"
+      },
+      "isAccessibleForFree": true,
+      "offers": {
+       "@type": "Offer",
+       "url": "https://movingartsprogram.com/gigs/#atmasphere",
+       "availability": "https://schema.org/InStock",
+       "price": 0,
+       "priceCurrency": "INR",
+       "validFrom": "2026-12-23T00:00:00+05:30"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ELVIS-GIGS-LD:END -->
 <script>
 window.MAP_GA_ID = "G-JMXNSRJPDD";
 window.dataLayer = window.dataLayer || [];
@@ -452,7 +1018,15 @@ function gtag(){dataLayer.push(arguments);}
       <li><a class="fact" href="https://www.instagram.com/elvislobogoa/" target="_blank" rel="noopener noreferrer" data-ev="artist_instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@ELVISLOBOGOA</a></li>
     </ul>
 
-    <a class="next-gig" id="nextGig" href="/gigs/" hidden data-ev="elvis_next_gig"><span class="ng-label">NEXT GIG</span><span class="ng-text" id="nextGigText"></span><span class="ng-go">&rsaquo;</span></a>
+    <!-- ELVIS-GIGS:START -->
+    <section class="egigs" id="gigs" aria-labelledby="gigsTitle">
+      <h2 id="gigsTitle">UPCOMING MAP GIGS</h2>
+      <ul class="eg-list" id="egList">
+<li class="eg"><a class="eg-a" href="/gigs/#atmasphere" data-ev="elvis_gig_click"><span class="eg-date" aria-hidden="true"><span>WED</span><b>23</b><span>DEC</span></span><span class="eg-body"><span class="eg-name">AtmaSphere</span><span class="eg-when"><time datetime="2026-12-23T20:00+05:30">Wed 23 Dec, 8 PM</time> · D&#39;Gazebo by The Blue Lagoon, Benaulim</span><span class="eg-with">with Raul Sengupta</span></span><span class="eg-tag">FREE ENTRY &rsaquo;</span></a></li>
+      </ul>
+      <p class="eg-foot"><a href="/gigs/">All upcoming gigs in Goa &rsaquo;</a></p>
+    </section>
+<!-- ELVIS-GIGS:END -->
     <h2 id="watch">WATCH ELVIS LIVE</h2>
     <div class="wa-playlist">
       <div class="wa-pl-title">ELVIS LOBO &mdash; LIVE AT MAP</div>
@@ -477,14 +1051,14 @@ function gtag(){dataLayer.push(arguments);}
             <li data-video="u1aKt3anCXo"><a class="pl-name" href="https://www.youtube.com/watch?v=u1aKt3anCXo" title="Elvis Lobo &amp; Friends: Going Down, a Jeff Beck improvisation, live in Goa">10. Going Down (Jeff Beck improvisation) &mdash; Elvis Lobo &amp; Friends</a></li>
             <li data-video="tsmKt7yXSAU"><a class="pl-name" href="https://www.youtube.com/watch?v=tsmKt7yXSAU" title="Elvis Lobo: Birthday Bash Part 1, live at Guru Bar, Anjuna, Goa">11. Birthday Bash Pt 1 &mdash; Guru Bar, Anjuna</a></li>
             <li data-video="POBsfozeKFQ"><a class="pl-name" href="https://www.youtube.com/watch?v=POBsfozeKFQ" title="Elvis Lobo: This Is Jazz Part 2, live at Silva Heritage, Benaulim, Goa">12. This Is Jazz Pt 2 &mdash; Silva Heritage, Benaulim</a></li>
-            <li data-video="eyu928pd124"><a class="pl-name" href="https://www.youtube.com/watch?v=eyu928pd124" title="Elvis Lobo and Tatiyana: The Classics duet Part 1, live at Saltamontes, Anjuna, Goa">13. The Classics: Duet with Tatiyana Pt 1 &mdash; Saltamontes, Anjuna</a></li>
-            <li data-video="uM-UgW_8Xrw"><a class="pl-name" href="https://www.youtube.com/watch?v=uM-UgW_8Xrw" title="Elvis Lobo and Tatiyana: The Classics duet Part 2, live at Saltamontes, Anjuna, Goa">14. The Classics: Duet with Tatiyana Pt 2 &mdash; Saltamontes, Anjuna</a></li>
+            <li data-video="eyu928pd124"><a class="pl-name" href="https://www.youtube.com/watch?v=eyu928pd124" title="Elvis Lobo and Tatyana: The Classics duet Part 1, live at Saltamontes, Anjuna, Goa">13. The Classics: Duet with Tatyana Pt 1 &mdash; Saltamontes, Anjuna</a></li>
+            <li data-video="uM-UgW_8Xrw"><a class="pl-name" href="https://www.youtube.com/watch?v=uM-UgW_8Xrw" title="Elvis Lobo and Tatyana: The Classics duet Part 2, live at Saltamontes, Anjuna, Goa">14. The Classics: Duet with Tatyana Pt 2 &mdash; Saltamontes, Anjuna</a></li>
             <li data-video="U8jOlOFzcyc"><a class="pl-name" href="https://www.youtube.com/watch?v=U8jOlOFzcyc" title="Elvis Lobo: Awake the Dead Sessions Part 1, live in Goa">15. Awake the Dead Sessions Pt 1 &mdash; live in Goa</a></li>
             <li data-video="Db7UhRLFh6U"><a class="pl-name" href="https://www.youtube.com/watch?v=Db7UhRLFh6U" title="Elvis Lobo: Awake the Dead Sessions Part 2, live in Goa">16. Awake the Dead Sessions Pt 2 &mdash; live in Goa</a></li>
             <li data-video="bXlf6LWi-aA"><a class="pl-name" href="https://www.youtube.com/watch?v=bXlf6LWi-aA" title="Elvis Lobo: Birthday Bash Part 2, live at Guru Bar, Anjuna, Goa">17. Birthday Bash Pt 2 &mdash; Guru Bar, Anjuna</a></li>
             <li data-video="cKVD4ls2Qic"><a class="pl-name" href="https://www.youtube.com/watch?v=cKVD4ls2Qic" title="Elvis Lobo: solo nylon-string guitar set, Unaccompanied at Saltamontes, Anjuna, Goa">18. Solo with Nylon &mdash; Unaccompanied at Saltamontes, Anjuna</a></li>
-            <li data-video="1yQ4YYLpLRA"><a class="pl-name" href="https://www.youtube.com/watch?v=1yQ4YYLpLRA" title="The Classics with Elvis Lobo, Karim, Tatiyana, Cliffy and Alex Yurushkin Part 1, live at Saltamontes, Anjuna, Goa">19. The Classics with Karim, Tatiyana, Cliffy &amp; Alex Yurushkin Pt 1 &mdash; Saltamontes</a></li>
-            <li data-video="c9TjLTc5KcA"><a class="pl-name" href="https://www.youtube.com/watch?v=c9TjLTc5KcA" title="The Classics with Elvis Lobo, Karim, Tatiyana, Cliffy and Alex Yurushkin Part 2, live at Saltamontes, Anjuna, Goa">20. The Classics with Karim, Tatiyana, Cliffy &amp; Alex Yurushkin Pt 2 &mdash; Saltamontes</a></li>
+            <li data-video="1yQ4YYLpLRA"><a class="pl-name" href="https://www.youtube.com/watch?v=1yQ4YYLpLRA" title="The Classics with Elvis Lobo, Karim, Tatyana, Cliffy and Alex Yurushkin Part 1, live at Saltamontes, Anjuna, Goa">19. The Classics with Karim, Tatyana, Cliffy &amp; Alex Yurushkin Pt 1 &mdash; Saltamontes</a></li>
+            <li data-video="c9TjLTc5KcA"><a class="pl-name" href="https://www.youtube.com/watch?v=c9TjLTc5KcA" title="The Classics with Elvis Lobo, Karim, Tatyana, Cliffy and Alex Yurushkin Part 2, live at Saltamontes, Anjuna, Goa">20. The Classics with Karim, Tatyana, Cliffy &amp; Alex Yurushkin Pt 2 &mdash; Saltamontes</a></li>
       </ul>
       <button class="pl-more" id="plMore" type="button" aria-expanded="false" aria-controls="elvisPlaylist">SHOW ALL 20 VIDEOS</button>
       <div class="pl-foot">20 nights, filmed at MAP gigs. Tap a title to play it here &mdash; or watch the lot on <a href="https://youtube.com/@movingartsprogramgoa" target="_blank" rel="noopener noreferrer">our YouTube channel</a>.</div>
@@ -512,7 +1086,7 @@ function gtag(){dataLayer.push(arguments);}
 
     <blockquote class="pullquote">"The sound should come from heart, then transmitted to brain, directing the fingers to move — sound should always come from heart."</blockquote>
 
-    <h2 id="story">HIS STORY</h2>
+    <h2 id="story">ELVIS LOBO'S STORY</h2>
     <div class="story">
       <p>Elvis Lobo — known across Goa simply as "The Boss" — is a Goan guitarist, bandleader and true cultural icon. For decades he's been the beating heart of the Goan music scene, blending blues, jazz, rock, psychedelia and world fusion into something that's entirely his own. He has carried that sound to more than 25 countries and some of the biggest festival stages in Europe and India.</p>
     </div>
@@ -572,7 +1146,7 @@ function gtag(){dataLayer.push(arguments);}
       </div>
     </div>
 
-    <h2 id="photos">PHOTOS</h2>
+    <h2 id="photos">PHOTOS OF ELVIS LOBO</h2>
     <div class="photo-strip" aria-label="Elvis Lobo photos">
       <button class="photo-item" type="button" data-full="0"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-1.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-1.jpg" width="360" height="360" alt="Illustrated portrait of Elvis Lobo playing a red electric guitar"></picture></button>
       <button class="photo-item" type="button" data-full="1"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-2.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-2.jpg" width="360" height="360" alt="Sepia sketch of Elvis Lobo smiling with an acoustic guitar"></picture></button>
@@ -608,6 +1182,38 @@ function gtag(){dataLayer.push(arguments);}
     </div>
 
 
+    <h2 id="faq">QUESTIONS ABOUT ELVIS LOBO</h2>
+    <div class="faq">
+      <details>
+        <summary>Who is Elvis Lobo?</summary>
+        <p>Elvis Lobo, known across Goa as "The Boss", is a Goan guitarist and bandleader. He blends blues, jazz, rock, psychedelia and world fusion into a sound of his own, and has carried it to more than 25 countries and to festival stages across Europe and India.</p>
+      </details>
+      <details>
+        <summary>What is The Goa Sound?</summary>
+        <p>The Goa Sound is Elvis Lobo's debut album, launched in May 2014: ten tracks, five years in the making. Musicians in Goa, Europe and Israel added oud, santoor, didgeridoo and djembe to his guitar, and the album was mastered in England.</p>
+      </details>
+      <details>
+        <summary>Which festivals has Elvis Lobo played?</summary>
+        <p>With Goatika Creative Lab he has played the main stage at Ozora in Hungary and Antaris in Germany, and the Space Jungle stage at Sunburn Goa. Festivals on his list also include Boom Festival (Portugal), Newcastle Mela (UK), The Big Chill Goa and Goa International Jazz Live.</p>
+      </details>
+      <details>
+        <summary>Does Elvis Lobo play solo or with a band?</summary>
+        <p>Both. He plays solo, from his Unaccompanied sets to Solos &amp; Sundowners with guitar and loopers, and he leads his own band, the Elvis Lobo Project.</p>
+      </details>
+      <details>
+        <summary>Where can I see Elvis Lobo live in Goa?</summary>
+        <p>Elvis is Moving Arts Program's most frequent collaborator. You'll find him at the <a href="/grateful-dead/">Grateful Dead Tribute Festival</a>, Unaccompanied, The Classics and the Frogs &amp; Feni sessions on <a href="/the-feni-trail/">The Feni Trail</a>. His upcoming MAP gigs are listed at the top of this page and on <a href="/gigs/">movingartsprogram.com/gigs/</a>.</p>
+      </details>
+      <details>
+        <summary>How do I book Elvis Lobo for an event?</summary>
+        <p>Use <a href="#booking">Bookings &amp; Enquiries</a> on this page: add your name, the type of event, the date and the place, and it opens WhatsApp (+91 98496 90077) with your enquiry filled in. Concerts, festivals, private and corporate events.</p>
+      </details>
+      <details>
+        <summary>Where can I watch Elvis Lobo play?</summary>
+        <p>This page has <a href="#watch">20 live videos</a> of Elvis Lobo filmed at Moving Arts Program gigs, from Solos &amp; Sundowners at People's Beach Shack, Benaulim to The Classics at Saltamontes, Anjuna. More are on <a href="https://youtube.com/@movingartsprogramgoa" target="_blank" rel="noopener noreferrer">MAP's YouTube channel</a>.</p>
+      </details>
+    </div>
+
     <h2>FOLLOW ELVIS</h2>
     <div class="cta-row">
       <a class="cta pink" href="https://www.instagram.com/elvislobogoa/" target="_blank" rel="noopener noreferrer" data-ev="artist_instagram">@ELVISLOBOGOA ON INSTAGRAM</a>
@@ -615,6 +1221,9 @@ function gtag(){dataLayer.push(arguments);}
     </div>
 
     <footer>
+      <nav class="foot-links" aria-label="More on Moving Arts Program">
+        <a href="/gigs/">Upcoming gigs in Goa</a><a href="/grateful-dead/">Grateful Dead Tribute</a><a href="/the-feni-trail/">The Feni Trail</a><a href="/artists/">Artists Corner</a><a href="/private-gigs/">Private gigs</a>
+      </nav>
       <a class="back-link" href="/" aria-label="Home" title="Home">⌂ Back to Moving Arts Program</a>
     </footer>
 
@@ -800,28 +1409,19 @@ function gtag(){dataLayer.push(arguments);}
     pm.textContent = open ? 'SHOW FEWER' : 'SHOW ALL 20 VIDEOS';
   });
 
-  /* Next gig with Elvis, from the site's one gig list. Hidden if none is announced. */
-  var box = document.getElementById('nextGig');
-  if(box){
-    var s = document.createElement('script'); s.src = '/gigs.js'; s.async = true;
-    s.onload = function(){
-      if(typeof window.MAP_GIGS_UPCOMING !== 'function') return;
-      var g = window.MAP_GIGS_UPCOMING().filter(function(x){
-        return /elvis lobo/i.test((x.who || '') + ' ' + JSON.stringify(x.lineup || []));
-      })[0];
-      if(!g) return;
-      var t = document.getElementById('nextGigText'); t.replaceChildren();
-      var b = document.createElement('b'); b.textContent = g.name; t.appendChild(b);
-      var bits = [g.days === 0 ? 'TONIGHT' : g.day];
-      if(g.time){ var h = +g.time.slice(0, 2), m = g.time.slice(3); bits.push((h % 12 || 12) + (m !== '00' ? ':' + m : '') + (h < 12 ? ' AM' : ' PM')); }
-      bits.push(g.area || g.board || g.venue);   // short: the full venue is one tap away
-      if(g.tickets === 'free') bits.push('FREE ENTRY');
-      t.appendChild(document.createTextNode(' · ' + bits.join(' · ')));
-      box.href = '/gigs/#' + g.id;
-      box.hidden = false;
-    };
-    document.body.appendChild(s);
-  }
+  /* Upcoming MAP gigs with Elvis: /gigs.js -> elvis-gigs.js. The page already holds a plain-HTML
+     copy (written by tools/site-refresh.js); this refreshes it so past gigs drop off at once. */
+  function load(src, done){ var sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = done; document.body.appendChild(sc); }
+  load('/gigs.js', function(){ load('/elvis-lobo/elvis-gigs.js', function(){
+    if(typeof window.MAP_ELVIS_GIGS !== 'function') return;
+    var gigs = window.MAP_ELVIS_GIGS(), sec = document.getElementById('gigs'), ul = document.getElementById('egList');
+    if(!sec || !ul) return;
+    ul.innerHTML = window.MAP_ELVIS_GIGS_HTML(gigs);
+    sec.hidden = !gigs.length;
+    var ld = document.getElementById('elvisGigsLd');
+    if(!ld){ ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'elvisGigsLd'; document.head.appendChild(ld); }
+    ld.textContent = JSON.stringify(window.MAP_ELVIS_GIGS_LD(gigs));
+  }); });
 })();
 
 /* ---------- booking enquiry: a short brief, sent on to WhatsApp ---------- */
