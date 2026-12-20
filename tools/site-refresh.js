@@ -1,10 +1,13 @@
-/* Keeps two files that search engines and AI assistants read in step with the site:
+/* Keeps three files that search engines and AI assistants read in step with the site:
 
      llms.txt     the "Upcoming gigs" list between the UPCOMING:START / UPCOMING:END
                   markers is rewritten from /gigs.js (the one gig list for the site).
                   Past gigs drop off by themselves (India date).
      sitemap.xml  every <lastmod> is set to the date that page's file last changed
                   in git (or today, if it has changes not committed yet).
+     elvis-lobo/index.html  the "Upcoming MAP gigs" list and its event data, between the
+                  ELVIS-GIGS and ELVIS-GIGS-LD markers, built by /elvis-lobo/elvis-gigs.js
+                  (the same code the page runs live), so crawlers without JavaScript see it.
 
    Run from the repo root:   node tools/site-refresh.js
    The "Site refresh" GitHub Action runs it after every change to main and once a day.
@@ -50,7 +53,28 @@ const aEnd = llms.indexOf("-->", A) + 3;
 const nextLlms = llms.slice(0, aEnd) + "\n" + list + "\n" + llms.slice(B);
 if (nextLlms !== llms) { write("llms.txt", nextLlms); changed.push("llms.txt (" + gigs.length + " upcoming gigs)"); }
 
-/* ---------- 2. sitemap <lastmod> from git ---------- */
+/* ---------- 2. Elvis Lobo's upcoming MAP gigs into elvis-lobo/index.html ---------- */
+vm.runInContext(read("elvis-lobo/elvis-gigs.js"), box, { filename: "elvis-gigs.js" });
+const eg = box.window.MAP_ELVIS_GIGS();
+function between(html, start, end, inner, file) {
+  const a = html.indexOf(start), b = html.indexOf(end);
+  if (a < 0 || b < a) throw new Error(file + ": " + start + " markers missing");
+  return html.slice(0, a + start.length) + "\n" + inner + "\n" + html.slice(b);
+}
+let elvis = read("elvis-lobo/index.html");
+const section =
+  '    <section class="egigs" id="gigs" aria-labelledby="gigsTitle"' + (eg.length ? "" : " hidden") + '>\n' +
+  '      <h2 id="gigsTitle">UPCOMING MAP GIGS</h2>\n' +
+  '      <ul class="eg-list" id="egList">\n' + box.window.MAP_ELVIS_GIGS_HTML(eg) + '\n      </ul>\n' +
+  '      <p class="eg-foot"><a href="/gigs/">All upcoming gigs in Goa &rsaquo;</a></p>\n' +
+  '    </section>';
+let nextElvis = between(elvis, "<!-- ELVIS-GIGS:START -->", "<!-- ELVIS-GIGS:END -->", section, "elvis-lobo/index.html");
+nextElvis = between(nextElvis, "<!-- ELVIS-GIGS-LD:START -->", "<!-- ELVIS-GIGS-LD:END -->",
+  '<script type="application/ld+json" id="elvisGigsLd">\n' + JSON.stringify(box.window.MAP_ELVIS_GIGS_LD(eg), null, 1) + '\n</script>',
+  "elvis-lobo/index.html");
+if (nextElvis !== elvis) { write("elvis-lobo/index.html", nextElvis); changed.push("elvis-lobo/index.html (" + eg.length + " upcoming Elvis gigs)"); }
+
+/* ---------- 3. sitemap <lastmod> from git ---------- */
 function lastChange(file) {
   const rel = path.relative(ROOT, file);
   try {
