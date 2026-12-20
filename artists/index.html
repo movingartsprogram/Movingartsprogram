@@ -445,6 +445,12 @@ details p{margin:0 0 10px;}
 .tools select.set{background-color:rgba(124,252,0,.14);}
 .tools input:focus-visible,.tools select:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
 @media (min-width:620px){.tools{grid-template-columns:2fr 1fr 1fr;}.tools input[type=search]{grid-column:auto;}}
+.fchips{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.fchips .fl{font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.4;color:var(--phos-dim);margin-right:2px;}
+.chip{font:inherit;font-size:16px;line-height:1;color:var(--phos);background:transparent;border:1px solid var(--phos-line);
+  border-radius:var(--r-pill);padding:6px 11px;cursor:pointer;}
+.chip[aria-pressed=true]{background:var(--phos);color:#0a1f0a;border-color:var(--phos);}
+.chip:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
 .status{color:var(--phos-dim);font-size:16px;margin:2px 0 8px;display:flex;justify-content:space-between;gap:10px;}
 .status button{all:unset;cursor:pointer;color:var(--phos);text-decoration:underline;}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
@@ -499,7 +505,12 @@ details p{margin:0 0 10px;}
 .ptags .tg{font-size:8px;padding:4px 9px;}
 .pname{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(26px,7vw,40px);line-height:1.05;letter-spacing:.02em;text-transform:uppercase;
   color:var(--phos);margin:0 0 4px;text-shadow:0 0 10px rgba(124,252,0,.35);overflow-wrap:anywhere;}
+.ppitch{color:#fff;font-size:20px;line-height:1.25;margin:0 0 4px;}
 .pmeta{color:var(--gold);font-size:18px;line-height:1.3;margin:0 0 8px;}
+.pfacts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px;padding:0;list-style:none;}
+.pfacts li{font-size:16px;line-height:1.1;color:#cfe9cf;border:1px solid var(--phos-line);border-radius:var(--r-pill);padding:5px 10px;background:rgba(124,252,0,.05);}
+.pfacts li b{font-weight:normal;color:var(--phos);}
+.pchecked{font-size:15px;color:var(--phos-dim);margin:8px 0 0;}
 .pabout{font-size:18px;line-height:1.4;color:#cfe9cf;margin:0 0 6px;overflow-wrap:anywhere;}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
 .abtn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.5;
@@ -655,6 +666,8 @@ details p{margin:0 0 10px;}
       <input type="search" id="q" placeholder="Search a band or musician" aria-label="Search a band or musician" autocomplete="off">
       <select id="fPlace" aria-label="Filter by place"></select>
       <select id="fGenre" aria-label="Filter by genre"></select>
+      <div class="fchips" id="actChips" role="group" aria-label="Filter by act type" hidden></div>
+      <div class="fchips" id="evChips" role="group" aria-label="Filter by event" hidden></div>
     </div>
 
     <div class="status" id="status" aria-live="polite">Loading artists&hellip;</div>
@@ -719,12 +732,13 @@ var MAP_WA = "919849690077";
 
   function $(id){ return document.getElementById(id); }
   var homeEl = $("home"), pvEl = $("profile"), gridEl = $("grid"), statusEl = $("status"), moreBtn = $("more");
-  var all = [], list = [], fPlace = "", fGenre = "", q = "", shown = PAGE;
+  var all = [], list = [], fPlace = "", fGenre = "", fAct = "", fEvent = "", q = "", shown = PAGE;
   var BASE_TITLE = document.title;
 
   var SAMPLE = [
     {slug:"sample-band", band:"Your Band Here", city:"Mumbai", genre:"Jazz, Funk / Soul", contact:"Sample contact", phone:"910000000000",
-     about:"SAMPLE CARD. This is how a listing looks; the real one is written by the band.", instagram:"movingartsprogram", videos:[], photo:"", epk:"#", played:true, added:""}
+     about:"SAMPLE CARD. This is how a listing looks; the real one is written by the band.", instagram:"movingartsprogram", videos:[], photo:"", epk:"#", played:true, added:"",
+     pitch:"Late-night jazz and soul, three-piece", act:"Trio", rep:"Both", events:["Weddings","Cafés & bars"], languages:"English, Hindi", featured:true, checked:""}
   ];
 
   /* ---------- helpers ---------- */
@@ -774,9 +788,13 @@ var MAP_WA = "919849690077";
   var COLORS = [["var(--phos)","rgba(124,252,0,.5)"],["var(--mag)","rgba(255,47,176,.55)"],["var(--vu)","rgba(255,225,53,.5)"]];
   bb.el.style.setProperty("--dwell", DWELL + "ms");
 
-  function filtersOn(){ return !!(fPlace || fGenre || q); }
+  function filtersOn(){ return !!(fPlace || fGenre || fAct || fEvent || q); }
   function bbFiltered(){ return filtersOn() && list.length > 0; }   // no match: the billboard keeps showing everyone
   function featured(){
+    if(!bbFiltered()){
+      var picked = all.filter(function(a){ return a.featured; });   // "Featured" = Yes in the sheet wins the billboard
+      if(picked.length) return picked.slice(0, BB_MAX);
+    }
     var src = bbFiltered() ? list.slice() : all.slice();
     if(!bbFiltered() && src.length > BB_MAX){
       var played = src.filter(function(a){ return a.played; });
@@ -800,7 +818,7 @@ var MAP_WA = "919849690077";
     }
     var a = item.a;
     s.href = "#" + a.slug;
-    s.setAttribute("aria-label", a.band + ". " + oneLine(a) + ". Open their page.");
+    s.setAttribute("aria-label", a.band + ". " + (a.pitch || oneLine(a)) + ". Open their page.");
     s.addEventListener("click", function(){ mapTrack("artist_billboard_click", {artist:a.slug}); });
     var im = picImg(a, true, "bb-img", function(){ s.classList.add("tall"); });
     if(im){
@@ -812,7 +830,7 @@ var MAP_WA = "919849690077";
     var t = el("span", "bb-txt");
     var tg = tags(a, el("span", "bb-tags")); if(tg.childNodes.length) t.appendChild(tg);
     t.appendChild(el("span", "bb-name", a.band));
-    t.appendChild(el("span", "bb-line", oneLine(a)));
+    t.appendChild(el("span", "bb-line", a.pitch || oneLine(a)));
     s.appendChild(t);
     s.appendChild(el("span", "bb-go", "VIEW ›"));
     return s;
@@ -928,15 +946,37 @@ var MAP_WA = "919849690077";
     return sel.value;
   }
   function uniq(fn){ var s = {}; all.forEach(function(a){ [].concat(fn(a)).forEach(function(v){ if(v) s[v] = 1; }); }); return Object.keys(s).sort(); }
+  var ACT_ORDER = ["Solo", "Duo", "Trio", "Band", "DJ"];
+  var EV_ORDER = ["Weddings", "Corporate events", "Cafés & bars", "Private parties", "Festivals & concerts"];
+  /* A chip row shows only once at least 3 listed artists have filled that field in. */
+  function chipRow(box, label, order, field, cur, set){
+    var have = all.filter(function(a){ return [].concat(a[field] || []).length; });
+    var vals = order.filter(function(v){ return have.some(function(a){ return [].concat(a[field] || []).indexOf(v) >= 0; }); });
+    box.replaceChildren();
+    if(have.length < 3 || !vals.length){ box.hidden = true; return ""; }
+    box.hidden = false;
+    box.appendChild(el("span", "fl", label));
+    if(vals.indexOf(cur) < 0) cur = "";
+    ["All"].concat(vals).forEach(function(v){
+      var b = el("button", "chip", v); b.type = "button";
+      b.setAttribute("aria-pressed", String((v === "All" && !cur) || v === cur));
+      b.addEventListener("click", function(){ set(v === "All" ? "" : v); filters(); render(true); mapTrack("artists_filter", {[field]: v}); });
+      box.appendChild(b);
+    });
+    return cur;
+  }
   function filters(){
     fPlace = fillSelect($("fPlace"), "Anywhere", uniq(region), fPlace);
     fGenre = fillSelect($("fGenre"), "Any genre", uniq(gl), fGenre);
+    fAct = chipRow($("actChips"), "PLAYS AS", ACT_ORDER, "act", fAct, function(v){ fAct = v; });
+    fEvent = chipRow($("evChips"), "FOR", EV_ORDER, "events", fEvent, function(v){ fEvent = v; });
   }
   function render(reset){
     if(reset) shown = PAGE;
     list = all.filter(function(a){
       return (!fPlace || region(a) === fPlace) && (!fGenre || gl(a).indexOf(fGenre) >= 0) &&
-             (!q || (a.band + " " + a.genre + " " + a.city).toLowerCase().indexOf(q) >= 0);
+             (!fAct || a.act === fAct) && (!fEvent || (a.events || []).indexOf(fEvent) >= 0) &&
+             (!q || (a.band + " " + a.genre + " " + a.city + " " + (a.pitch || "") + " " + (a.languages || "")).toLowerCase().indexOf(q) >= 0);
     });
     gridEl.replaceChildren.apply(gridEl, list.slice(0, shown).map(tile));
     var left = list.length - shown;
@@ -951,7 +991,7 @@ var MAP_WA = "919849690077";
     }
     if(filtersOn()){
       var c = el("button", "", "Clear"); c.type = "button";
-      c.addEventListener("click", function(){ fPlace = fGenre = q = ""; $("q").value = ""; filters(); render(true); });
+      c.addEventListener("click", function(){ fPlace = fGenre = fAct = fEvent = q = ""; $("q").value = ""; filters(); render(true); });
       statusEl.appendChild(c);
     }
     bbBuild();
@@ -1018,9 +1058,25 @@ var MAP_WA = "919849690077";
     var tg = tags(a, el("div", "ptags")); if(tg.childNodes.length) pvEl.appendChild(tg);
     var nm = el("h2", "pname", a.band); if(!tg.childNodes.length) nm.style.marginTop = "14px";
     pvEl.appendChild(nm);
+    if(a.pitch) pvEl.appendChild(el("p", "ppitch", a.pitch));
     var gs = gl(a).filter(function(x){ return x !== "Other"; });
     pvEl.appendChild(el("p", "pmeta", (gs.length ? gs.join(", ") + " · " : "") + a.city));
+    var facts = [];
+    if(a.act) facts.push(["Plays as ", a.act]);
+    if(a.rep) facts.push(["", a.rep === "Both" ? "Originals & covers" : a.rep]);
+    (a.events || []).forEach(function(x){ facts.push(["", x]); });
+    if(a.languages) facts.push(["Sings in ", a.languages]);
+    if(facts.length){
+      var fl = el("ul", "pfacts"); fl.setAttribute("aria-label", "At a glance");
+      facts.forEach(function(f){ var li = el("li"); if(f[0]) li.appendChild(document.createTextNode(f[0])); li.appendChild(el("b", "", f[1])); fl.appendChild(li); });
+      pvEl.appendChild(fl);
+    }
     if(a.about) pvEl.appendChild(el("p", "pabout", a.about));
+    var ck = a.checked || a.added;
+    if(ck){
+      var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], d = ck.split("-");
+      pvEl.appendChild(el("p", "pchecked", "✓ Checked by MAP · " + M[+d[1] - 1] + " " + d[0]));
+    }
 
     var acts = el("div", "acts");
     function act(cls, label, href, ev, newTab){
