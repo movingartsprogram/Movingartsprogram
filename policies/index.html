@@ -44,6 +44,14 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 (function(){
   if(!/^G-[A-Z0-9]{6,}$/.test(window.MAP_GA_ID)) return;
+  /* Count real visitors only: skip local tests and copies of the site on other
+     addresses, and any browser opted out with ?notrack=1 (undo with ?notrack=0). */
+  try{
+    if(/[?&]notrack=1/.test(location.search)) localStorage.setItem("map_notrack", "1");
+    if(/[?&]notrack=0/.test(location.search)) localStorage.removeItem("map_notrack");
+    if(localStorage.getItem("map_notrack") === "1") return;
+  }catch(e){}
+  if(!/(^|\.)movingartsprogram\.com$/.test(location.hostname)) return;
   var s = document.createElement("script");
   s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.MAP_GA_ID;

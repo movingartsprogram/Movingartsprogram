@@ -548,17 +548,30 @@ h3{font-size:13px;}
 </style>
 
 <!-- ═══ GOOGLE ANALYTICS 4 — same property as the homepage ═══════ -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JMXNSRJPDD"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  /* A ticket link (?t=CODE) is sent to GA without its code — ticket codes stay private. */
-  if(/[?&]t=/.test(location.search)){
-    gtag('config', 'G-JMXNSRJPDD', {page_location: location.origin + location.pathname + '?ticket'});
-  } else {
-    gtag('config', 'G-JMXNSRJPDD');
-  }
+  (function(){
+    /* Count real visitors only: skip local tests and copies of the site on other
+       addresses, and any browser opted out with ?notrack=1 (undo with ?notrack=0). */
+    try{
+      if(/[?&]notrack=1/.test(location.search)) localStorage.setItem("map_notrack", "1");
+      if(/[?&]notrack=0/.test(location.search)) localStorage.removeItem("map_notrack");
+      if(localStorage.getItem("map_notrack") === "1") return;
+    }catch(e){}
+    if(!/(^|\.)movingartsprogram\.com$/.test(location.hostname)) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JMXNSRJPDD';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    /* A ticket link (?t=CODE) is sent to GA without its code — ticket codes stay private. */
+    if(/[?&]t=/.test(location.search)){
+      gtag('config', 'G-JMXNSRJPDD', {page_location: location.origin + location.pathname + '?ticket'});
+    } else {
+      gtag('config', 'G-JMXNSRJPDD');
+    }
+  })();
   function mapTrack(name, params){ try{ gtag('event', name, params || {}); }catch(e){} }
 </script>
 <!-- Event details for Google (read-only data, no effect on booking). UPDATE THIS WITH EACH NEW GIG,
