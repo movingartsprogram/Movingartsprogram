@@ -98,7 +98,7 @@ a.fact:hover{background:rgba(255,47,176,.16);}
 .pullquote{
   border-left:4px solid var(--mag);border-radius:6px;
   padding:10px 10px 10px 16px;margin:0 0 24px;
-  font-weight:bold;color:#d6336c;font-size:15px;line-height:1.5;
+  font-weight:normal;color:#ff9fd4;font-size:19px;line-height:1.35;
   animation:pinkBreathe 3.2s ease-in-out infinite;
 }
 .pullquote cite{display:block;margin-top:6px;font-style:normal;font-weight:normal;color:#e58ab4;font-size:14px;}
@@ -106,7 +106,7 @@ a.fact:hover{background:rgba(255,47,176,.16);}
   0%,100%{ box-shadow:0 0 6px rgba(255,47,176,.20); text-shadow:0 0 4px rgba(255,47,176,.25); }
   50%{ box-shadow:0 0 26px rgba(255,47,176,.65), inset 0 0 14px rgba(255,47,176,.10); text-shadow:0 0 12px rgba(255,47,176,.7); }
 }
-@media (prefers-reduced-motion:reduce){ .pullquote, .orbit-center{animation:none;} }
+@media (prefers-reduced-motion:reduce){ .pullquote{animation:none;} }
 
 h2{
   font-family:Tahoma,Arial,sans-serif;color:#fff;font-size:13px;letter-spacing:.5px;
@@ -164,55 +164,112 @@ p{margin:0 0 12px;}
 .press-item span{display:block;font-family:'VT323',monospace;font-size:16px;line-height:1.15;color:#a8c8a8;margin-top:7px;}
 .swipe-hint{font-family:Tahoma,Arial,sans-serif;font-size:11px;font-weight:bold;color:var(--gold);letter-spacing:.5px;margin:0 0 12px;}
 
-/* ===== photo album (radial pop-out) ===== */
-.album-box{
-  margin-top:6px;text-align:center;padding:26px 10px 20px;border-radius:16px;
-  background:rgba(0,0,0,.28);box-shadow:inset 0 2px 6px rgba(0,0,0,.5);
+/* ===== photos: a swipe strip on phones, a 4 x 2 grid on wider screens ===== */
+.photo-strip{
+  display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:4px 2px 12px;margin:4px 0 6px;-webkit-overflow-scrolling:touch;
 }
-.album-orbit{
-  position:relative;width:260px;height:260px;margin:0 auto;
+.photo-strip::-webkit-scrollbar{height:10px;}
+.photo-strip::-webkit-scrollbar-thumb{background:#2c6a2c;border-radius:var(--r-pill);border:3px solid var(--lcd-deep);}
+.photo-item{
+  flex:0 0 150px;aspect-ratio:1/1;scroll-snap-align:start;padding:0;margin:0;cursor:pointer;background:#000;
+  border-radius:12px;overflow:hidden;border:1.5px solid rgba(124,252,0,.5);box-shadow:0 6px 14px rgba(0,0,0,.5);
 }
-.orbit-center{
-  position:absolute;left:50%;top:50%;
-  width:126px;height:126px;border-radius:50%;z-index:5;cursor:pointer;
-  border:4px solid var(--gold);overflow:hidden;
-  animation:heartbeat 1.6s ease-in-out infinite;
-  transform-origin:center center;
-}
-.orbit-center img{width:100%;height:100%;object-fit:cover;display:block;}
-@keyframes heartbeat{
-  0%   { transform:translate(-50%,-50%) scale(1);     box-shadow:0 6px 14px rgba(0,0,0,.5), 0 0 10px 2px rgba(255,47,176,.30); }
-  14%  { transform:translate(-50%,-50%) scale(1.16);   box-shadow:0 6px 14px rgba(0,0,0,.5), 0 0 32px 9px rgba(255,47,176,.90); }
-  28%  { transform:translate(-50%,-50%) scale(1);      box-shadow:0 6px 14px rgba(0,0,0,.5), 0 0 10px 2px rgba(255,47,176,.30); }
-  42%  { transform:translate(-50%,-50%) scale(1.16);   box-shadow:0 6px 14px rgba(0,0,0,.5), 0 0 32px 9px rgba(124,252,0,.90); }
-  58%  { transform:translate(-50%,-50%) scale(1);      box-shadow:0 6px 14px rgba(0,0,0,.5), 0 0 10px 2px rgba(124,252,0,.25); }
-  100% { transform:translate(-50%,-50%) scale(1);      box-shadow:0 6px 14px rgba(0,0,0,.5), 0 0 10px 2px rgba(124,252,0,.25); }
-}
-@media (prefers-reduced-motion:reduce){ .orbit-center{transform:translate(-50%,-50%);} }
-.orbit-satellite{
-  --ox:0px; --oy:0px; --orbit-scale:1;
-  position:absolute;left:50%;top:50%;z-index:4;cursor:pointer;
-  width:62px;height:62px;border-radius:50%;overflow:hidden;padding:0;background:none;
-  border:1.5px solid var(--phos);box-shadow:0 4px 10px rgba(0,0,0,.5), 0 0 12px rgba(124,252,0,.55);
-  opacity:0;pointer-events:none;
-  transform:translate(-50%,-50%) scale(.25);
-  transition:transform .45s cubic-bezier(.34,1.56,.64,1), opacity .3s ease;
-}
-.orbit-satellite img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease;}
+.photo-item:hover img{transform:scale(1.06);}
+.photo-item:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
 picture{display:contents;}
-.album-orbit:hover .orbit-satellite,
-.album-orbit.active .orbit-satellite{
-  opacity:1;pointer-events:auto;
-  transform:translate(calc(-50% + var(--ox) * var(--orbit-scale)), calc(-50% + var(--oy) * var(--orbit-scale))) scale(1);
+@media (min-width:620px){
+  .photo-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;padding-bottom:4px;}
+  .photo-item{flex:none;}
+  .photo-hint{display:none;}
 }
-.album-hint{
-  margin:14px 0 0;font-family:Tahoma,Arial,sans-serif;font-size:12px;font-weight:bold;
-  color:var(--gold);letter-spacing:.5px;
+
+/* ===== next gig (from /gigs.js) ===== */
+.next-gig{
+  display:flex;align-items:center;gap:10px;margin:-8px 0 20px;padding:9px 12px;border-radius:14px;text-decoration:none;
+  background:rgba(255,225,53,.07);border:1px solid rgba(255,225,53,.45);color:#fff2a8;
 }
+.next-gig[hidden]{display:none;}
+.next-gig:hover{background:rgba(255,225,53,.14);}
+.next-gig:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.ng-label{font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.4;color:#0d0d12;background:var(--vu);
+  border-radius:var(--r-pill);padding:5px 8px;white-space:nowrap;}
+.ng-text{flex:1;min-width:0;font-size:18px;line-height:1.2;}
+.ng-text b{font-weight:normal;color:#fff;}
+.ng-go{font-size:26px;line-height:1;color:var(--vu);}
+
+/* ===== bookings & enquiries: a quiet gold panel, not a shouty button ===== */
+.enquiry{
+  margin:22px 0 26px;padding:18px 18px 16px;border-radius:16px;text-align:center;
+  background:radial-gradient(120% 140% at 50% 0%, rgba(201,166,72,.14), rgba(0,0,0,.25) 70%);
+  border:1px solid rgba(201,166,72,.55);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6), 0 10px 22px rgba(0,0,0,.45);
+}
+.enq-title{
+  font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;letter-spacing:1px;color:#e9d08a;
+  border:0;padding:0;margin:0 0 6px;text-shadow:0 0 10px rgba(201,166,72,.35);
+}
+.enq-line{margin:0 0 14px;font-size:18px;line-height:1.3;color:#d9c79a;}
+.enq-line .nw{white-space:nowrap;}
+.enq-btn{
+  display:inline-block;font-family:Tahoma,Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1.2px;
+  color:#1a1405;background:linear-gradient(180deg,#f3e1a6 0%, #c9a648 55%, #8e7224 100%);
+  border:1px solid #000;border-radius:var(--r-pill);padding:13px 26px;cursor:pointer;
+  box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 2px 3px rgba(255,255,255,.5), inset 0 -3px 5px rgba(60,40,0,.35);
+}
+.enq-btn:hover{filter:brightness(1.07);}
+.enq-btn:focus-visible{outline:2px solid #f3e1a6;outline-offset:3px;}
+.enq-btn[aria-expanded="true"]{display:none;}
+.enq-form{display:grid;grid-template-columns:1fr;gap:10px;text-align:left;margin-top:4px;}
+.enq-form[hidden]{display:none;}
+.enq-form label{display:flex;flex-direction:column;gap:4px;font-size:17px;line-height:1.2;color:#d9c79a;}
+.enq-form label small{color:#9c8c64;font-size:15px;}
+.enq-form input,.enq-form select,.enq-form textarea{
+  font:inherit;font-size:18px;color:#f6ecd0;background:rgba(0,0,0,.45);border:1px solid rgba(201,166,72,.45);
+  border-radius:10px;padding:8px 11px;width:100%;min-width:0;color-scheme:dark;
+}
+.enq-form textarea{resize:vertical;min-height:70px;}
+.enq-form input:focus-visible,.enq-form select:focus-visible,.enq-form textarea:focus-visible{outline:2px solid #e9d08a;outline-offset:1px;}
+.enq-form .enq-btn{justify-self:center;margin-top:4px;}
+.enq-err{margin:0;color:#ff9fd4;font-size:17px;}
+.enq-err[hidden]{display:none;}
+.enq-foot{margin:0;font-size:15px;line-height:1.3;color:#8f8466;text-align:center;}
+@media (min-width:620px){
+  .enq-form{grid-template-columns:1fr 1fr;column-gap:14px;}
+  .enq-form .wide{grid-column:1/-1;}
+}
+
+/* ===== the story, one chapter at a time ===== */
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 12px;}
+.tab{
+  font-family:Tahoma,Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:.4px;line-height:1.2;
+  color:#c8ffc8;background:rgba(0,0,0,.35);border:0;border-radius:var(--r-pill);padding:9px 13px;cursor:pointer;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.6), 0 0 0 1px rgba(124,252,0,.35);
+}
+.tab:hover{background:rgba(124,252,0,.12);}
+.tab[aria-selected="true"]{
+  color:#0a1f0a;background:linear-gradient(180deg,#b8ff66 0%, var(--phos) 45%, #57bd00 100%);
+  box-shadow:0 0 12px rgba(124,252,0,.4), inset 0 2px 3px rgba(255,255,255,.5);
+}
+.tab:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.panels{border-radius:14px;background:rgba(0,0,0,.24);box-shadow:inset 0 2px 6px rgba(0,0,0,.45);padding:14px 16px 8px;}
+.panel[hidden]{display:none;}
+.panel:focus-visible{outline:2px solid rgba(124,252,0,.5);outline-offset:4px;border-radius:8px;}
+.panel h3{font-family:Tahoma,Arial,sans-serif;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--vu);margin:0 0 10px;}
+.panel .pullquote{margin:14px 0 8px;}
+.panel-next{all:unset;display:block;margin:6px 0 6px auto;cursor:pointer;font-family:Tahoma,Arial,sans-serif;font-size:11px;font-weight:bold;
+  letter-spacing:.4px;color:var(--phos);padding:6px 2px;}
+.panel-next:hover{text-decoration:underline;}
+.panel-next:focus-visible{outline:2px solid var(--vu);outline-offset:2px;border-radius:4px;}
+.chips:not(.open) li.more{display:none;}
+.chips.open li.chip-more{display:none;}
+.chips li.chip-more{border-color:rgba(255,225,53,.55);padding:0;}
+.chip-more button{all:unset;cursor:pointer;display:block;padding:3px 11px;color:var(--vu);font-family:'VT323',monospace;font-size:17px;line-height:1.2;}
+.chip-more button:focus-visible{outline:2px solid var(--vu);outline-offset:2px;border-radius:var(--r-pill);}
+
 @media (max-width:420px){
-  .album-orbit{width:220px;height:220px;}
-  .orbit-center{width:104px;height:104px;}
-  .orbit-satellite{width:52px;height:52px; --orbit-scale:.846;}
+  .photo-item{flex-basis:132px;}
   .press-item{flex-basis:170px;}
   .press-item img{width:170px;height:128px;}
 }
@@ -265,7 +322,8 @@ picture{display:contents;}
 .pl-nowplaying{font-family:'VT323',monospace;font-size:14px;color:#8fae8f;
   padding:6px 12px 0;letter-spacing:.4px;}
 .pl-nowplaying b{color:var(--phos);font-weight:normal;}
-.wa-pl-list{list-style:none;margin:0;padding:5px;max-height:280px;overflow-y:auto;}
+.wa-pl-list{list-style:none;margin:0;padding:5px;}
+.wa-pl-list:not(.open) li:nth-child(n+6):not(.active){display:none;}
 .wa-pl-list::-webkit-scrollbar{width:10px;}
 .wa-pl-list::-webkit-scrollbar-track{background:transparent;}
 .wa-pl-list::-webkit-scrollbar-thumb{background:#2c6a2c;border-radius:var(--r-pill);border:3px solid #060606;}
@@ -284,6 +342,11 @@ picture{display:contents;}
   background:linear-gradient(180deg,#1c531c 0%, #123a12 100%);color:#fff;
   box-shadow:inset 0 3px 6px rgba(0,0,0,.5), inset 0 -2px 3px rgba(124,252,0,.16);}
 .wa-pl-list li.active .pl-name::before{content:'\25BA  ';}
+.pl-more{all:unset;box-sizing:border-box;display:block;width:calc(100% - 10px);margin:2px 5px 8px;text-align:center;cursor:pointer;
+  font-family:Tahoma,Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:.4px;color:var(--phos);
+  padding:9px 10px;border-radius:var(--r-pill);box-shadow:inset 0 2px 4px rgba(0,0,0,.6), 0 0 0 1px rgba(124,252,0,.35);}
+.pl-more:hover{background:rgba(124,252,0,.1);}
+.pl-more:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
 .pl-foot{font-family:'VT323',monospace;font-size:13px;color:#6f8f6f;padding:2px 12px 9px;}
 .pl-foot a{color:#8fae8f;}
 
@@ -299,7 +362,7 @@ footer{margin-top:36px;font-size:13px;color:#6f8f6f;}
       "url": "https://movingartsprogram.com/elvis-lobo/",
       "name": "Elvis Lobo — Goa Guitarist \"The Boss\"",
       "inLanguage": "en",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "isPartOf": { "@id": "https://movingartsprogram.com/#website" },
       "publisher": { "@id": "https://movingartsprogram.com/#organization" },
       "mainEntity": { "@id": "https://movingartsprogram.com/#elvis-lobo" },
@@ -389,93 +452,8 @@ function gtag(){dataLayer.push(arguments);}
       <li><a class="fact" href="https://www.instagram.com/elvislobogoa/" target="_blank" rel="noopener noreferrer" data-ev="artist_instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@ELVISLOBOGOA</a></li>
     </ul>
 
-    <blockquote class="pullquote">"The sound should come from heart, then transmitted to brain, directing the fingers to move — sound should always come from heart."</blockquote>
-
-    <div class="story">
-      <p>Elvis Lobo — known across Goa simply as "The Boss" — is a Goan guitarist, bandleader and true cultural icon. For decades he's been the beating heart of the Goan music scene, blending blues, jazz, rock, psychedelia and world fusion into something that's entirely his own. He has carried that sound to more than 25 countries and some of the biggest festival stages in Europe and India.</p>
-
-      <h2>GROWING UP ON GOA'S BANDS</h2>
-      <p>Elvis grew up in Goa hearing local bands like Syndicate and Music Man, and he fell for the musicians as much as the music. He went on to play with some of Goa's biggest bands, and the local press has long counted him among the state's most sought-after guitarists. When The Goan sat down with him in 2014, he picked a quiet bench outside Saligao church for the interview.</p>
-
-      <h2>ON THE ROAD: AQUAFLOW, SONU NIGAM &amp; BOLLYWOOD</h2>
-      <p>Before Goa claimed him back, Elvis spent years on tour. He played across India and the world with the band Aquaflow, backing Sonu Nigam. At the peak, that meant 10 to 12 shows a month all over the globe. Along the way he recorded guitar sessions for Bollywood film tracks and toured Russia, a trip Goa Times covered in its own feature.</p>
-
-      <h2>GOATIKA &amp; THE WORLD'S FESTIVAL STAGES</h2>
-      <p>Elvis plays and tours with Goatika Creative Lab, an international electronic collective that unites musicians from around the world. With Goatika he has played Europe's big psychedelic festivals, including the main stage at Ozora in Hungary and Antaris in Germany. At home, they have played the Space Jungle stage at Sunburn Goa.</p>
-      <p>Festivals on Elvis's list include:</p>
-      <ul class="chips" aria-label="Festivals Elvis Lobo has played">
-        <li>Ozora <small>Hungary</small></li>
-        <li>Boom Festival <small>Portugal</small></li>
-        <li>Antaris Project <small>Germany</small></li>
-        <li>Newcastle Mela <small>UK</small></li>
-        <li>Trishula Fest</li>
-        <li>Sonica</li>
-        <li>Neverland Festival</li>
-        <li>Sunburn Goa</li>
-        <li>The Big Chill Goa</li>
-        <li>Goa International Jazz Live</li>
-        <li>Kolkata Fusion Fiesta</li>
-        <li>The Mad Festival</li>
-        <li>India Bike Week</li>
-        <li>Holi Cow Festival</li>
-      </ul>
-
-      <h2>THE GOA SOUND — HIS DEBUT ALBUM</h2>
-      <p>In 2014 Elvis released his debut album, <em>The Goa Sound</em>: ten tracks, five years in the making. He started collecting recordings in 2009, jamming with friends in Goa while musicians across Europe and Israel sent in their parts. Those parts bring oud, santoor, didgeridoo and djembe in alongside his guitar, and the album was mastered in England. It launched in May 2014, at The Live Music Project's first-anniversary day at Baywatch and at Sofala's Thursday Night Live. The Herald wrote that it captured a new world-music sound coming out of Goa.</p>
-    </div>
-
-    <blockquote class="pullquote">"The output of spontaneous creativity created unique rhythms &amp; sounds of fusion music. I call it 'The Goa Sound'."<cite>— Elvis Lobo</cite></blockquote>
-
-    <div class="story">
-      <h2>THE ELVIS LOBO PROJECT</h2>
-      <p>Elvis plays solo, from his Unaccompanied sets to Solos &amp; Sundowners with guitar and loopers, and he also leads his own band, the Elvis Lobo Project. At the International Jazz Live Festival in Goa, the band featured guitar great Derek Julian, with Victor Netesov on trumpet, Joe Ferrao on bass, Samir Alvarez on keys, Bosco D'Souza on drums and Vivek Philip on percussion. On another festival bill he teamed up with violinist Harikumar Sivan as Goa Acid Fusion Jazz.</p>
-
-      <h2>ELVIS &amp; MOVING ARTS PROGRAM</h2>
-      <p>Elvis is Moving Arts Program's most frequent and definitive collaborator. MAP was built on the goodwill and energy he brought to Goa's independent music scene. You'll find him across MAP's series, from the <a href="/grateful-dead/">Grateful Dead Tribute Festival</a> and <a href="/#page-unaccompanied">Unaccompanied</a> solo sets to <a href="/#page-classics">The Classics</a>. He also plays the Frogs &amp; Feni sessions at Dudhsagar Plantation on <a href="/the-feni-trail/">The Feni Trail</a>.</p>
-      <p>This page — The Boss Den — is our archive of that partnership: dozens of nights of magic, the ones we were lucky enough to catch on film.</p>
-
-      <h2>PRESS &amp; PRESS KIT</h2>
-      <p>Goa Times, The Goan, the Herald and Goabackstage.com have all followed his story, from the Russia tour to the launch of <em>The Goa Sound</em>. Tap any page to read it, or download the full press kit.</p>
-      <p>Read more: Goa Streets on <a href="https://goastreets.com/art-escape-elvis-loo-project/" target="_blank" rel="noopener">the launch of <em>The Goa Sound</em></a> and on <a href="https://goastreets.com/world-music-festivals-an-elvis-lobo-experience/" target="_blank" rel="noopener">his world-festival tours with Goatika</a>, and Rolling Stone India on <a href="https://rollingstoneindia.com/goa-gets-its-first-all-original-music-festival-goa-music-fest/" target="_blank" rel="noopener">the Elvis Lobo Project at Goa Music Fest</a>.</p>
-    </div>
-
-    <div class="press-strip" id="pressStrip" aria-label="Elvis Lobo press kit pages">
-      <button class="press-item" type="button" data-full="press/elvis-lobo-project-poster.jpg"><picture><source srcset="press/elvis-lobo-project-poster-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-project-poster-sm.jpg" width="480" height="360" alt="Elvis Lobo Project poster: Elvis playing guitar against swirling orange and purple colours"></picture><span>Elvis Lobo Project</span></button>
-      <button class="press-item" type="button" data-full="press/elvis-lobo-festivals-25-countries.jpg"><picture><source srcset="press/elvis-lobo-festivals-25-countries-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-festivals-25-countries-sm.jpg" width="480" height="360" alt="Festival posters Elvis Lobo has played, including Boom, Sunburn Goa, The Big Chill Goa, Sonica and Newcastle Mela"></picture><span>25+ countries: festivals he has played</span></button>
-      <button class="press-item" type="button" data-full="press/elvis-lobo-goatika-creative-lab.jpg"><picture><source srcset="press/elvis-lobo-goatika-creative-lab-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-goatika-creative-lab-sm.jpg" width="480" height="360" alt="Elvis Lobo with Goatika Creative Lab, the international electronic collective he tours with"></picture><span>Goatika Creative Lab</span></button>
-      <button class="press-item" type="button" data-full="press/elvis-lobo-goatika-ozora-sunburn-antaris.jpg"><picture><source srcset="press/elvis-lobo-goatika-ozora-sunburn-antaris-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-goatika-ozora-sunburn-antaris-sm.jpg" width="480" height="360" alt="Goatika with Elvis Lobo billed at Ozora 2014, Sunburn Goa 2014 and Antaris 2015"></picture><span>Ozora, Sunburn &amp; Antaris with Goatika</span></button>
-      <button class="press-item" type="button" data-full="press/elvis-lobo-project-goa-jazz-live.jpg"><picture><source srcset="press/elvis-lobo-project-goa-jazz-live-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-project-goa-jazz-live-sm.jpg" width="480" height="360" alt="Elvis Lobo Project featuring Derek Julian at the International Jazz Live Festival, Goa, and Goa Acid Fusion Jazz with violinist Harikumar Sivan"></picture><span>Elvis Lobo Project at Jazz Live</span></button>
-      <button class="press-item" type="button" data-full="press/elvis-lobo-goa-international-jazz-live-stage.jpg"><picture><source srcset="press/elvis-lobo-goa-international-jazz-live-stage-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-goa-international-jazz-live-stage-sm.jpg" width="480" height="360" alt="Elvis Lobo and band on the main stage at Goa International Jazz Live under green lasers"></picture><span>On stage at Goa International Jazz Live</span></button>
-      <button class="press-item" type="button" data-full="press/elvis-lobo-press-goa-times-goabackstage.jpg"><picture><source srcset="press/elvis-lobo-press-goa-times-goabackstage-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-press-goa-times-goabackstage-sm.jpg" width="480" height="360" alt="Press clippings on Elvis Lobo from Goa Times and a Goabackstage.com cover"></picture><span>Goa Times &amp; Goabackstage.com</span></button>
-      <button class="press-item" type="button" data-full="press/elvis-lobo-press-the-goan-strategist.jpg"><picture><source srcset="press/elvis-lobo-press-the-goan-strategist-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-press-the-goan-strategist-sm.jpg" width="480" height="360" alt="The Goan feature on Elvis Lobo titled The 6 string Strat-egist, with the Jamming with Elvis article"></picture><span>The Goan: "The 6 string Strat-egist"</span></button>
-      <button class="press-item" type="button" data-full="press/elvis-lobo-the-goa-sound-album-launch.jpg"><picture><source srcset="press/elvis-lobo-the-goa-sound-album-launch-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-the-goa-sound-album-launch-sm.jpg" width="480" height="360" alt="Herald articles on the launch of Elvis Lobo's debut album The Goa Sound in May 2014"></picture><span>Herald: The Goa Sound album launch</span></button>
-    </div>
-    <p class="swipe-hint">Swipe for more pages →</p>
-    <div class="cta-row">
-      <a class="cta" href="elvis-lobo-press-kit.pdf" target="_blank" rel="noopener" data-ev="artist_epk">⬇ DOWNLOAD PRESS KIT (PDF, 2.3 MB)</a>
-    </div>
-
-    <h2>PHOTO ALBUM</h2>
-    <div class="album-box">
-      <div class="album-orbit" id="albumOrbit">
-        <div class="orbit-center" id="orbitCenter">
-          <picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-1.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-1.jpg" width="360" height="360" alt="Elvis Lobo photo album: tap to open"></picture>
-        </div>
-        <button class="orbit-satellite" type="button" data-full="0" style="--ox:0px; --oy:-108px;"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-1.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-1.jpg" width="360" height="360" alt="Illustrated portrait of Elvis Lobo playing a red electric guitar"></picture></button>
-        <button class="orbit-satellite" type="button" data-full="1" style="--ox:76px; --oy:-76px;"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-2.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-2.jpg" width="360" height="360" alt="Sepia sketch of Elvis Lobo smiling with an acoustic guitar"></picture></button>
-        <button class="orbit-satellite" type="button" data-full="2" style="--ox:108px; --oy:0px;"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-3.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-3.jpg" width="360" height="360" alt="Elvis Lobo playing a sunburst Stratocaster under warm lantern light at a Goa gig"></picture></button>
-        <button class="orbit-satellite" type="button" data-full="3" style="--ox:76px; --oy:76px;"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-4.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-4.jpg" width="360" height="360" alt="Elvis Lobo with a headless electric guitar against an orange-lit wall"></picture></button>
-        <button class="orbit-satellite" type="button" data-full="4" style="--ox:0px; --oy:108px;"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-5.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-5.jpg" width="360" height="360" alt="Elvis Lobo smiling with a red electric guitar in front of a graffiti wall"></picture></button>
-        <button class="orbit-satellite" type="button" data-full="5" style="--ox:-76px; --oy:76px;"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-6.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-6.jpg" width="360" height="360" alt="Elvis Lobo playing a sunburst Stratocaster beneath vintage lanterns in Goa"></picture></button>
-        <button class="orbit-satellite" type="button" data-full="6" style="--ox:-108px; --oy:0px;"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-7.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-7.jpg" width="360" height="360" alt="Black-and-white photo of Elvis Lobo playing a hollow-body electric guitar"></picture></button>
-        <button class="orbit-satellite" type="button" data-full="7" style="--ox:-76px; --oy:-76px;"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-8.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-8.jpg" width="360" height="360" alt="Elvis Lobo playing a dark red electric guitar outdoors under the trees in Goa"></picture></button>
-      </div>
-      <p class="album-hint">Hover or tap the photo to see the album</p>
-    </div>
-
-    <blockquote class="pullquote">"One should try to be a better human being first, go with flow, music will take its course and fall in place."</blockquote>
-
-    <h2>WATCH ELVIS LIVE</h2>
+    <a class="next-gig" id="nextGig" href="/gigs/" hidden data-ev="elvis_next_gig"><span class="ng-label">NEXT GIG</span><span class="ng-text" id="nextGigText"></span><span class="ng-go">&rsaquo;</span></a>
+    <h2 id="watch">WATCH ELVIS LIVE</h2>
     <div class="wa-playlist">
       <div class="wa-pl-title">ELVIS LOBO &mdash; LIVE AT MAP</div>
       <div class="wa-embed-wrap" id="elvisStage">
@@ -508,8 +486,127 @@ function gtag(){dataLayer.push(arguments);}
             <li data-video="1yQ4YYLpLRA"><a class="pl-name" href="https://www.youtube.com/watch?v=1yQ4YYLpLRA" title="The Classics with Elvis Lobo, Karim, Tatiyana, Cliffy and Alex Yurushkin Part 1, live at Saltamontes, Anjuna, Goa">19. The Classics with Karim, Tatiyana, Cliffy &amp; Alex Yurushkin Pt 1 &mdash; Saltamontes</a></li>
             <li data-video="c9TjLTc5KcA"><a class="pl-name" href="https://www.youtube.com/watch?v=c9TjLTc5KcA" title="The Classics with Elvis Lobo, Karim, Tatiyana, Cliffy and Alex Yurushkin Part 2, live at Saltamontes, Anjuna, Goa">20. The Classics with Karim, Tatiyana, Cliffy &amp; Alex Yurushkin Pt 2 &mdash; Saltamontes</a></li>
       </ul>
+      <button class="pl-more" id="plMore" type="button" aria-expanded="false" aria-controls="elvisPlaylist">SHOW ALL 20 VIDEOS</button>
       <div class="pl-foot">20 nights, filmed at MAP gigs. Tap a title to play it here &mdash; or watch the lot on <a href="https://youtube.com/@movingartsprogramgoa" target="_blank" rel="noopener noreferrer">our YouTube channel</a>.</div>
     </div>
+
+    <section class="enquiry" id="booking" aria-labelledby="enqTitle">
+      <h2 class="enq-title" id="enqTitle">BOOKINGS &amp; ENQUIRIES</h2>
+      <p class="enq-line">Concerts &middot; Festivals &middot; <span class="nw">Private &amp; corporate events</span></p>
+      <button class="enq-btn" id="enqOpen" type="button" aria-expanded="false" aria-controls="enqForm">SEND A BOOKING ENQUIRY</button>
+      <form class="enq-form" id="enqForm" hidden novalidate>
+        <label>Your name *<input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>Type of event<select name="type">
+          <option value="">Choose&hellip;</option>
+          <option>Concert</option><option>Festival</option><option>Private party</option>
+          <option>Wedding</option><option>Corporate event</option><option>Other</option>
+        </select></label>
+        <label>Date<input name="date" type="date"></label>
+        <label>City or venue<input name="place" maxlength="100"></label>
+        <label class="wide">Anything else <small>(guests, set length, solo or with band)</small><textarea name="note" maxlength="500" rows="3"></textarea></label>
+        <p class="enq-err" id="enqErr" role="alert" hidden>Please add your name.</p>
+        <button class="enq-btn wide" type="submit">CONTINUE ON WHATSAPP &rsaquo;</button>
+        <p class="enq-foot wide">Your enquiry opens in WhatsApp with these details filled in. Nothing is sent until you press send there.</p>
+      </form>
+    </section>
+
+    <blockquote class="pullquote">"The sound should come from heart, then transmitted to brain, directing the fingers to move — sound should always come from heart."</blockquote>
+
+    <h2 id="story">HIS STORY</h2>
+    <div class="story">
+      <p>Elvis Lobo — known across Goa simply as "The Boss" — is a Goan guitarist, bandleader and true cultural icon. For decades he's been the beating heart of the Goan music scene, blending blues, jazz, rock, psychedelia and world fusion into something that's entirely his own. He has carried that sound to more than 25 countries and some of the biggest festival stages in Europe and India.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Elvis Lobo's story">
+      <button class="tab" type="button" role="tab" id="tab-roots" aria-controls="panel-roots" aria-selected="true" tabindex="0">GOA ROOTS</button>
+      <button class="tab" type="button" role="tab" id="tab-road" aria-controls="panel-road" aria-selected="false" tabindex="-1">ON THE ROAD</button>
+      <button class="tab" type="button" role="tab" id="tab-festivals" aria-controls="panel-festivals" aria-selected="false" tabindex="-1">FESTIVALS</button>
+      <button class="tab" type="button" role="tab" id="tab-album" aria-controls="panel-album" aria-selected="false" tabindex="-1">THE GOA SOUND</button>
+      <button class="tab" type="button" role="tab" id="tab-elp" aria-controls="panel-elp" aria-selected="false" tabindex="-1">ELVIS LOBO PROJECT</button>
+      <button class="tab" type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1">WITH MAP</button>
+    </div>
+    <div class="story panels">
+      <div class="panel" role="tabpanel" id="panel-roots" aria-labelledby="tab-roots" tabindex="0">
+        <h3>Growing up on Goa's bands</h3>
+        <p>Elvis grew up in Goa hearing local bands like Syndicate and Music Man, and he fell for the musicians as much as the music. He went on to play with some of Goa's biggest bands, and the local press has long counted him among the state's most sought-after guitarists. When The Goan sat down with him in 2014, he picked a quiet bench outside Saligao church for the interview.</p>
+        <blockquote class="pullquote">"One should try to be a better human being first, go with flow, music will take its course and fall in place."</blockquote>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-road" aria-labelledby="tab-road" tabindex="0" hidden>
+        <h3>On the road: Aquaflow, Sonu Nigam &amp; Bollywood</h3>
+        <p>Before Goa claimed him back, Elvis spent years on tour. He played across India and the world with the band Aquaflow, backing Sonu Nigam. At the peak, that meant 10 to 12 shows a month all over the globe. Along the way he recorded guitar sessions for Bollywood film tracks and toured Russia, a trip Goa Times covered in its own feature.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-festivals" aria-labelledby="tab-festivals" tabindex="0" hidden>
+        <h3>Goatika &amp; the world's festival stages</h3>
+        <p>Elvis plays and tours with Goatika Creative Lab, an international electronic collective that unites musicians from around the world. With Goatika he has played Europe's big psychedelic festivals, including the main stage at Ozora in Hungary and Antaris in Germany. At home, they have played the Space Jungle stage at Sunburn Goa.</p>
+        <p>Festivals on Elvis's list include:</p>
+        <ul class="chips" id="festChips" aria-label="Festivals Elvis Lobo has played">
+        <li>Ozora <small>Hungary</small></li>
+        <li>Boom Festival <small>Portugal</small></li>
+        <li>Antaris Project <small>Germany</small></li>
+        <li>Newcastle Mela <small>UK</small></li>
+        <li>Trishula Fest</li>
+        <li>Sonica</li>
+        <li class="more">Neverland Festival</li>
+        <li class="more">Sunburn Goa</li>
+        <li class="more">The Big Chill Goa</li>
+        <li class="more">Goa International Jazz Live</li>
+        <li class="more">Kolkata Fusion Fiesta</li>
+        <li class="more">The Mad Festival</li>
+        <li class="more">India Bike Week</li>
+        <li class="more">Holi Cow Festival</li>
+        <li class="chip-more"><button type="button" id="festMore" aria-expanded="false" aria-controls="festChips">+8 more</button></li>
+        </ul>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-album" aria-labelledby="tab-album" tabindex="0" hidden>
+        <h3>The Goa Sound — his debut album</h3>
+        <p>In 2014 Elvis released his debut album, <em>The Goa Sound</em>: ten tracks, five years in the making. He started collecting recordings in 2009, jamming with friends in Goa while musicians across Europe and Israel sent in their parts. Those parts bring oud, santoor, didgeridoo and djembe in alongside his guitar, and the album was mastered in England. It launched in May 2014, at The Live Music Project's first-anniversary day at Baywatch and at Sofala's Thursday Night Live. The Herald wrote that it captured a new world-music sound coming out of Goa.</p>
+        <blockquote class="pullquote">"The output of spontaneous creativity created unique rhythms &amp; sounds of fusion music. I call it 'The Goa Sound'."<cite>— Elvis Lobo</cite></blockquote>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-elp" aria-labelledby="tab-elp" tabindex="0" hidden>
+        <h3>The Elvis Lobo Project</h3>
+        <p>Elvis plays solo, from his Unaccompanied sets to Solos &amp; Sundowners with guitar and loopers, and he also leads his own band, the Elvis Lobo Project. At the International Jazz Live Festival in Goa, the band featured guitar great Derek Julian, with Victor Netesov on trumpet, Joe Ferrao on bass, Samir Alvarez on keys, Bosco D'Souza on drums and Vivek Philip on percussion. On another festival bill he teamed up with violinist Harikumar Sivan as Goa Acid Fusion Jazz.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-map" aria-labelledby="tab-map" tabindex="0" hidden>
+        <h3>Elvis &amp; Moving Arts Program</h3>
+        <p>Elvis is Moving Arts Program's most frequent and definitive collaborator. MAP was built on the goodwill and energy he brought to Goa's independent music scene. You'll find him across MAP's series, from the <a href="/grateful-dead/">Grateful Dead Tribute Festival</a> and <a href="/#page-unaccompanied">Unaccompanied</a> solo sets to <a href="/#page-classics">The Classics</a>. He also plays the Frogs &amp; Feni sessions at Dudhsagar Plantation on <a href="/the-feni-trail/">The Feni Trail</a>.</p>
+        <p>This page — The Boss Den — is our archive of that partnership: dozens of nights of magic, the ones we were lucky enough to catch on film.</p>
+      </div>
+    </div>
+
+    <h2 id="photos">PHOTOS</h2>
+    <div class="photo-strip" aria-label="Elvis Lobo photos">
+      <button class="photo-item" type="button" data-full="0"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-1.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-1.jpg" width="360" height="360" alt="Illustrated portrait of Elvis Lobo playing a red electric guitar"></picture></button>
+      <button class="photo-item" type="button" data-full="1"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-2.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-2.jpg" width="360" height="360" alt="Sepia sketch of Elvis Lobo smiling with an acoustic guitar"></picture></button>
+      <button class="photo-item" type="button" data-full="2"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-3.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-3.jpg" width="360" height="360" alt="Elvis Lobo playing a sunburst Stratocaster under warm lantern light at a Goa gig"></picture></button>
+      <button class="photo-item" type="button" data-full="3"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-4.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-4.jpg" width="360" height="360" alt="Elvis Lobo with a headless electric guitar against an orange-lit wall"></picture></button>
+      <button class="photo-item" type="button" data-full="4"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-5.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-5.jpg" width="360" height="360" alt="Elvis Lobo smiling with a red electric guitar in front of a graffiti wall"></picture></button>
+      <button class="photo-item" type="button" data-full="5"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-6.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-6.jpg" width="360" height="360" alt="Elvis Lobo playing a sunburst Stratocaster beneath vintage lanterns in Goa"></picture></button>
+      <button class="photo-item" type="button" data-full="6"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-7.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-7.jpg" width="360" height="360" alt="Black-and-white photo of Elvis Lobo playing a hollow-body electric guitar"></picture></button>
+      <button class="photo-item" type="button" data-full="7"><picture><source srcset="elvis-lobo-photos/photos/elvis-lobo-thumb-8.webp" type="image/webp"><img src="elvis-lobo-photos/photos/elvis-lobo-thumb-8.jpg" width="360" height="360" alt="Elvis Lobo playing a dark red electric guitar outdoors under the trees in Goa"></picture></button>
+    </div>
+    <p class="swipe-hint photo-hint">Swipe for more photos &rarr; tap one to see it big</p>
+
+    <h2 id="press">PRESS &amp; PRESS KIT</h2>
+    <div class="story">
+      <p>Goa Times, The Goan, the Herald and Goabackstage.com have all followed his story, from the Russia tour to the launch of <em>The Goa Sound</em>. Tap any page to read it, or download the full press kit.</p>
+      <p>Read more: Goa Streets on <a href="https://goastreets.com/art-escape-elvis-loo-project/" target="_blank" rel="noopener">the launch of <em>The Goa Sound</em></a> and on <a href="https://goastreets.com/world-music-festivals-an-elvis-lobo-experience/" target="_blank" rel="noopener">his world-festival tours with Goatika</a>, and Rolling Stone India on <a href="https://rollingstoneindia.com/goa-gets-its-first-all-original-music-festival-goa-music-fest/" target="_blank" rel="noopener">the Elvis Lobo Project at Goa Music Fest</a>.</p>
+    </div>
+
+    <div class="press-strip" id="pressStrip" aria-label="Elvis Lobo press kit pages">
+      <button class="press-item" type="button" data-full="press/elvis-lobo-project-poster.jpg"><picture><source srcset="press/elvis-lobo-project-poster-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-project-poster-sm.jpg" width="480" height="360" alt="Elvis Lobo Project poster: Elvis playing guitar against swirling orange and purple colours"></picture><span>Elvis Lobo Project</span></button>
+      <button class="press-item" type="button" data-full="press/elvis-lobo-festivals-25-countries.jpg"><picture><source srcset="press/elvis-lobo-festivals-25-countries-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-festivals-25-countries-sm.jpg" width="480" height="360" alt="Festival posters Elvis Lobo has played, including Boom, Sunburn Goa, The Big Chill Goa, Sonica and Newcastle Mela"></picture><span>25+ countries: festivals he has played</span></button>
+      <button class="press-item" type="button" data-full="press/elvis-lobo-goatika-creative-lab.jpg"><picture><source srcset="press/elvis-lobo-goatika-creative-lab-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-goatika-creative-lab-sm.jpg" width="480" height="360" alt="Elvis Lobo with Goatika Creative Lab, the international electronic collective he tours with"></picture><span>Goatika Creative Lab</span></button>
+      <button class="press-item" type="button" data-full="press/elvis-lobo-goatika-ozora-sunburn-antaris.jpg"><picture><source srcset="press/elvis-lobo-goatika-ozora-sunburn-antaris-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-goatika-ozora-sunburn-antaris-sm.jpg" width="480" height="360" alt="Goatika with Elvis Lobo billed at Ozora 2014, Sunburn Goa 2014 and Antaris 2015"></picture><span>Ozora, Sunburn &amp; Antaris with Goatika</span></button>
+      <button class="press-item" type="button" data-full="press/elvis-lobo-project-goa-jazz-live.jpg"><picture><source srcset="press/elvis-lobo-project-goa-jazz-live-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-project-goa-jazz-live-sm.jpg" width="480" height="360" alt="Elvis Lobo Project featuring Derek Julian at the International Jazz Live Festival, Goa, and Goa Acid Fusion Jazz with violinist Harikumar Sivan"></picture><span>Elvis Lobo Project at Jazz Live</span></button>
+      <button class="press-item" type="button" data-full="press/elvis-lobo-goa-international-jazz-live-stage.jpg"><picture><source srcset="press/elvis-lobo-goa-international-jazz-live-stage-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-goa-international-jazz-live-stage-sm.jpg" width="480" height="360" alt="Elvis Lobo and band on the main stage at Goa International Jazz Live under green lasers"></picture><span>On stage at Goa International Jazz Live</span></button>
+      <button class="press-item" type="button" data-full="press/elvis-lobo-press-goa-times-goabackstage.jpg"><picture><source srcset="press/elvis-lobo-press-goa-times-goabackstage-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-press-goa-times-goabackstage-sm.jpg" width="480" height="360" alt="Press clippings on Elvis Lobo from Goa Times and a Goabackstage.com cover"></picture><span>Goa Times &amp; Goabackstage.com</span></button>
+      <button class="press-item" type="button" data-full="press/elvis-lobo-press-the-goan-strategist.jpg"><picture><source srcset="press/elvis-lobo-press-the-goan-strategist-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-press-the-goan-strategist-sm.jpg" width="480" height="360" alt="The Goan feature on Elvis Lobo titled The 6 string Strat-egist, with the Jamming with Elvis article"></picture><span>The Goan: "The 6 string Strat-egist"</span></button>
+      <button class="press-item" type="button" data-full="press/elvis-lobo-the-goa-sound-album-launch.jpg"><picture><source srcset="press/elvis-lobo-the-goa-sound-album-launch-sm.webp" type="image/webp"><img loading="lazy" src="press/elvis-lobo-the-goa-sound-album-launch-sm.jpg" width="480" height="360" alt="Herald articles on the launch of Elvis Lobo's debut album The Goa Sound in May 2014"></picture><span>Herald: The Goa Sound album launch</span></button>
+    </div>
+    <p class="swipe-hint">Swipe for more pages →</p>
+    <div class="cta-row">
+      <a class="cta" href="elvis-lobo-press-kit.pdf" target="_blank" rel="noopener" data-ev="artist_epk">⬇ DOWNLOAD PRESS KIT (PDF, 2.3 MB)</a>
+    </div>
+
 
     <h2>FOLLOW ELVIS</h2>
     <div class="cta-row">
@@ -537,17 +634,6 @@ function gtag(){dataLayer.push(arguments);}
   "use strict";
   var FULL = ["elvis-lobo-photos/photos/elvis-lobo-goa-guitarist-1.jpg","elvis-lobo-photos/photos/elvis-lobo-goa-guitarist-2.jpg","elvis-lobo-photos/photos/elvis-lobo-goa-guitarist-3.jpg","elvis-lobo-photos/photos/elvis-lobo-goa-guitarist-4.jpg","elvis-lobo-photos/photos/elvis-lobo-goa-guitarist-5.jpg","elvis-lobo-photos/photos/elvis-lobo-goa-guitarist-6.jpg","elvis-lobo-photos/photos/elvis-lobo-goa-guitarist-7.jpg","elvis-lobo-photos/photos/elvis-lobo-goa-guitarist-8.jpg"];
 
-  var orbit = document.getElementById('albumOrbit');
-  var center = document.getElementById('orbitCenter');
-  center.addEventListener('click', function(e){
-    e.stopPropagation();
-    orbit.classList.toggle('active');
-  });
-  document.addEventListener('click', function(e){
-    if (orbit.classList.contains('active') && !orbit.contains(e.target)){
-      orbit.classList.remove('active');
-    }
-  });
 
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
@@ -577,9 +663,8 @@ function gtag(){dataLayer.push(arguments);}
   function closeLightbox(){
     lightbox.classList.remove('show');
   }
-  document.querySelectorAll('.orbit-satellite').forEach(function(btn){
+  document.querySelectorAll('.photo-item').forEach(function(btn){
     btn.addEventListener('click', function(e){
-      e.stopPropagation();
       var img = btn.querySelector('img');
       openLightbox(FULL[parseInt(btn.getAttribute('data-full'), 10)], img ? img.alt : "", "");
     });
@@ -667,6 +752,115 @@ function gtag(){dataLayer.push(arguments);}
   }
 })();
 
+/* ---------- story chapters (tabs), festival list, playlist length, next gig ---------- */
+(function(){
+  "use strict";
+  function mapTrack(name, params){ try{ if(typeof gtag === "function") gtag("event", name, params || {}); }catch(err){} }
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs .tab'));
+  function show(i, focus){
+    tabs.forEach(function(t, k){
+      var on = k === i, panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+    });
+    if(focus) tabs[i].focus();
+    mapTrack("story_tab", {tab: tabs[i].textContent.trim(), map_page: "elvis_lobo"});
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ show(i, false); });
+    t.addEventListener('keydown', function(e){
+      var k = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if(k === null) return;
+      e.preventDefault(); show((k + tabs.length) % tabs.length, true);
+    });
+    /* "Next chapter" at the end of each chapter, so it still reads front to back */
+    if(i < tabs.length - 1){
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      var nx = document.createElement('button'); nx.type = 'button'; nx.className = 'panel-next';
+      nx.textContent = 'NEXT: ' + tabs[i + 1].textContent.trim() + ' \u203A';
+      nx.addEventListener('click', function(){
+        show(i + 1, true);
+        var top = document.querySelector('.tabs').getBoundingClientRect().top;
+        if(top < 0) window.scrollBy(0, top - 12);
+      });
+      panel.appendChild(nx);
+    }
+  });
+
+  var fm = document.getElementById('festMore');
+  if(fm) fm.addEventListener('click', function(){
+    document.getElementById('festChips').classList.add('open'); fm.setAttribute('aria-expanded', 'true');
+  });
+
+  var pm = document.getElementById('plMore'), pl = document.getElementById('elvisPlaylist');
+  if(pm && pl) pm.addEventListener('click', function(){
+    var open = pl.classList.toggle('open');
+    pm.setAttribute('aria-expanded', String(open));
+    pm.textContent = open ? 'SHOW FEWER' : 'SHOW ALL 20 VIDEOS';
+  });
+
+  /* Next gig with Elvis, from the site's one gig list. Hidden if none is announced. */
+  var box = document.getElementById('nextGig');
+  if(box){
+    var s = document.createElement('script'); s.src = '/gigs.js'; s.async = true;
+    s.onload = function(){
+      if(typeof window.MAP_GIGS_UPCOMING !== 'function') return;
+      var g = window.MAP_GIGS_UPCOMING().filter(function(x){
+        return /elvis lobo/i.test((x.who || '') + ' ' + JSON.stringify(x.lineup || []));
+      })[0];
+      if(!g) return;
+      var t = document.getElementById('nextGigText'); t.replaceChildren();
+      var b = document.createElement('b'); b.textContent = g.name; t.appendChild(b);
+      var bits = [g.days === 0 ? 'TONIGHT' : g.day];
+      if(g.time){ var h = +g.time.slice(0, 2), m = g.time.slice(3); bits.push((h % 12 || 12) + (m !== '00' ? ':' + m : '') + (h < 12 ? ' AM' : ' PM')); }
+      bits.push(g.area || g.board || g.venue);   // short: the full venue is one tap away
+      if(g.tickets === 'free') bits.push('FREE ENTRY');
+      t.appendChild(document.createTextNode(' · ' + bits.join(' · ')));
+      box.href = '/gigs/#' + g.id;
+      box.hidden = false;
+    };
+    document.body.appendChild(s);
+  }
+})();
+
+/* ---------- booking enquiry: a short brief, sent on to WhatsApp ---------- */
+(function(){
+  "use strict";
+  var WA = "919849690077";
+  function mapTrack(name, params){ try{ if(typeof gtag === "function") gtag("event", name, params || {}); }catch(err){} }
+  var open = document.getElementById('enqOpen'), form = document.getElementById('enqForm'), err = document.getElementById('enqErr');
+  if(!open || !form) return;
+  open.addEventListener('click', function(){
+    form.hidden = false; open.setAttribute('aria-expanded', 'true');
+    form.elements.name.focus();
+    mapTrack("booking_enquiry_open", {map_page: "elvis_lobo"});
+  });
+  form.elements.name.addEventListener('input', function(){ if(this.value.trim()) err.hidden = true; });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = form.elements, name = f.name.value.trim();
+    if(!name){ err.hidden = false; f.name.focus(); return; }
+    err.hidden = true;
+    var when = "";
+    if(f.date.value){
+      try{ when = new Date(f.date.value + "T12:00:00").toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short", year:"numeric"}); }
+      catch(x){ when = f.date.value; }
+    }
+    var lines = ["Hello! A booking enquiry for Elvis Lobo.", "", "Name: " + name];
+    if(f.type.value) lines.push("Event: " + f.type.value);
+    if(when) lines.push("Date: " + when);
+    if(f.place.value.trim()) lines.push("City / venue: " + f.place.value.trim());
+    if(f.note.value.trim()) lines.push("Details: " + f.note.value.trim());
+    lines.push("", "(from movingartsprogram.com/elvis-lobo)");
+    var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n"));
+    mapTrack("booking_enquiry_send", {map_page: "elvis_lobo", event_type: f.type.value || "not given"});
+    /* phones: same tab hands over to the WhatsApp app reliably (in-app browsers block new tabs) */
+    if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) location.href = url;
+    else window.open(url, "_blank", "noopener");
+  });
+})();
+
 /* ---------- one delegated listener for everything else worth counting ---------- */
 (function(){
   "use strict";
@@ -674,10 +868,10 @@ function gtag(){dataLayer.push(arguments);}
     try{ if(typeof gtag === "function") gtag("event", name, params || {}); }catch(err){}
   }
   document.addEventListener('click', function(e){
-    var el = e.target.closest ? e.target.closest('a, .orbit-satellite, .press-item') : null;
+    var el = e.target.closest ? e.target.closest('a, .photo-item, .press-item') : null;
     if(!el) return;
     if(el.closest('#elvisPlaylist')) return;              /* counted as song_play above */
-    if(el.classList && el.classList.contains('orbit-satellite')){
+    if(el.classList && el.classList.contains('photo-item')){
       mapTrack("photo_open", {map_page: "elvis_lobo"});
     } else if(el.classList && el.classList.contains('press-item')){
       mapTrack("photo_open", {map_page: "elvis_lobo", kind: "press_kit"});
