@@ -382,7 +382,7 @@ footer{
   display:flex;justify-content:space-between;align-items:center;font-family:'Space Mono',monospace;font-size:11px;
   letter-spacing:.3em;color:var(--gold);padding:26px 0 40px;
 }
-footer a{text-decoration:none;}
+footer a{text-decoration:none;padding-top:26px;margin-top:-26px;}   /* bigger tap area, same layout */
 
 /* ======================= REVEALS (JS only) ======================= */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms);}
@@ -487,7 +487,7 @@ function gtag(){dataLayer.push(arguments);}
     <p class="kicker rv">The Feni Trail 2 &nbsp;·&nbsp; Sun 29 – Mon 30 Nov 2026</p>
     <h2 class="rv">The pictures.</h2>
     <p class="swipe rv">Swipe &rarr;</p>
-    <div class="gallery rv">
+    <div class="gallery rv" tabindex="0" role="region" aria-label="Photos">
       <figure><picture><source srcset="img/01-cover.webp" type="image/webp"><img src="img/01-cover.jpg" width="720" height="900" loading="lazy" alt="The Feni Trail, Edition II cover, The Feni Trail 2, 29–30 November 2026"></picture><figcaption>The Feni Trail II</figcaption></figure>
       <figure><picture><source srcset="img/02-copper-still.webp" type="image/webp"><img src="img/02-copper-still.jpg" width="720" height="900" loading="lazy" alt="The copper still where Ouro feni begins, The Feni Trail 2, 29–30 November 2026"></picture><figcaption>The copper still</figcaption></figure>
       <figure><picture><source srcset="img/03-lunch-from-the-farm.webp" type="image/webp"><img src="img/03-lunch-from-the-farm.jpg" width="720" height="900" loading="lazy" alt="Lunch from the farm, a table set in the green, The Feni Trail 2, 29–30 November 2026"></picture><figcaption>Lunch from the farm</figcaption></figure>

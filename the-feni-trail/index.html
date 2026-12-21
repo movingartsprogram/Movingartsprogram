@@ -384,6 +384,41 @@ footer.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
 .plan-list h3{font-size:clamp(22px,5vw,30px);padding-top:3px;}
 .plan-list p{font-style:italic;color:var(--gold);margin:4px 0 0;font-size:18px;}
 
+/* ======================= CHAPTER TABS (21 Dec 2026, audit) =======================
+   The plan and the seven chapters show one at a time, like the Grateful Dead and Elvis
+   pages. Only with JavaScript: without it the tabs stay hidden and every chapter shows. */
+.story-nav{display:none;position:relative;z-index:2;max-width:900px;margin:0 auto;padding:4px var(--pad) 0;scroll-margin-top:64px;}
+.js .story-nav{display:block;}
+.story-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto;}
+.story-tabs [role="tab"]{
+  -webkit-appearance:none;appearance:none;margin:0;min-height:44px;padding:0 12px;border-radius:999px;cursor:pointer;
+  font-family:'Space Mono',monospace;font-size:12px;line-height:1;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);background:rgba(8,22,16,.55);border:1px solid var(--gold-line);transition:background .3s,color .3s,border-color .3s;
+}
+.story-tabs [role="tab"]:hover{border-color:var(--gold);}
+.story-tabs [role="tab"][aria-selected="true"]{background:var(--gold);color:var(--forest);border-color:var(--gold);}
+.story-tabs [role="tab"]:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+@media (min-width:560px) and (max-width:959px){.story-tabs{max-width:440px;}}   /* two even rows of four */
+/* before the script runs only the plan shows, so nothing jumps; after, the hidden attribute does it */
+.js:not(.tabs-ready) .chapter.tabbed:not(#plan),.chapter.tabbed[hidden]{display:none !important;}
+.js .chapter.tabbed:not(.night){padding-top:clamp(40px,7vw,64px);}   /* close under the tabs */
+/* a jump to a chapter (#night…) stops with the tabs in view above it, clear of the MAP pill */
+.js .chapter.tabbed{scroll-margin-top:calc(var(--story-nav-h,152px) + 64px);}
+.chapter.tabbed:focus-visible{outline:2px solid var(--gold-line);outline-offset:-8px;}
+/* NEXT: at the end of each chapter, opens the next one */
+.panel-next{
+  display:flex;justify-content:flex-end;align-items:center;gap:10px;width:100%;margin:44px 0 0;padding:14px 0;
+  -webkit-appearance:none;appearance:none;background:none;border:0;border-top:1px solid var(--gold-line);border-radius:0;cursor:pointer;
+  font-family:'Space Mono',monospace;font-size:12px;line-height:1.5;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+}
+.panel-next .arr{display:inline-block;transition:transform .3s var(--ease);}
+.panel-next:hover .arr{transform:translateX(5px);}
+.panel-next:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+/* plan steps that have a chapter: tap the step to open it */
+.plan-list a.to-ch{color:inherit;text-decoration:none;}
+.plan-list a.to-ch::after{content:'\203A';display:inline-block;margin-left:.3em;color:var(--gold);font-weight:400;transition:transform .3s var(--ease);}
+.plan-list a.to-ch:hover::after{transform:translateX(4px);}
+
 /* ======================= THE RIVER ======================= */
 .river-svg{width:100%;height:90px;margin:8px 0 20px;display:block;overflow:visible;}
 .river-svg path{fill:none;stroke-linecap:round;}
@@ -538,7 +573,7 @@ footer{
   display:flex;justify-content:space-between;align-items:center;font-family:'Space Mono',monospace;font-size:12px;
   letter-spacing:.3em;color:var(--gold);padding:26px 0 40px;
 }
-footer a{text-decoration:none;}
+footer a{text-decoration:none;padding:13px 0;margin:-13px 0;}   /* bigger tap area, same layout */
 
 /* ======================= REVEALS (JS only) ======================= */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms);}
@@ -599,7 +634,9 @@ function gtag(){dataLayer.push(arguments);}
 <body>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
-<a class="home-pill" href="/" title="Back to Moving Arts Program">&#8962; MAP</a>
+<nav aria-label="Moving Arts Program"><a class="home-pill" href="/" title="Back to Moving Arts Program">&#8962; MAP</a></nav>
+
+<main>
 
 <!-- 01 — cover -->
 <header class="hero" id="top">
@@ -645,8 +682,25 @@ function gtag(){dataLayer.push(arguments);}
   <a class="scroll-cue" href="#plan">THE PLAN</a>
 </header>
 
+<!-- THE TRAIL, CHAPTER BY CHAPTER (21 Dec 2026, audit): the plan and the seven chapters below show one at
+     a time, like the Grateful Dead and Elvis pages, so the page is about half as long. Same words and photos.
+     Without JavaScript the tabs stay hidden and every chapter shows, one after the other, as before.
+     A link to a chapter (#river, #ouro, #pool, #elvis, #barbecue, #night, #farm) opens its tab. -->
+<div class="story-nav" id="story">
+  <div class="story-tabs" role="tablist" aria-label="The Feni Trail, chapter by chapter">
+    <button type="button" role="tab" id="t-plan" aria-controls="plan" aria-selected="true" tabindex="0">The plan</button>
+    <button type="button" role="tab" id="t-river" aria-controls="river" aria-selected="false" tabindex="-1">The river</button>
+    <button type="button" role="tab" id="t-ouro" aria-controls="ouro" aria-selected="false" tabindex="-1">Ouro</button>
+    <button type="button" role="tab" id="t-pool" aria-controls="pool" aria-selected="false" tabindex="-1">The pool</button>
+    <button type="button" role="tab" id="t-elvis" aria-controls="elvis" aria-selected="false" tabindex="-1">Elvis</button>
+    <button type="button" role="tab" id="t-barbecue" aria-controls="barbecue" aria-selected="false" tabindex="-1">Barbecue</button>
+    <button type="button" role="tab" id="t-night" aria-controls="night" aria-selected="false" tabindex="-1">The night</button>
+    <button type="button" role="tab" id="t-farm" aria-controls="farm" aria-selected="false" tabindex="-1">The farm</button>
+  </div>
+</div>
+
 <!-- 02 — the plan -->
-<section class="chapter plan" id="plan">
+<section class="chapter plan tabbed" id="plan">
   <div class="wrap">
     <p class="chap-no rv">02 / 10</p>
     <p class="kicker rv"><a class="inline" href="https://www.dudhsagarplantation.com" target="_blank" rel="noopener noreferrer">Dudhsagar Plantation</a> &nbsp;·&nbsp; Two days, one night</p>
@@ -655,12 +709,12 @@ function gtag(){dataLayer.push(arguments);}
     <p class="day rv">SATURDAY 6 FEB &nbsp;·&nbsp; DAY 1</p>
     <ol class="plan-list" id="planList">
       <li class="rv"><span class="n">01</span><h3>Lunch on the farm</h3><p>We start together.</p></li>
-      <li class="rv"><span class="n">02</span><h3>Find the river</h3><p>Into the stream, down to the little river.</p></li>
-      <li class="rv"><span class="n">03</span><h3>The spice trail and the copper still</h3><p>Crush a leaf. Watch Ouro being made.</p></li>
-      <li class="rv"><span class="n">04</span><h3>The natural swimming pool</h3><p>Cool, clear, in the middle of the green.</p></li>
-      <li class="rv"><span class="n">05</span><h3>Elvis Lobo, under the open sky</h3><p>Playing just for us.</p></li>
-      <li class="rv"><span class="n">06</span><h3>Barbecue, music and Ouro feni cocktails</h3><p>Once Elvis puts the guitar down.</p></li>
-      <li class="rv"><span class="n">07</span><h3>The scorpion trail and moon spotting</h3><p>Then one look at the moon.</p></li>
+      <li class="rv"><span class="n">02</span><h3><a class="to-ch" href="#river">Find the river</a></h3><p>Into the stream, down to the little river.</p></li>
+      <li class="rv"><span class="n">03</span><h3><a class="to-ch" href="#ouro">The spice trail and the copper still</a></h3><p>Crush a leaf. Watch Ouro being made.</p></li>
+      <li class="rv"><span class="n">04</span><h3><a class="to-ch" href="#pool">The natural swimming pool</a></h3><p>Cool, clear, in the middle of the green.</p></li>
+      <li class="rv"><span class="n">05</span><h3><a class="to-ch" href="#elvis">Elvis Lobo, under the open sky</a></h3><p>Playing just for us.</p></li>
+      <li class="rv"><span class="n">06</span><h3><a class="to-ch" href="#barbecue">Barbecue, music and Ouro feni cocktails</a></h3><p>Once Elvis puts the guitar down.</p></li>
+      <li class="rv"><span class="n">07</span><h3><a class="to-ch" href="#night">The scorpion trail and moon spotting</a></h3><p>Then one look at the moon.</p></li>
     </ol>
     <p class="day rv">SUNDAY 7 FEB &nbsp;·&nbsp; DAY 2</p>
     <ol class="plan-list" id="planList2">
@@ -670,7 +724,7 @@ function gtag(){dataLayer.push(arguments);}
 </section>
 
 <!-- 03 — the river -->
-<section class="chapter">
+<section class="chapter tabbed" id="river">
   <div class="wrap">
     <p class="chap-no rv">03 / 10</p>
     <p class="kicker rv">Saturday &nbsp;·&nbsp; The trail</p>
@@ -686,7 +740,7 @@ function gtag(){dataLayer.push(arguments);}
 </section>
 
 <!-- 04 — where Ouro comes from -->
-<section class="chapter">
+<section class="chapter tabbed" id="ouro">
   <div class="wrap">
     <p class="chap-no rv">04 / 10</p>
     <div class="pair">
@@ -703,7 +757,7 @@ function gtag(){dataLayer.push(arguments);}
 </section>
 
 <!-- 05 — the pool -->
-<section class="chapter">
+<section class="chapter tabbed" id="pool">
   <div class="wrap">
     <p class="chap-no rv">05 / 10</p>
     <div class="wide-photo rv-img"><div class="ph"><picture><source srcset="img/pool.webp" type="image/webp"><img data-parallax="0.08" src="img/pool.jpg" width="967" height="574" loading="lazy" alt="The natural swimming pool at Dudhsagar Plantation farm stay in South Goa, seen from above"></picture></div></div>
@@ -715,7 +769,7 @@ function gtag(){dataLayer.push(arguments);}
 </section>
 
 <!-- 06 — Elvis -->
-<section class="chapter center">
+<section class="chapter center tabbed" id="elvis">
   <div class="fx" data-fx="fireflies" data-count="8" aria-hidden="true"></div>
   <div class="wrap">
     <p class="chap-no rv">06 / 10</p>
@@ -728,7 +782,7 @@ function gtag(){dataLayer.push(arguments);}
 </section>
 
 <!-- 07 — barbecue and Ouro -->
-<section class="chapter">
+<section class="chapter tabbed" id="barbecue">
   <div class="fx embers" data-fx="embers" data-count="14" aria-hidden="true"></div>
   <div class="wrap">
     <p class="chap-no rv">07 / 10</p>
@@ -749,7 +803,7 @@ function gtag(){dataLayer.push(arguments);}
 </section>
 
 <!-- 08 — scorpions and the moon -->
-<section class="chapter night">
+<section class="chapter night tabbed" id="night">
   <div class="night-photo">
     <picture><source srcset="img/night-bg.webp" type="image/webp"><img src="img/night-bg.jpg" width="1000" height="650" decoding="async" fetchpriority="low" alt="Scorpion night walk in Goa: a scorpion glowing in the dark under a thin crescent moon"></picture>
     <div class="moon-wrap" aria-hidden="true"><span class="moon-glow"></span><picture><source srcset="img/moon.webp" type="image/webp"><img src="img/moon.png" width="300" height="224" decoding="async" fetchpriority="low" alt=""></picture></div>
@@ -766,18 +820,18 @@ function gtag(){dataLayer.push(arguments);}
 </section>
 
 <!-- 09 — our story -->
-<section class="chapter">
+<section class="chapter tabbed" id="farm">
   <div class="wrap">
     <p class="chap-no rv">09 / 10</p>
     <div class="story-top">
       <div class="arch rv-img"><div class="ph"><picture><source srcset="img/family.webp" type="image/webp"><img src="img/family.jpg" width="422" height="372" loading="lazy" alt="Ajit and Ashok Malkarnekar of Dudhsagar Plantation"></picture></div></div>
-      <div class="then-now rv" style="--d:200ms" id="thenNow" role="button" tabindex="0" aria-label="Switch between the land in 1984 and today">
+      <div class="then-now rv" style="--d:200ms" id="thenNow" role="button" tabindex="0" aria-label="1984, today: switch between the bare land in 1984 and the farm today">
         <div class="ph">
           <picture><source srcset="img/land1984.webp" type="image/webp"><img class="then" src="img/land1984.jpg" width="422" height="146" loading="lazy" alt="The bare land in 1984"></picture>
           <picture><source srcset="img/pool.webp" type="image/webp"><img class="today" src="img/pool.jpg" width="967" height="574" loading="lazy" alt="The farm today, with its natural pool"></picture>
         </div>
         <div class="bar"></div>
-        <div class="labels"><span class="l-then">1984</span><span class="l-now">TODAY</span></div>
+        <div class="labels"><span class="l-then">1984</span> <span class="l-now">TODAY</span></div>
       </div>
     </div>
     <p class="kicker rv"><a class="inline" href="https://www.dudhsagarplantation.com" target="_blank" rel="noopener noreferrer">Dudhsagar Plantation</a> &nbsp;·&nbsp; Our story</p>
@@ -832,12 +886,98 @@ function gtag(){dataLayer.push(arguments);}
   </div>
 </section>
 
-<footer class="wrap"><span>THE FENI TRAIL</span><a href="/">&#8962; HOME</a></footer>
-
 <!-- floating "I'm interested": shows while reading, hides when either big button or the film is on screen -->
 <a class="float-interest feni-interest" id="feniInterestFloat" data-loc="floating" href="https://wa.me/919849690077?text=Yess%20I%20am%20interested%20in%20the%20next%20one%2C%20please%20let%20me%20know%20when%20is%20the%20next%20one%20happening." target="_blank" rel="noopener noreferrer" tabindex="-1">Yess, I'm interested <span aria-hidden="true">&rarr;</span></a>
+</main>
+
+<footer class="wrap"><span>THE FENI TRAIL</span><a href="/">&#8962; HOME</a></footer>
+
 
 <script>
+/* ---- the trail, chapter by chapter (tabs, as on the Grateful Dead and Elvis pages) ----
+   One chapter shows at a time and each ends with a NEXT button. A link to a chapter (#river,
+   #night…, also from other pages) opens its tab. Without JavaScript every chapter shows. */
+(function(){
+  "use strict";
+  var nav = document.getElementById('story');
+  var tabs = nav ? Array.prototype.slice.call(nav.querySelectorAll('[role="tab"]')) : [];
+  var panels = tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
+  if(!tabs.length || panels.indexOf(null) > -1) return;
+  panels.forEach(function(p, i){
+    p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); p.tabIndex = 0;
+    p.hidden = i !== 0;
+  });
+  document.documentElement.classList.add('tabs-ready');
+  /* the tab rows' height, for the chapters' scroll-margin (CSS) */
+  function navH(){ document.documentElement.style.setProperty('--story-nav-h', nav.offsetHeight + 'px'); }
+  navH(); window.addEventListener('resize', navH);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(navH);
+  function name(t){ return t.textContent.replace(/\s+/g, ' ').trim(); }
+  function show(i, focus, track){
+    tabs.forEach(function(t, k){
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+    });
+    if(focus) tabs[i].focus({preventScroll: true});
+    if(track && typeof gtag === 'function') gtag('event', 'feni_chapter_tab', {tab: name(tabs[i])});
+    try{ window.dispatchEvent(new Event('scroll')); }catch(e){}   /* redraw the plan's trail line and the photo drift */
+  }
+  /* bring the tabs (and the start of the chapter under them) into view, below the MAP pill */
+  function toTabs(always){
+    var top = nav.getBoundingClientRect().top;
+    if(always || top < 0) window.scrollBy(0, top - 64);
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ show(i, false, true); });
+    t.addEventListener('keydown', function(e){
+      var k = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+      if(k === null) return;
+      e.preventDefault(); show((k + tabs.length) % tabs.length, true, true);
+    });
+    if(i < tabs.length - 1){
+      var nx = document.createElement('button'), ar = document.createElement('span');
+      nx.type = 'button'; nx.className = 'panel-next';
+      nx.appendChild(document.createTextNode('Next: ' + name(tabs[i + 1]) + ' '));
+      ar.className = 'arr'; ar.setAttribute('aria-hidden', 'true'); ar.textContent = '\u2192';
+      nx.appendChild(ar);
+      nx.addEventListener('click', function(){ show(i + 1, true, true); toTabs(false); });
+      (panels[i].querySelector('.wrap') || panels[i]).appendChild(nx);
+    }
+  });
+  /* links to a chapter: the plan steps, the "THE PLAN" cue, and #river etc. from other pages */
+  function find(id){
+    var el = id && document.getElementById(id), p = el && el.closest ? el.closest('.tabbed') : null;
+    var i = p ? panels.indexOf(p) : -1;
+    return i < 0 ? null : {i: i, el: el};
+  }
+  function go(id){
+    var f = find(id); if(!f) return false;
+    if(panels[f.i].hidden) show(f.i, false, true);
+    if(f.el === panels[f.i]) toTabs(true);
+    else window.scrollBy(0, f.el.getBoundingClientRect().top - 60);
+    return true;
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null; if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(find(id)){ e.preventDefault(); go(id); try{ history.pushState(null, '', '#' + id); }catch(err){} }
+  });
+  function fromHash(){ try{ return decodeURIComponent(location.hash.slice(1)); }catch(err){ return ''; } }
+  window.addEventListener('hashchange', function(){ go(fromHash()); });
+  /* opened with #night etc.: open that chapter, then place it once now and once more after
+     loading, because the browser keeps adjusting the spot while the page loads (no smooth scroll) */
+  function land(){
+    var f = find(fromHash()); if(!f) return;
+    if(panels[f.i].hidden) show(f.i, false, false);
+    var root = document.documentElement, target = f.el === panels[f.i] ? nav : f.el;
+    navH(); root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, target.getBoundingClientRect().top + window.pageYOffset - 64);
+    root.style.scrollBehavior = '';
+  }
+  if(find(fromHash())){ land(); window.addEventListener('load', function(){ setTimeout(land, 0); }); }
+})();
+
 (function(){
   "use strict";
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -635,10 +635,29 @@ var FREE_ON = (function(){
   return d <= FREE_GIG.until;
 })();
 </script>
+<script>
+/* POSTER HEAD START (audit, 21 Dec 2026). Downloads this gig's poster while the Sheet is
+   still answering, so it can show the moment the gig details arrive. It only fills the
+   browser's cache: the page still shows a poster only with the Sheet's version number.
+   Nothing here touches booking, payment or tickets. Skipped for ticket links (?t=) and
+   free-gig mode. UPDATE v AND until WITH EACH NEW GIG (same numbers as SLOW below);
+   if forgotten, it stops by itself after `until`, and a wrong v only wastes one download. */
+(function(){
+  var v = 29, until = "2027-01-16";
+  if(window.FREE_ON || /[?&]t=[A-Za-z0-9]+/.test(location.search)) return;
+  var d; try{ d = new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Kolkata"}); }
+  catch(e){ d = new Date(Date.now() + 19800000).toISOString().slice(0, 10); }
+  if(d > until) return;
+  var l = document.createElement("link");
+  l.rel = "preload"; l.as = "image"; l.href = "current-event-poster.jpg?v=" + v;
+  l.setAttribute("fetchpriority", "high");
+  document.head.appendChild(l);
+})();
+</script>
 </head>
 <body>
 
-<div class="winamp">
+<div class="winamp" role="main">
   <div class="wa-main">
 
     <div class="wa-titlebar">

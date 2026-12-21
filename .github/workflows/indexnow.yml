@@ -37,13 +37,36 @@ jobs:
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
         run: |
+          # One commit's Pages deploy: "completed success" if any of its deploys succeeded.
+          state() {
+            gh api "repos/$REPO/actions/runs?head_sha=$1" \
+              --jq '[.workflow_runs[] | select(.name=="pages build and deployment")]
+                    | if length == 0 then ""
+                      elif any(.[]; .conclusion == "success") then "completed success"
+                      else (.[0] | "\(.status) \(.conclusion)") end'
+          }
           for i in $(seq 1 40); do                      # up to ~10 minutes
-            run=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=${{ github.sha }}" \
-                  --jq '[.workflow_runs[] | select(.name=="pages build and deployment")][0] | "\(.status) \(.conclusion)"')
-            echo "Pages deploy: ${run:-not started yet}"
+            run=$(state "$SHA")
+            echo "Pages deploy of this commit: ${run:-not started yet}"
             case "$run" in
               "completed success") echo "Site is live."; exit 0 ;;
+              "completed cancelled")
+                # Normal after a merge (21 Dec 2026): the Site refresh workflow publishes its own commit a
+                # few seconds later, so GitHub Pages cancels this deploy and publishes that newer commit,
+                # which includes this one. Wait for the newest deploy instead of failing (no more false
+                # "Run failed" emails).
+                newer=$(gh api "repos/$REPO/actions/runs?per_page=50" \
+                        --jq '[.workflow_runs[] | select(.name=="pages build and deployment")][0].head_sha')
+                nrun=$(state "$newer")
+                echo "Newest deploy (${newer:0:7}): ${nrun:-not started yet}"
+                case "$nrun" in
+                  "completed success") echo "Site is live (in the newer deploy)."; exit 0 ;;
+                  "completed cancelled"|"") ;;
+                  completed*) echo "::error::Newest Pages deploy did not succeed ($nrun); not pinging."; exit 1 ;;
+                esac ;;
               completed*) echo "::error::Pages deploy did not succeed ($run); not pinging."; exit 1 ;;
             esac
             sleep 15
