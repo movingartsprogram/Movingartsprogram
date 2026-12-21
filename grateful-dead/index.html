@@ -296,6 +296,17 @@ section{padding-top:22px;}
 .btn.pink{color:#fff;background:linear-gradient(180deg,#ff7fd0 0%,var(--mag) 50%,#c4147f 100%);}
 .btn.ghost{background:transparent;color:var(--phos);border-color:var(--phos-line);box-shadow:none;}
 .btn-row{display:grid;grid-template-columns:1fr;gap:0 10px;}
+/* phones: the poster sits small beside the facts, so the next edition fits on one screen */
+@media (max-width:619px){
+  .next{grid-template-columns:100px minmax(0,1fr);gap:10px 12px;align-items:start;}
+  .next > div{display:contents;}
+  .next .poster-btn{grid-column:1;grid-row:1;max-width:none;margin:0;}
+  .next .facts{grid-column:2;grid-row:1;align-self:center;margin:0;}
+  .next .facts li span:first-child{white-space:nowrap;}
+  .next > div > p,.next .btn-row{grid-column:1 / -1;}
+  .next > div > p{margin:0;}
+  .next .btn-row .btn:first-child{margin-top:0;}
+}
 
 /* TIMELINE */
 .editions{display:grid;gap:10px;}
@@ -311,7 +322,7 @@ section{padding-top:22px;}
 .prow .tile picture{display:block;height:100%;}
 .prow .tile img{height:100%;width:auto;}
 .prow-h{margin:16px 0 6px;color:var(--vu);}
-.prow-hint{margin:0;font-size:15px;color:#bfe3bf;}
+.prow-hint{margin:0 0 6px;font-size:15px;color:#bfe3bf;}
 @media (min-width:700px){.prow .tile{height:320px;}}
 .tile{display:block;padding:0;border:1px solid var(--phos-line);border-radius:var(--r-sm);background:#000;overflow:hidden;cursor:zoom-in;
   position:relative;width:100%;text-align:left;font:inherit;color:inherit;}
@@ -325,7 +336,15 @@ section{padding-top:22px;}
 .tabs button{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.4;color:var(--phos);background:rgba(124,252,0,.05);
   border:1px solid var(--phos-line);border-radius:var(--r-pill);padding:9px 12px;cursor:pointer;}
 .tabs button[aria-selected="true"]{color:#0a1f0a;background:var(--phos);box-shadow:0 0 12px rgba(124,252,0,.45);}
-.reel[hidden]{display:none;}
+.reel[hidden],.poster-panel[hidden],.gal-note[hidden]{display:none;}
+/* STORY CHAPTERS (21 Dec 2026, like the Elvis page): one chapter at a time, a NEXT link at the end of each */
+.panel[hidden]{display:none;}
+.panel:focus-visible{outline:2px solid rgba(124,252,0,.5);outline-offset:4px;border-radius:8px;}
+.panel > h3:first-child{margin-top:4px;}
+.panel-next{all:unset;display:block;width:fit-content;margin:8px 0 0 auto;padding:8px 2px;cursor:pointer;
+  font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.5;color:var(--vu);}
+.panel-next:hover{text-decoration:underline;}
+.panel-next:focus-visible{outline:2px solid var(--vu);outline-offset:2px;border-radius:4px;}
 /* the projector: one big photo, its own glow behind it */
 .stage{position:relative;aspect-ratio:3/2;max-height:72vh;width:100%;border-radius:var(--r-sm);overflow:hidden;background:#000;
   border:1px solid var(--phos-line);box-shadow:0 0 0 1px rgba(255,47,176,.15),0 10px 40px rgba(0,0,0,.6);touch-action:pan-y;}
@@ -371,15 +390,16 @@ section{padding-top:22px;}
 .video button:focus-visible .play{outline:3px solid var(--vu);outline-offset:4px;}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 
-/* BAND */
-.band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
-.band .tile img{aspect-ratio:1/1;object-fit:cover;filter:grayscale(.15) contrast(1.05);}
-.band .tile:first-child{grid-column:1/-1;}
-.band .tile:first-child img{aspect-ratio:3/2;}
-@media (max-width:619px){.band .tile:last-child{grid-column:1/-1;}.band .tile:last-child img{aspect-ratio:3/2;}}
+/* BAND and TRIVIA: side-swipe rows like the posters (21 Dec 2026, owner: the page was too long) */
+.band,.trivia{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:var(--mag) transparent;-webkit-overflow-scrolling:touch;}
+.band .tile{flex:0 0 auto;width:auto;height:180px;scroll-snap-align:start;}
+.band .tile picture{display:block;height:100%;}
+.band .tile img{height:100%;width:auto;filter:grayscale(.15) contrast(1.05);}
+@media (min-width:700px){.band .tile{height:240px;}}
 
 /* TRIVIA */
-.trivia{display:grid;gap:10px;counter-reset:t;}
+.trivia{gap:10px;counter-reset:t;}
+.trivia .card{flex:0 0 min(300px,84%);scroll-snap-align:start;}
 .card{border:1px solid var(--phos-line);border-radius:var(--r-sm);padding:12px 12px 4px 52px;position:relative;background:rgba(0,0,0,.25);}
 .card::before{counter-increment:t;content:counter(t);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;
   display:grid;place-items:center;font-family:'Press Start 2P',monospace;font-size:10px;color:#fff;
@@ -440,6 +460,7 @@ details p{margin:0 0 10px;}
 .reply-box{margin-top:8px;}
 .reply-box .wall-form{padding:10px;}
 .wall-more{margin-top:10px;}
+.wall-more[hidden]{display:none;}   /* .btn is display:block, which kept the button showing when there were no older posts */
 .wall-closed{border:1px dashed var(--phos-line);border-radius:var(--r-sm);padding:10px 12px;}
 @media (min-width:620px){.gb{grid-template-columns:300px 1fr;}}
 
@@ -462,10 +483,6 @@ details p{margin:0 0 10px;}
   .next{grid-template-columns:260px 1fr;}
   .editions{grid-template-columns:repeat(3,minmax(0,1fr));}
   .posters{grid-template-columns:repeat(4,minmax(0,1fr));}
-  .band{grid-template-columns:repeat(3,minmax(0,1fr));}
-  .band .tile:first-child{grid-column:span 2;grid-row:span 2;}
-  .band .tile:first-child img{aspect-ratio:auto;height:100%;}
-  .trivia{grid-template-columns:repeat(2,minmax(0,1fr));}
   .btn-row{grid-template-columns:1fr 1fr;}
   .hero-over{padding:90px 24px 20px;}
 }
@@ -514,36 +531,10 @@ details p{margin:0 0 10px;}
     </div>
 
     <nav class="jump" aria-label="On this page">
-      <a href="#story">The story</a><a href="#next">3rd edition</a><a href="#gurubar">Guru Bar</a><a href="#editions">Editions</a><a href="#posters">Posters</a><a href="#gallery">Photos</a><a href="#watch">Watch</a><a href="#band">The Dead</a><a href="#trivia">Trivia</a><a href="#wall" class="wall-chip">&#127801; Deadhead Wall</a><a href="#faq">FAQ</a>
+      <a href="#next">3rd edition</a><a href="#watch">Watch</a><a href="#story">The story</a><a href="#gurubar">Guru Bar</a><a href="#editions">Editions</a><a href="#gallery">Photos</a><a href="#posters">Posters</a><a href="#band">The Dead</a><a href="#trivia">Trivia</a><a href="#wall" class="wall-chip">&#127801; Deadhead Wall</a><a href="#faq">FAQ</a>
     </nav>
 
     <div class="tie" role="presentation"></div>
-
-    <section id="story">
-      <h2><span class="sk" aria-hidden="true">&#9889;</span> THE FIRST AND ONLY IN INDIA</h2>
-      <p class="lead">The Grateful Dead have a tribe on every continent. India had Deadheads too, scattered, swapping tapes and links, with nowhere to gather. No festival, no night of their own.</p>
-      <p>On <strong>20 April 2025</strong>, <strong>Moving Arts Program (MAP)</strong> and <strong>Guru Bar's Musica Live</strong> changed that with the <strong>first Grateful Dead Tribute Festival in India</strong>. It is still the <strong>only one</strong>: no other stage in the country gives a whole night to the Dead, every year.</p>
-
-      <h3>We gather for the jam</h3>
-      <p>The Grateful Dead never played a song the same way twice. A three-minute tune could open up into twenty minutes of exploring, the band listening to each other and to the room, following the music wherever it wanted to go. That is the spirit we celebrate: <strong>jamming as a conversation</strong>, improvisation over perfection, and a crowd that is part of the band.</p>
-      <p>So this is not a museum tribute or a cover-band night. Musicians from Pune, Delhi and Goa come to stretch out, trade solos, sit in with each other and take the songs somewhere new. <em>Space &amp; Co.</em> drift into cosmic grooves, <em>Dirty Class</em> bring the boogie, Goa's own <em>Elvis Lobo</em> joins the open jam, and the floor dances from the first note to the last.</p>
-      <p>On <strong>14 February 2026</strong> the <strong>2nd Annual Grateful Dead Tribute Festival</strong> came back as a Valentine's night for Deadheads, under the banner <em>"Our love will not fade away."</em> Now it is a ritual: every year, Goa's Deadheads, travellers and first-timers meet to keep the music playing.</p>
-
-      <h3>Why it matters</h3>
-      <p>MAP is a pro-bono live music platform: artists get paid, MAP keeps nothing. The Dead built their legend by letting fans tape and share every show for free. A festival made for the love of the music feels like the right way to honour them.</p>
-    </section>
-
-    <section id="gurubar">
-      <h2><span class="sk" aria-hidden="true">&#127796;</span> HOME: GURU BAR, ANJUNA</h2>
-      <div class="gb">
-        <button type="button" class="tile" data-lb="2025" data-full="img/2025-31" data-cap="Guru Bar from above · 1st edition, 20 Apr 2025"><picture><source type="image/webp" srcset="img/2025-31-t.webp"><img src="img/2025-31-t.jpg" width="520" height="347" loading="lazy" decoding="async" alt="Guru Bar, Anjuna, seen from above during the Grateful Dead Tribute Festival"></picture></button>
-        <div>
-          <p><strong>Guru Bar</strong> on North Anjuna Beach is one of Goa's most loved music bars, and through its <strong>Musica Live</strong> programme it has stood behind independent live music for years. It is the festival's home and partner from day one.</p>
-          <p>For the Dead, Guru Bar turns psychedelic: a hand-painted hippie van on stage, neon palm trees, a giant sunburst, tie-dye everywhere, the sea a few steps away and Ouro feni at the bar. Anjuna, where Goa's hippie trail began in the 1960s, is exactly where a Grateful Dead night belongs.</p>
-          <p class="addr">&#128205; Guru Bar, H.no. 721, St Anthony Prais Waddo, North Anjuna Beach, Anjuna, Goa 403509 &middot; <a href="https://www.gurubargoa.in/" target="_blank" rel="noopener noreferrer" onclick="mapTrack('dead_gurubar_click')">gurubargoa.in</a></p>
-        </div>
-      </div>
-    </section>
 
     <section id="next">
       <h2><span class="sk" aria-hidden="true">&#127801;</span> NEXT: THE 3RD EDITION, 2027</h2>
@@ -566,49 +557,65 @@ details p{margin:0 0 10px;}
       </div>
     </section>
 
-
-    <div class="tie" role="presentation"></div>
-
-    <section id="editions">
-      <h2>THE EDITIONS</h2>
-      <div class="editions">
-        <div class="ed"><div class="no">1ST EDITION</div><div class="date">Sun 20 April 2025</div><p>Guru Bar, Anjuna. 4.20 PM. Space &amp; Co. (Pune), Elvis Lobo and Dirty Class (Delhi). The first Grateful Dead tribute festival in India. <a href="#gallery" data-year="2025">See the photos</a>.</p></div>
-        <div class="ed"><div class="no">2ND EDITION</div><div class="date">Sat 14 Feb 2026</div><p>Guru Bar, Anjuna. 5 PM onwards. Dirty Class (Delhi) and Space &amp; Co. (Pune). <a href="#gallery" data-year="2026">See the photos</a>.</p></div>
-        <div class="ed up"><div class="no">3RD EDITION &middot; NEXT</div><div class="date">2027</div><p>Guru Bar, Anjuna. Dates to be announced soon. <a href="#next">Get told first</a>.</p></div>
+    <section id="watch">
+      <h2><span class="sk" aria-hidden="true">&#127916;</span> WATCH</h2>
+      <div class="video" id="video">
+        <button type="button" aria-label="Play the Grateful Dead Tribute Festival video">
+          <img src="https://i.ytimg.com/vi/o2dRvRXOrGo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+          <span class="play" aria-hidden="true"></span>
+        </button>
       </div>
     </section>
 
-    <section id="posters">
-      <h2><span class="sk" aria-hidden="true">&#128128;</span> POSTERS &amp; PROMOTIONS</h2>
-      <p class="prow-hint">Swipe sideways &rarr; tap any poster to open it</p>
-      <h3 class="prow-h">1st edition &middot; 20 April 2025</h3>
-      <div class="prow">
-        <button type="button" class="tile" data-lb="posters" data-full="img/poster-2025" data-cap="2025 · the 1st festival art"><picture><source type="image/webp" srcset="img/poster-2025-t.webp"><img src="img/poster-2025-t.jpg" width="540" height="540" loading="lazy" decoding="async" alt="Skull crowned with red roses: Grateful Dead Tribute Festival art, 2025"></picture><span class="cap">2025 · the 1st festival art</span></button>
-        <button type="button" class="tile" data-lb="posters" data-full="img/poster-2025-bus-full" data-cap="2025 · the 1st edition poster: the bus"><picture><source type="image/webp" srcset="img/poster-2025-bus-full-t.webp"><img src="img/poster-2025-bus-full-t.jpg" width="341" height="560" loading="lazy" decoding="async" alt="Comic-style poster of the 1st Grateful Dead Tribute Festival, 20 April 2025, 4.20 PM: a flower-painted hippie van full of cartoon Deadheads, with Space &amp; Co., Elvis Lobo and Dirty Class, Guru Bar, Goa"></picture><span class="cap">2025 · the bus poster</span></button>
-        <button type="button" class="tile" data-lb="posters" data-full="img/poster-2025-grateful-night" data-cap="2025 · &quot;A Grateful Night&quot;, 4/20 at 4.20 PM"><picture><source type="image/webp" srcset="img/poster-2025-grateful-night-t.webp"><img src="img/poster-2025-grateful-night-t.jpg" width="406" height="560" loading="lazy" decoding="async" alt="Poster: A Grateful Night, the Grateful Dead tribute concert at Guru Bar Goa, Sunday 20 April 2025, 4.20 PM, with Elvis Lobo, Space and Co. and Dirty Class"></picture><span class="cap">2025 · &quot;A Grateful Night&quot;</span></button>
+    <div class="tie" role="presentation"></div>
+
+    <section id="story">
+      <h2><span class="sk" aria-hidden="true">&#9889;</span> THE FIRST AND ONLY IN INDIA</h2>
+      <div class="tabs" role="tablist" aria-label="The festival story, in chapters">
+        <button type="button" role="tab" id="ch-story" aria-controls="p-story" aria-selected="true" tabindex="0">THE STORY</button>
+        <button type="button" role="tab" id="ch-jam" aria-controls="p-jam" aria-selected="false" tabindex="-1">THE JAM</button>
+        <button type="button" role="tab" id="ch-gurubar" aria-controls="gurubar" aria-selected="false" tabindex="-1">GURU BAR</button>
+        <button type="button" role="tab" id="ch-editions" aria-controls="editions" aria-selected="false" tabindex="-1">EDITIONS</button>
       </div>
-      <h3 class="prow-h">2nd edition &middot; 14 February 2026</h3>
-      <div class="prow">
-        <button type="button" class="tile" data-lb="posters" data-full="img/poster-2026" data-cap="2026 · &quot;Our love will not fade away&quot;"><picture><source type="image/webp" srcset="img/poster-2026-t.webp"><img src="img/poster-2026-t.jpg" width="304" height="540" loading="lazy" decoding="async" alt="Poster: 2nd Annual Grateful Dead Tribute Festival, 14 Feb, Guru Bar, with Dirty Class"></picture><span class="cap">2026 · &quot;Our love will not fade away&quot;</span></button>
-        <button type="button" class="tile" data-lb="posters" data-full="img/poster-2026-bears" data-cap="2026 · 14 February, the 2nd Annual"><picture><source type="image/webp" srcset="img/poster-2026-bears-t.webp"><img src="img/poster-2026-bears-t.jpg" width="390" height="560" loading="lazy" decoding="async" alt="Poster: 14 February, 2nd Annual Grateful Dead tribute at Guru Bar, with dancing bears and a rose"></picture><span class="cap">2026 · the 2nd Annual</span></button>
-        <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-venue" data-cap="2026 · the venue announcement: Guru Bar"><picture><source type="image/webp" srcset="img/promo-2026-venue-t.webp"><img src="img/promo-2026-venue-t.jpg" width="445" height="560" loading="lazy" decoding="async" alt="Venue announcement: Guru Bar, jamming since 1967, Grateful Dead tribute on 14 Feb by Space &amp; Co. (Pune) and Dirty Class (Delhi), Musica Live x MAP"></picture><span class="cap">2026 · venue announcement</span></button>
-        <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-skeletons" data-cap="2026 · &quot;Skeletons from the Closet&quot; promo"><picture><source type="image/webp" srcset="img/promo-2026-skeletons-t.webp"><img src="img/promo-2026-skeletons-t.jpg" width="447" height="560" loading="lazy" decoding="async" alt="Promo for the 14 Feb Grateful Dead tribute at Guru Bar with the Skeletons from the Closet album art, Space &amp; Co. and Dirty Class"></picture><span class="cap">2026 · skeletons promo</span></button>
-        <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-first-in-india" data-cap="2026 · &quot;The first-ever in India&quot;"><picture><source type="image/webp" srcset="img/promo-2026-first-in-india-t.webp"><img src="img/promo-2026-first-in-india-t.jpg" width="304" height="540" loading="lazy" decoding="async" alt="Promo: a Google answer saying the first-ever Grateful Dead tribute festival in India took place on 20 April 2025 at Guru Bar, Anjuna, Goa"></picture><span class="cap">2026 · &quot;The first-ever in India&quot;</span></button>
-        <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-thank-you" data-cap="2026 · &quot;Thank you Deadheads&quot;, the morning after"><picture><source type="image/webp" srcset="img/promo-2026-thank-you-t.webp"><img src="img/promo-2026-thank-you-t.jpg" width="370" height="560" loading="lazy" decoding="async" alt="Thank You Deadheads card from Musica Live, MAP and Guru Bar after the Valentine&#39;s night Grateful Dead tribute with Elvis Lobo, Space and Co. and Dirty Class"></picture><span class="cap">2026 · &quot;Thank you Deadheads&quot;</span></button>
+      <div class="panel" role="tabpanel" id="p-story" aria-labelledby="ch-story" tabindex="0">
+        <p class="lead">The Grateful Dead have a tribe on every continent. India had Deadheads too, scattered, swapping tapes and links, with nowhere to gather. No festival, no night of their own.</p>
+        <p>On <strong>20 April 2025</strong>, <strong>Moving Arts Program (MAP)</strong> and <strong>Guru Bar's Musica Live</strong> changed that with the <strong>first Grateful Dead Tribute Festival in India</strong>. It is still the <strong>only one</strong>: no other stage in the country gives a whole night to the Dead, every year.</p>
       </div>
-      <h3 class="prow-h">Deadhead art</h3>
-      <div class="prow">
-        <button type="button" class="tile" data-lb="posters" data-full="img/art-steal-your-face-mural" data-cap="Steal Your Face mural with dancing bears and a rose"><picture><source type="image/webp" srcset="img/art-steal-your-face-mural-t.webp"><img src="img/art-steal-your-face-mural-t.jpg" width="791" height="560" loading="lazy" decoding="async" alt="Hand-painted Steal Your Face mural with a rose, dancing bears, terrapins and a skeleton, paints on the table"></picture><span class="cap">Steal Your Face mural</span></button>
-        <button type="button" class="tile" data-lb="posters" data-full="img/art-steal-your-face-mushroom" data-cap="Steal Your Face, painted with a mushroom"><picture><source type="image/webp" srcset="img/art-steal-your-face-mushroom-t.webp"><img src="img/art-steal-your-face-mushroom-t.jpg" width="755" height="560" loading="lazy" decoding="async" alt="Hand-painted Steal Your Face skull with a red mushroom, ringed in rainbow stripes"></picture><span class="cap">Steal Your Face, mushroom</span></button>
-        <button type="button" class="tile" data-lb="posters" data-full="img/art-bike" data-cap="A Deadhead&#39;s ride: Steal Your Face on the tank, at sunset by a Goa church"><picture><source type="image/webp" srcset="img/art-bike-t.webp"><img src="img/art-bike-t.jpg" width="448" height="560" loading="lazy" decoding="async" alt="Motorbike with a Steal Your Face and lightning bolt painted on the tank, at sunset in front of a white Goa church"></picture><span class="cap">A Deadhead&#39;s ride</span></button>
+      <div class="panel" role="tabpanel" id="p-jam" aria-labelledby="ch-jam" tabindex="0" hidden>
+        <h3>We gather for the jam</h3>
+        <p>The Grateful Dead never played a song the same way twice. A three-minute tune could open up into twenty minutes of exploring, the band listening to each other and to the room, following the music wherever it wanted to go. That is the spirit we celebrate: <strong>jamming as a conversation</strong>, improvisation over perfection, and a crowd that is part of the band.</p>
+        <p>So this is not a museum tribute or a cover-band night. Musicians from Pune, Delhi and Goa come to stretch out, trade solos, sit in with each other and take the songs somewhere new. <em>Space &amp; Co.</em> drift into cosmic grooves, <em>Dirty Class</em> bring the boogie, Goa's own <em>Elvis Lobo</em> joins the open jam, and the floor dances from the first note to the last.</p>
+        <p>On <strong>14 February 2026</strong> the <strong>2nd Annual Grateful Dead Tribute Festival</strong> came back as a Valentine's night for Deadheads, under the banner <em>"Our love will not fade away."</em> Now it is a ritual: every year, Goa's Deadheads, travellers and first-timers meet to keep the music playing.</p>
+        <h3>Why it matters</h3>
+        <p>MAP is a pro-bono live music platform: artists get paid, MAP keeps nothing. The Dead built their legend by letting fans tape and share every show for free. A festival made for the love of the music feels like the right way to honour them.</p>
+      </div>
+      <div class="panel" role="tabpanel" id="gurubar" aria-labelledby="ch-gurubar" tabindex="0" hidden>
+        <h3>Home: Guru Bar, Anjuna</h3>
+        <div class="gb">
+          <button type="button" class="tile" data-lb="2025" data-full="img/2025-31" data-cap="Guru Bar from above · 1st edition, 20 Apr 2025"><picture><source type="image/webp" srcset="img/2025-31-t.webp"><img src="img/2025-31-t.jpg" width="520" height="347" loading="lazy" decoding="async" alt="Guru Bar, Anjuna, seen from above during the Grateful Dead Tribute Festival"></picture></button>
+          <div>
+            <p><strong>Guru Bar</strong> on North Anjuna Beach is one of Goa's most loved music bars, and through its <strong>Musica Live</strong> programme it has stood behind independent live music for years. It is the festival's home and partner from day one.</p>
+            <p>For the Dead, Guru Bar turns psychedelic: a hand-painted hippie van on stage, neon palm trees, a giant sunburst, tie-dye everywhere, the sea a few steps away and Ouro feni at the bar. Anjuna, where Goa's hippie trail began in the 1960s, is exactly where a Grateful Dead night belongs.</p>
+            <p class="addr">&#128205; Guru Bar, H.no. 721, St Anthony Prais Waddo, North Anjuna Beach, Anjuna, Goa 403509 &middot; <a href="https://www.gurubargoa.in/" target="_blank" rel="noopener noreferrer" onclick="mapTrack('dead_gurubar_click')">gurubargoa.in</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="editions" aria-labelledby="ch-editions" tabindex="0" hidden>
+        <h3>The editions</h3>
+        <div class="editions">
+          <div class="ed"><div class="no">1ST EDITION</div><div class="date">Sun 20 April 2025</div><p>Guru Bar, Anjuna. 4.20 PM. Space &amp; Co. (Pune), Elvis Lobo and Dirty Class (Delhi). The first Grateful Dead tribute festival in India. <a href="#gallery" data-year="2025">See the photos</a>.</p></div>
+          <div class="ed"><div class="no">2ND EDITION</div><div class="date">Sat 14 Feb 2026</div><p>Guru Bar, Anjuna. 5 PM onwards. Dirty Class (Delhi) and Space &amp; Co. (Pune). <a href="#gallery" data-year="2026">See the photos</a>.</p></div>
+          <div class="ed up"><div class="no">3RD EDITION &middot; NEXT</div><div class="date">2027</div><p>Guru Bar, Anjuna. Dates to be announced soon. <a href="#next">Get told first</a>.</p></div>
+        </div>
       </div>
     </section>
 
     <section id="gallery">
-      <h2><span class="sk" aria-hidden="true">&#128248;</span> PHOTO GALLERY</h2>
-      <div class="tabs" role="tablist" aria-label="Choose an edition">
+      <h2><span class="sk" aria-hidden="true">&#128248;</span> PHOTOS &amp; POSTERS</h2>
+      <div class="tabs" role="tablist" aria-label="Choose photos or posters">
         <button type="button" role="tab" id="tab-2026" aria-controls="g-2026" aria-selected="true">2026 &middot; 2ND</button>
         <button type="button" role="tab" id="tab-2025" aria-controls="g-2025" aria-selected="false">2025 &middot; 1ST</button>
+        <button type="button" role="tab" id="tab-posters" aria-controls="posters" aria-selected="false">POSTERS</button>
       </div>
       <div class="reel" id="g-2026" role="tabpanel" aria-labelledby="tab-2026"><div class="film"><div class="strip">
         <button type="button" class="tile" data-lb="2026" data-full="img/2026-48" data-cap="A packed floor in front of the stage · 2nd edition, 14 Feb 2026"><picture><source type="image/webp" srcset="img/2026-48-t.webp"><img src="img/2026-48-t.jpg" width="520" height="347" loading="lazy" decoding="async" alt="A packed floor in front of the stage, 2nd Grateful Dead Tribute Festival 2026, Guru Bar, Goa"></picture></button>
@@ -656,17 +663,31 @@ details p{margin:0 0 10px;}
         <button type="button" class="tile" data-lb="2025" data-full="img/2025-32" data-cap="Guitar against the stacks · 1st edition, 20 Apr 2025"><picture><source type="image/webp" srcset="img/2025-32-t.webp"><img src="img/2025-32-t.jpg" width="347" height="520" loading="lazy" decoding="async" alt="Guitar against the stacks, Grateful Dead Tribute Festival 2025, Guru Bar, Goa"></picture></button>
         <button type="button" class="tile" data-lb="2025" data-full="img/2025-38" data-cap="Guitar solo · 1st edition, 20 Apr 2025"><picture><source type="image/webp" srcset="img/2025-38-t.webp"><img src="img/2025-38-t.jpg" width="347" height="520" loading="lazy" decoding="async" alt="Guitar solo, Grateful Dead Tribute Festival 2025, Guru Bar, Goa"></picture></button>
       </div></div></div>
-      <p class="gal-note">Photos: Guru Bar, Goa. Swipe or tap the arrows; tap the big photo to see it full screen.</p>
-    </section>
-
-    <section id="watch">
-      <h2><span class="sk" aria-hidden="true">&#127916;</span> WATCH</h2>
-      <div class="video" id="video">
-        <button type="button" aria-label="Play the Grateful Dead Tribute Festival video">
-          <img src="https://i.ytimg.com/vi/o2dRvRXOrGo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-          <span class="play" aria-hidden="true"></span>
-        </button>
+      <div class="poster-panel" role="tabpanel" id="posters" aria-labelledby="tab-posters" hidden>
+        <p class="prow-hint">Swipe sideways &rarr; tap any poster to open it</p>
+        <h3 class="prow-h">1st edition &middot; 20 April 2025</h3>
+        <div class="prow">
+          <button type="button" class="tile" data-lb="posters" data-full="img/poster-2025" data-cap="2025 · the 1st festival art"><picture><source type="image/webp" srcset="img/poster-2025-t.webp"><img src="img/poster-2025-t.jpg" width="540" height="540" loading="lazy" decoding="async" alt="Skull crowned with red roses: Grateful Dead Tribute Festival art, 2025"></picture><span class="cap">2025 · the 1st festival art</span></button>
+          <button type="button" class="tile" data-lb="posters" data-full="img/poster-2025-bus-full" data-cap="2025 · the 1st edition poster: the bus"><picture><source type="image/webp" srcset="img/poster-2025-bus-full-t.webp"><img src="img/poster-2025-bus-full-t.jpg" width="341" height="560" loading="lazy" decoding="async" alt="Comic-style poster of the 1st Grateful Dead Tribute Festival, 20 April 2025, 4.20 PM: a flower-painted hippie van full of cartoon Deadheads, with Space &amp; Co., Elvis Lobo and Dirty Class, Guru Bar, Goa"></picture><span class="cap">2025 · the bus poster</span></button>
+          <button type="button" class="tile" data-lb="posters" data-full="img/poster-2025-grateful-night" data-cap="2025 · &quot;A Grateful Night&quot;, 4/20 at 4.20 PM"><picture><source type="image/webp" srcset="img/poster-2025-grateful-night-t.webp"><img src="img/poster-2025-grateful-night-t.jpg" width="406" height="560" loading="lazy" decoding="async" alt="Poster: A Grateful Night, the Grateful Dead tribute concert at Guru Bar Goa, Sunday 20 April 2025, 4.20 PM, with Elvis Lobo, Space and Co. and Dirty Class"></picture><span class="cap">2025 · &quot;A Grateful Night&quot;</span></button>
+        </div>
+        <h3 class="prow-h">2nd edition &middot; 14 February 2026</h3>
+        <div class="prow">
+          <button type="button" class="tile" data-lb="posters" data-full="img/poster-2026" data-cap="2026 · &quot;Our love will not fade away&quot;"><picture><source type="image/webp" srcset="img/poster-2026-t.webp"><img src="img/poster-2026-t.jpg" width="304" height="540" loading="lazy" decoding="async" alt="Poster: 2nd Annual Grateful Dead Tribute Festival, 14 Feb, Guru Bar, with Dirty Class"></picture><span class="cap">2026 · &quot;Our love will not fade away&quot;</span></button>
+          <button type="button" class="tile" data-lb="posters" data-full="img/poster-2026-bears" data-cap="2026 · 14 February, the 2nd Annual"><picture><source type="image/webp" srcset="img/poster-2026-bears-t.webp"><img src="img/poster-2026-bears-t.jpg" width="390" height="560" loading="lazy" decoding="async" alt="Poster: 14 February, 2nd Annual Grateful Dead tribute at Guru Bar, with dancing bears and a rose"></picture><span class="cap">2026 · the 2nd Annual</span></button>
+          <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-venue" data-cap="2026 · the venue announcement: Guru Bar"><picture><source type="image/webp" srcset="img/promo-2026-venue-t.webp"><img src="img/promo-2026-venue-t.jpg" width="445" height="560" loading="lazy" decoding="async" alt="Venue announcement: Guru Bar, jamming since 1967, Grateful Dead tribute on 14 Feb by Space &amp; Co. (Pune) and Dirty Class (Delhi), Musica Live x MAP"></picture><span class="cap">2026 · venue announcement</span></button>
+          <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-skeletons" data-cap="2026 · &quot;Skeletons from the Closet&quot; promo"><picture><source type="image/webp" srcset="img/promo-2026-skeletons-t.webp"><img src="img/promo-2026-skeletons-t.jpg" width="447" height="560" loading="lazy" decoding="async" alt="Promo for the 14 Feb Grateful Dead tribute at Guru Bar with the Skeletons from the Closet album art, Space &amp; Co. and Dirty Class"></picture><span class="cap">2026 · skeletons promo</span></button>
+          <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-first-in-india" data-cap="2026 · &quot;The first-ever in India&quot;"><picture><source type="image/webp" srcset="img/promo-2026-first-in-india-t.webp"><img src="img/promo-2026-first-in-india-t.jpg" width="304" height="540" loading="lazy" decoding="async" alt="Promo: a Google answer saying the first-ever Grateful Dead tribute festival in India took place on 20 April 2025 at Guru Bar, Anjuna, Goa"></picture><span class="cap">2026 · &quot;The first-ever in India&quot;</span></button>
+          <button type="button" class="tile" data-lb="posters" data-full="img/promo-2026-thank-you" data-cap="2026 · &quot;Thank you Deadheads&quot;, the morning after"><picture><source type="image/webp" srcset="img/promo-2026-thank-you-t.webp"><img src="img/promo-2026-thank-you-t.jpg" width="370" height="560" loading="lazy" decoding="async" alt="Thank You Deadheads card from Musica Live, MAP and Guru Bar after the Valentine&#39;s night Grateful Dead tribute with Elvis Lobo, Space and Co. and Dirty Class"></picture><span class="cap">2026 · &quot;Thank you Deadheads&quot;</span></button>
+        </div>
+        <h3 class="prow-h">Deadhead art</h3>
+        <div class="prow">
+          <button type="button" class="tile" data-lb="posters" data-full="img/art-steal-your-face-mural" data-cap="Steal Your Face mural with dancing bears and a rose"><picture><source type="image/webp" srcset="img/art-steal-your-face-mural-t.webp"><img src="img/art-steal-your-face-mural-t.jpg" width="791" height="560" loading="lazy" decoding="async" alt="Hand-painted Steal Your Face mural with a rose, dancing bears, terrapins and a skeleton, paints on the table"></picture><span class="cap">Steal Your Face mural</span></button>
+          <button type="button" class="tile" data-lb="posters" data-full="img/art-steal-your-face-mushroom" data-cap="Steal Your Face, painted with a mushroom"><picture><source type="image/webp" srcset="img/art-steal-your-face-mushroom-t.webp"><img src="img/art-steal-your-face-mushroom-t.jpg" width="755" height="560" loading="lazy" decoding="async" alt="Hand-painted Steal Your Face skull with a red mushroom, ringed in rainbow stripes"></picture><span class="cap">Steal Your Face, mushroom</span></button>
+          <button type="button" class="tile" data-lb="posters" data-full="img/art-bike" data-cap="A Deadhead&#39;s ride: Steal Your Face on the tank, at sunset by a Goa church"><picture><source type="image/webp" srcset="img/art-bike-t.webp"><img src="img/art-bike-t.jpg" width="448" height="560" loading="lazy" decoding="async" alt="Motorbike with a Steal Your Face and lightning bolt painted on the tank, at sunset in front of a white Goa church"></picture><span class="cap">A Deadhead&#39;s ride</span></button>
+        </div>
       </div>
+      <p class="gal-note" id="galNote">Photos: Guru Bar, Goa. Swipe or tap the arrows; tap the big photo to see it full screen.</p>
     </section>
 
     <div class="tie" role="presentation"></div>
@@ -674,6 +695,7 @@ details p{margin:0 0 10px;}
     <section id="band">
       <h2>THE GRATEFUL DEAD</h2>
       <p>Formed in 1965 in Palo Alto, California, and led by <strong>Jerry Garcia</strong>, <strong>Bob Weir</strong>, <strong>Phil Lesh</strong>, <strong>Bill Kreutzmann</strong>, <strong>Ron "Pigpen" McKernan</strong> and later <strong>Mickey Hart</strong>, the Grateful Dead mixed rock, blues, folk, country, jazz and pure improvisation into something nobody else sounded like. They played for thirty years, rarely the same set twice, and built the most loyal fan community in music: the <strong>Deadheads</strong>.</p>
+      <p class="prow-hint">Swipe sideways &rarr; tap a photo to open it</p>
       <div class="band">
         <button type="button" class="tile" data-lb="band" data-full="img/band-1970" data-cap="The Grateful Dead in 1970 · Photo: Herb Greene (1970, public domain)"><picture><source type="image/webp" srcset="img/band-1970-t.webp"><img src="img/band-1970-t.jpg" width="520" height="347" loading="lazy" decoding="async" alt="The Grateful Dead in 1970, group photo by Herb Greene"></picture><span class="cap">The Grateful Dead in 1970</span></button>
         <button type="button" class="tile" data-lb="band" data-full="img/band-jerry-garcia" data-cap="Jerry Garcia on stage · Photo: Carl Lender, CC BY 2.0"><picture><source type="image/webp" srcset="img/band-jerry-garcia-t.webp"><img src="img/band-jerry-garcia-t.jpg" width="520" height="333" loading="lazy" decoding="async" alt="Jerry Garcia playing guitar on stage"></picture><span class="cap">Jerry Garcia on stage</span></button>
@@ -686,6 +708,7 @@ details p{margin:0 0 10px;}
 
     <section id="trivia">
       <h2><span class="sk" aria-hidden="true">&#127801;</span> DEAD TRIVIA</h2>
+      <p class="prow-hint">Swipe sideways &rarr; six facts about the Dead</p>
       <div class="trivia">
         <div class="card"><h3>They started as The Warlocks</h3><p>The band changed its name in 1965 when Jerry Garcia opened a dictionary and landed on "grateful dead", a folk-tale term for a ghost who helps the person who gave it a proper burial.</p></div>
         <div class="card"><h3>About 2,300 concerts</h3><p>Between 1965 and 1995 the Dead played around 2,300 shows, one of the most toured bands in history. No two setlists were the same.</p></div>
@@ -720,31 +743,31 @@ details p{margin:0 0 10px;}
 
     <section id="faq">
       <h2>QUESTIONS &amp; ANSWERS</h2>
-      <details open>
+      <details>
         <summary>Is this the first Grateful Dead tribute festival in India?</summary>
         <p>Yes. The first edition, on 20 April 2025 at Guru Bar in Anjuna, Goa, was India&#x27;s first dedicated Grateful Dead tribute festival, and it is still the only one. It was started by Moving Arts Program (MAP) with Guru Bar&#x27;s Musica Live.</p>
       </details>
-      <details open>
+      <details>
         <summary>What happens at the festival?</summary>
         <p>Bands play the music of the Grateful Dead the way the Dead did: with long, open jams, improvisation and musicians sitting in with each other. It is a celebration of the jam culture and spirit of the Grateful Dead, with a crowd that dances all night.</p>
       </details>
-      <details open>
+      <details>
         <summary>When is the next Grateful Dead Tribute Festival?</summary>
         <p>The 3rd edition comes in 2027 at Guru Bar, North Anjuna Beach, Goa. The dates will be announced soon, here and on MAP&#x27;s WhatsApp channel.</p>
       </details>
-      <details open>
+      <details>
         <summary>Who plays at the festival?</summary>
         <p>In 2026: live tributes by Space &amp; Co. (Pune) and Dirty Class (Delhi), with Goa&#x27;s own Elvis Lobo anchoring the stage with open jam culture. The 2027 line-up comes with the dates.</p>
       </details>
-      <details open>
+      <details>
         <summary>Is it always on 14 February?</summary>
         <p>No, there is no fixed date. The 1st edition was on 20 April 2025 and the 2nd was a Valentine&#x27;s night, 14 February 2026: Our love will not fade away. Each new date is announced on this page.</p>
       </details>
-      <details open>
+      <details>
         <summary>Where is Guru Bar?</summary>
         <p>Guru Bar is on North Anjuna Beach, H.no. 721, St Anthony Prais Waddo, Anjuna, Goa 403509.</p>
       </details>
-      <details open>
+      <details>
         <summary>How do I hear about tickets and line-ups?</summary>
         <p>Join the MAP WhatsApp channel or check the upcoming gigs page. You can also message MAP on WhatsApp at +91 98496 90077.</p>
       </details>
@@ -782,13 +805,14 @@ details p{margin:0 0 10px;}
 <script>
 (function(){
   /* gallery tabs */
-  var tabs = document.querySelectorAll('.tabs button');
+  var tabs = document.querySelectorAll('#gallery .tabs button'), galNote = document.getElementById('galNote');
   function pick(year, track){
     tabs.forEach(function(t){
       var on = t.id === 'tab-' + year;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
+    if(galNote) galNote.hidden = year === 'posters';
     if(track) mapTrack('dead_gallery_tab', {year: year});
   }
   tabs.forEach(function(t){ t.addEventListener('click', function(){ pick(t.id.slice(4), true); }); });
@@ -917,12 +941,75 @@ details p{margin:0 0 10px;}
     mapTrack('dead_video_play');
   });
 
-  /* FAQ opens: counted only when someone taps a closed question open. (The answers
-     start open, and a 'toggle' listener also fired once per answer on every page load.) */
+  /* FAQ opens: counted only when someone taps a closed question open. (A 'toggle'
+     listener would also fire on page load for any answer that starts open.) */
   document.querySelectorAll('#faq details').forEach(function(d){
     var sm = d.querySelector('summary');
     sm.addEventListener('click', function(){ if(!d.open) mapTrack('dead_faq_open', {q: sm.textContent}); });
   });
+
+  /* story chapters (tabs, as on the Elvis page): one chapter shows at a time; each ends with a NEXT link */
+  var ch = Array.prototype.slice.call(document.querySelectorAll('#story .tabs [role="tab"]'));
+  function chapter(i, focus, track){
+    ch.forEach(function(t, k){
+      var on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if(focus) ch[i].focus({preventScroll: true});
+    if(track) mapTrack('dead_story_tab', {tab: ch[i].textContent.trim()});
+  }
+  ch.forEach(function(t, i){
+    t.addEventListener('click', function(){ chapter(i, false, true); });
+    t.addEventListener('keydown', function(e){
+      var k = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? ch.length - 1 : null;
+      if(k === null) return;
+      e.preventDefault(); chapter((k + ch.length) % ch.length, true, true);
+    });
+    if(i < ch.length - 1){
+      var nx = document.createElement('button'); nx.type = 'button'; nx.className = 'panel-next';
+      nx.textContent = 'NEXT: ' + ch[i + 1].textContent.trim() + ' \u203A';
+      nx.addEventListener('click', function(){
+        chapter(i + 1, true, true);
+        var top = t.parentNode.getBoundingClientRect().top;
+        if(top < 0) window.scrollBy(0, top - 12);
+      });
+      document.getElementById(t.getAttribute('aria-controls')).appendChild(nx);
+    }
+  });
+
+  /* a link to a chapter or to the posters (#gurubar, #editions, #posters, also from other sites)
+     opens that tab, then shows the section from its heading */
+  function tabFor(id){
+    var el = id && document.getElementById(id), panel = el && el.closest('[role="tabpanel"]');
+    if(!panel) return null;
+    var tab = document.querySelector('[role="tab"][aria-controls="' + panel.id + '"]');
+    return tab ? {panel: panel, tab: tab} : null;
+  }
+  function reveal(id){
+    var f = tabFor(id); if(!f) return false;
+    if(f.panel.hidden) f.tab.click();
+    (f.panel.closest('section') || f.panel).scrollIntoView({block: 'start', behavior: calm ? 'auto' : 'smooth'});
+    return true;
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]'); if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(tabFor(id)){ e.preventDefault(); reveal(id); try{ history.pushState(null, '', '#' + id); }catch(err){} }
+  });
+  function fromHash(){ try{ return decodeURIComponent(location.hash.slice(1)); }catch(err){ return ''; } }
+  window.addEventListener('hashchange', function(){ reveal(fromHash()); });
+  /* opened from a link with #gurubar, #editions or #posters: the browser keeps jumping to that spot while
+     the page loads, so place the section once now and once more just after loading (no smooth scroll) */
+  function land(){
+    var f = tabFor(fromHash()); if(!f) return;
+    if(f.panel.hidden) f.tab.click();
+    var sec = f.panel.closest('section') || f.panel, root = document.documentElement;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, sec.getBoundingClientRect().top + window.pageYOffset - 14);
+    root.style.scrollBehavior = '';
+  }
+  if(tabFor(fromHash())){ land(); window.addEventListener('load', function(){ setTimeout(land, 0); }); }
 })();
 
 /* ---------- DEADHEAD WALL ----------
@@ -978,7 +1065,7 @@ details p{margin:0 0 10px;}
   }
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
 
-  var all = [], shown = 15, isOpen = true;
+  var all = [], shown = 5, isOpen = true;   // newest 5 first; SHOW OLDER POSTS adds 15 more
   var SITES = ['youtube.com', 'youtu.be', 'spotify.com', 'music.apple.com', 'soundcloud.com', 'archive.org', 'relisten.net', 'bandcamp.com'];
   var LINK_RE = /(https?:\/\/[^\s]+|www\.[^\s]+|\b(?:[a-z0-9-]+\.)+(?:com|net|org|in|ru|xyz|io|be|fm|co|me|info|biz|app|link|ly|gl|tv|site|online|shop|top|cc|to|gg)\b[^\s]*)/gi;
   function hostOf(u){ var m = String(u).replace(/^https?:\/\//i, '').match(/^([^\/?#:\s]+)/); return m ? m[1].toLowerCase().replace(/^www\./, '').replace(/[.,;!)]+$/, '') : ''; }
