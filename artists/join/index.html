@@ -374,7 +374,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
         <label>YouTube link 2<input name="yt2" type="url"></label>
         <label>YouTube link 3<input name="yt3" type="url"></label>
       </div>
-      <label>Instagram<input name="instagram" maxlength="100" placeholder="@yourband"></label>
+      <label>Instagram <small>(your account, not a post: @name or your profile link)</small><input name="instagram" maxlength="100" placeholder="@yourband"></label>
       <label>Photo * <small>(a live shot of you playing, landscape if you can. No posters, logos or screenshots: it goes on the stage billboard.)</small><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
       <label>EPK (press kit) as a PDF <small>(up to 10 MB)</small><input name="epk" type="file" accept="application/pdf,.pdf"></label>
       <p class="or">or</p>
@@ -460,8 +460,20 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     if(phone.length === 10) phone = "91" + phone;
     if(phone.length < 11 || phone.length > 15) return fail("Please give a full phone number, with country code (e.g. +91).", f.elements.phone);
     if(!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return fail("Please add your email. MAP sends your confirmation there.", f.elements.email);
-    var vids = [v("yt1"), v("yt2"), v("yt3")].filter(Boolean);
-    for(var i = 0; i < vids.length; i++) if(!ytId(vids[i])) return fail("One of the YouTube links doesn't look right: " + vids[i], f.elements["yt" + (i + 1)]);
+    var vids = [];
+    for(var i = 1; i <= 3; i++){
+      var u = v("yt" + i); if(!u) continue;
+      if(/instagram\.com|instagr\.am/i.test(u)) return fail("That's an Instagram link. The video boxes take YouTube links only, and they're optional: leave them empty if your videos are on Instagram, and put your Instagram account in the Instagram box.", f.elements["yt" + i]);
+      if(!ytId(u)) return fail("The video boxes take YouTube links only (youtube.com or youtu.be), and they're optional. This one doesn't look right: " + u, f.elements["yt" + i]);
+      vids.push(u);
+    }
+    var ig = v("instagram");
+    if(ig){
+      if(/instagr(?:am\.com|\.am)\/(?:p|reels?|tv|stories|explore)\//i.test(ig)) return fail("That's a link to one Instagram post. Put your account instead: @yourband, or your profile link.", f.elements.instagram);
+      var h = ig.replace(/^.*instagr(?:am\.com|\.am)\//i, "").replace(/[\/?#].*$/, "").replace(/^@/, "");
+      if(!/^[A-Za-z0-9._]{1,30}$/.test(h)) return fail("Your Instagram doesn't look right. Put your account: @yourband, or your profile link (instagram.com/yourband).", f.elements.instagram);
+      ig = "@" + h;
+    }
     var epkFile = f.elements.epk.files[0], epkLink = v("epkLink");
     var photoFile = f.elements.photo.files[0];
     if(!photoFile) return fail("Please add a photo: a live shot of you playing works best.", f.elements.photo);
@@ -474,7 +486,7 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     go.disabled = true; go.textContent = "SENDING… DON'T CLOSE THIS PAGE";
     Promise.all([photoFile ? shrink(photoFile) : "", epkFile ? readAs(epkFile) : ""]).then(function(r){
       var data = {band:v("band"), city:city, pitch:v("pitch"), act:act, rep:rep, events:events, languages:v("languages"), genre:genres[0], genres:genres, contact:v("contact"), phone:phone, email:v("email"),
-        about:v("about"), videos:vids, instagram:v("instagram"), photo:r[0], epk:r[1], epkLink:epkLink,
+        about:v("about"), videos:vids, instagram:ig, photo:r[0], epk:r[1], epkLink:epkLink,
         consent:true, website:v("website")};
       mapTrack("artist_join_submit", {genre:genres.join(", ")});
       if(DEMO){ return new Promise(function(ok){ setTimeout(function(){ ok({ok:true}); }, 800); }); }
