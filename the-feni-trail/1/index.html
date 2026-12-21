@@ -380,7 +380,7 @@ footer{
   display:flex;justify-content:space-between;align-items:center;font-family:'Space Mono',monospace;font-size:11px;
   letter-spacing:.3em;color:var(--gold);padding:26px 0 40px;
 }
-footer a{text-decoration:none;}
+footer a{text-decoration:none;padding-top:26px;margin-top:-26px;}   /* bigger tap area, same layout */
 
 /* ======================= REVEALS (JS only) ======================= */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0ms);}
@@ -485,7 +485,7 @@ function gtag(){dataLayer.push(arguments);}
     <p class="kicker rv">The Feni Trail 1 &nbsp;·&nbsp; Sat 17 – Sun 18 Oct 2026</p>
     <h2 class="rv">The pictures.</h2>
     <p class="swipe rv">Swipe &rarr;</p>
-    <div class="gallery wide rv">
+    <div class="gallery wide rv" tabindex="0" role="region" aria-label="Photos">
       <figure><picture><source srcset="img/01-lunch-on-the-farm.webp" type="image/webp"><img src="img/01-lunch-on-the-farm.jpg" width="638" height="360" loading="lazy" alt="Lunch under the thatch, The Feni Trail 1, 17–18 October 2026"></picture><figcaption>Lunch on the farm</figcaption></figure>
       <figure><picture><source srcset="img/02-follow-the-dog.webp" type="image/webp"><img src="img/02-follow-the-dog.jpg" width="638" height="360" loading="lazy" alt="A farm dog leading the way down to the river, The Feni Trail 1, 17–18 October 2026"></picture><figcaption>Follow the dog</figcaption></figure>
       <figure><picture><source srcset="img/03-pepper-vines.webp" type="image/webp"><img src="img/03-pepper-vines.jpg" width="638" height="360" loading="lazy" alt="Guests on the spice trail looking up at pepper vines, The Feni Trail 1, 17–18 October 2026"></picture><figcaption>The spice trail</figcaption></figure>

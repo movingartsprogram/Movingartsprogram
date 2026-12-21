@@ -73,8 +73,9 @@ body{
 }
 .screen > *{position:relative;z-index:1;}
 
-.back-link{display:inline-block;color:var(--phos);text-decoration:none;font-size:15px;letter-spacing:.5px;margin-bottom:16px;}
+.back-link{display:inline-block;color:var(--phos);text-decoration:none;font-size:15px;letter-spacing:.5px;padding:12px 0;margin:-12px 0 4px;}   /* 45 px tap area; same place as before */
 .back-link:hover{text-decoration:underline;}
+footer .back-link{padding-top:6px;margin-top:-6px;}   /* keeps clear of the links just above it */
 h1{
   font-family:'Press Start 2P',monospace;color:var(--phos);font-size:19px;letter-spacing:1px;
   margin:0 0 10px;text-shadow:0 0 8px rgba(124,252,0,.4);line-height:1.5;
@@ -199,7 +200,7 @@ picture{display:contents;}
 
 /* ===== footer links ===== */
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:16px;}
-.foot-links a{color:#8fae8f;text-underline-offset:3px;}
+.foot-links a{color:#8fae8f;text-underline-offset:3px;padding:3px 0;margin:-3px 0;}
 .foot-links a:hover{color:var(--phos);}
 
 /* ===== bookings & enquiries: a quiet gold panel, not a shouty button ===== */
@@ -915,7 +916,7 @@ function gtag(){dataLayer.push(arguments);}
 </script>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" role="main">
 <div class="chassis">
   <div class="titlebar">
     <span class="dot g"></span><span class="dot y"></span><span class="dot m"></span>
@@ -1127,11 +1128,11 @@ function gtag(){dataLayer.push(arguments);}
       <a class="cta" href="https://youtube.com/@movingartsprogramgoa" target="_blank" rel="noopener noreferrer">MORE ON MAP'S YOUTUBE</a>
     </div>
 
-    <footer>
+    <footer role="none">   <!-- inside the page's main area, so not a separate landmark -->
       <nav class="foot-links" aria-label="More on Moving Arts Program">
         <a href="/grateful-dead/">Grateful Dead Tribute</a><a href="/the-feni-trail/">The Feni Trail</a><a href="/artists/">Artists Corner</a><a href="/private-gigs/">Private gigs</a>
       </nav>
-      <a class="back-link" href="/" aria-label="Home" title="Home">⌂ Back to Moving Arts Program</a>
+      <a class="back-link" href="/" title="Home">⌂ Back to Moving Arts Program</a>
     </footer>
 
   </div>

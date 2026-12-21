@@ -417,6 +417,8 @@ details p{margin:0 0 10px;}
 .credits{font-size:15px;line-height:1.35;color:var(--phos-dim);}
 .credits a{color:var(--phos-dim);}
 .foot{margin-top:22px;padding-top:12px;border-top:1px dashed var(--phos-line);color:var(--phos-dim);font-size:16px;line-height:1.45;}
+/* bigger tap area for the bottom links; the padding doesn't move anything */
+.foot > a{padding:8px 0;}
 
 
 /* Only-in-India banner */
@@ -502,7 +504,7 @@ details p{margin:0 0 10px;}
 </head>
 <body>
 
-<div class="shell">
+<div class="shell" role="main">
 
   <div class="titlebar">
     <div class="tb-name">MAP &middot; GRATEFUL DEAD</div>
@@ -709,7 +711,7 @@ details p{margin:0 0 10px;}
     <section id="trivia">
       <h2><span class="sk" aria-hidden="true">&#127801;</span> DEAD TRIVIA</h2>
       <p class="prow-hint">Swipe sideways &rarr; six facts about the Dead</p>
-      <div class="trivia">
+      <div class="trivia" tabindex="0" role="region" aria-label="Trivia cards">
         <div class="card"><h3>They started as The Warlocks</h3><p>The band changed its name in 1965 when Jerry Garcia opened a dictionary and landed on "grateful dead", a folk-tale term for a ghost who helps the person who gave it a proper burial.</p></div>
         <div class="card"><h3>About 2,300 concerts</h3><p>Between 1965 and 1995 the Dead played around 2,300 shows, one of the most toured bands in history. No two setlists were the same.</p></div>
         <div class="card"><h3>Tape it, share it</h3><p>While other bands banned recorders, the Dead let fans tape their concerts and even gave tapers their own section. Fans swapped those tapes for decades and spread the music worldwide.</p></div>
@@ -1089,17 +1091,18 @@ details p{margin:0 0 10px;}
     pEl.appendChild(document.createTextNode(text.slice(last)));
     return pEl;
   }
+  function roseLabel(n){ return n + (n === 1 ? ' rose' : ' roses') + '. Throw a rose'; }
   function postEl(p, isReply){
     var d = el('article', 'post'), h = el('div', 'post-h');
     h.appendChild(el('span', 'post-name', p.name)); h.appendChild(el('time', 'post-time', ago(p.t)));
     d.appendChild(h); d.appendChild(body(p.msg));
     var act = el('div', 'post-act'), r = el('button', '', '\uD83C\uDF39 ' + (p.roses || 0));
-    r.type = 'button'; r.setAttribute('aria-label', 'Throw a rose (' + (p.roses || 0) + ')');
+    r.type = 'button'; r.setAttribute('aria-label', roseLabel(p.roses || 0));
     r.setAttribute('aria-pressed', roses[p.id] ? 'true' : 'false');
     r.addEventListener('click', function(){
       if(roses[p.id]) return;
       roses[p.id] = 1; ls('deadWallRoses', JSON.stringify(roses));
-      p.roses = (p.roses || 0) + 1; r.textContent = '\uD83C\uDF39 ' + p.roses; r.setAttribute('aria-pressed', 'true');
+      p.roses = (p.roses || 0) + 1; r.textContent = '\uD83C\uDF39 ' + p.roses; r.setAttribute('aria-label', roseLabel(p.roses)); r.setAttribute('aria-pressed', 'true');
       call({action:'rose', id:p.id}, function(){});
       mapTrack('dead_wall_rose');
     });

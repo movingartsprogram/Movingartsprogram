@@ -511,8 +511,8 @@ input[type=range].wa-vol::-moz-range-thumb{
 a.blink-pink:hover,a.blink-green:hover{opacity:1;animation:none;text-shadow:0 0 6px currentColor;}
 
 .hero-stay-updated{text-align:center;margin-top:auto;width:100%;max-width:100%;overflow:hidden;}
-.hero-stay-updated .cta{font-size:8px;padding:6px 8px;white-space:normal;line-height:1.15;}
-.hero-stay-updated .blink-pink{font-family:Tahoma,Arial,sans-serif;font-size:7px;font-weight:bold;margin-top:4px;}
+.hero-stay-updated .cta{font-size:10px;padding:6px 5px;white-space:normal;line-height:1.15;}   /* was 8px (audit 21 Dec 2026): fits under the logo at 320-1280 px */
+.hero-stay-updated .blink-pink{font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:bold;margin-top:4px;}
 
 /* ---------- playlist windows: dark clay shell, pressed rows ---------- */
 .wa-playlist{margin-top:10px;overflow:hidden;
@@ -956,7 +956,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
 </head>
 <body>
 
-<div class="winamp" id="winampRoot">
+<div class="winamp" id="winampRoot" role="main">
 
   <div class="wa-main" id="waMain">
     <div class="wa-titlebar">
@@ -2095,7 +2095,7 @@ showPage('home');
     var sl = el("div", "bb-slide" + (g.star ? " bb-star" : ""));
     var pic = el("a", "bb-pic" + (g.images.length > 1 ? " bb-duo" : ""));
     pic.href = "/gigs/#" + g.id;
-    pic.setAttribute("aria-label", g.name + ": more about this gig");
+    pic.setAttribute("aria-label", (g.countdown ? g.countdown + ": " : "") + g.name + ", more about this gig");
     g.images.slice(0, 2).forEach(function(src, i){
       var im = el("img", "bb-poster" + (i ? " bb-alt" : ""));
       im.src = src; im.width = 480; im.height = 600; im.decoding = "async";

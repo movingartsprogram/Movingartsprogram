@@ -422,6 +422,8 @@ dd{margin:0;font-size:18px;line-height:1.4;color:#cfe9cf;}
   border-top:1px dashed var(--phos-line);
   color:var(--phos-dim);font-size:16px;line-height:1.45;
 }
+/* bigger tap area for the bottom links; the padding doesn't move anything */
+.foot > a{padding:8px 0;}
 @media (max-width:480px){
   body{padding:8px 6px 24px;}
   .shell{padding:8px;border-radius:var(--r-md);}
@@ -466,7 +468,7 @@ details p{margin:0 0 10px;}
 </head>
 <body>
 
-<div class="shell">
+<div class="shell" role="main">
 
   <div class="titlebar">
     <div class="tb-name">MAP &middot; GIG INFO</div>
