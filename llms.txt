@@ -15,6 +15,7 @@ Upcoming MAP gigs (from the site's gig list, oldest first):
 <!-- UPCOMING:END -->
 
 - [Upcoming gigs in Goa](https://movingartsprogram.com/gigs/): every upcoming MAP gig with date, venue and how to get in (online tickets, at the gate, free entry or by invitation).
+- [Past gigs](https://movingartsprogram.com/past-gigs/): past MAP gigs with date, venue, line-up and video.
 - [Book tickets](https://movingartsprogram.com/gig-bookings/): the official MAP ticket page. Payment by card, UPI, net banking or wallet; tickets are QR codes, one per person.
 - [5th Rock Revival](https://movingartsprogram.com/rock-revival/): Sat 16 January 2027, Domingos Gazebo, Varca. Gig info and FAQ (tickets, parking, food, ages, refunds).
 

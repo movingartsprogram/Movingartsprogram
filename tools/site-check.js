@@ -70,7 +70,7 @@ const checks = [
     const b = await chromium.launch(), bad = [];
     /* page, what must be visible, and optionally a tap and what it must show */
     const look = [
-      ["/", "#waPlaylist > li"], ["/gigs/", "#gigList article"], ["/private-gigs/", 'a[href*="wa.me"]'],
+      ["/", "#waPlaylist > li"], ["/gigs/", "#gigList article"], ["/past-gigs/", "#past .tile", "#past .tile", "#box #dName"], ["/private-gigs/", 'a[href*="wa.me"]'],
       ["/artists/", "#grid .tile:not(.sk)"], ["/rock-revival/", 'a[href*="/gig-bookings/"]'], ["/grateful-dead/", "#wallForm"],
       ["/the-feni-trail/", 'a[href*="wa.me"]'], ["/elvis-lobo/", "text=/SEND A BOOKING ENQUIRY/i", "text=/SEND A BOOKING ENQUIRY/i", "#enqForm"],
       ["/gig-bookings/", "text=/BOOK & PAY SECURELY/i", "text=/BOOK & PAY SECURELY/i", "text=/Please enter your name/i"],
@@ -99,7 +99,7 @@ const checks = [
 
 /* ---------- the same visit in real browsers ---------- */
 let pw = null; try { pw = require("playwright"); } catch (e) {}
-const PAGES = ["/", "/gig-bookings/", "/gigs/", "/private-gigs/", "/artists/", "/artists/join/", "/rock-revival/", "/grateful-dead/", "/the-feni-trail/", "/the-feni-trail/1/", "/the-feni-trail/2/", "/elvis-lobo/", "/policies/", "/scan/"];
+const PAGES = ["/", "/gig-bookings/", "/gigs/", "/past-gigs/", "/private-gigs/", "/artists/", "/artists/join/", "/rock-revival/", "/grateful-dead/", "/the-feni-trail/", "/the-feni-trail/1/", "/the-feni-trail/2/", "/elvis-lobo/", "/policies/", "/scan/"];
 async function visit(kind, device, fn) {
   const b = await pw[kind].launch();
   try {
