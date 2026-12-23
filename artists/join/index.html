@@ -406,9 +406,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
       </div>
       <label>Instagram <small>(your account, not a post: @name or your profile link)</small><input name="instagram" maxlength="100" placeholder="@yourband"></label>
       <label>Photo * <small>(a live shot of you playing, landscape if you can. No posters, logos or screenshots: it goes on the stage billboard.)</small><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-      <label>EPK (press kit) as a PDF <small>(up to 10 MB)</small><input name="epk" type="file" accept="application/pdf,.pdf"></label>
+      <label>EPK (press kit) as a PDF <small>(optional, up to 10 MB. It helps venues book you)</small><input name="epk" type="file" accept="application/pdf,.pdf"></label>
       <p class="or">or</p>
-      <label>Link to your EPK <small>(Google Drive, Dropbox or your website. For Drive: Share &rsaquo; General access &rsaquo; &ldquo;Anyone with the link&rdquo;)</small><input name="epkLink" type="url" placeholder="https://..."></label>
+      <label>Link to your EPK <small>(optional: Google Drive, Dropbox or your website. For Drive: Share &rsaquo; General access &rsaquo; &ldquo;Anyone with the link&rdquo;)</small><input name="epkLink" type="url" placeholder="https://..."></label>
       <div class="hp" aria-hidden="true"><label><input type="checkbox" name="robot" tabindex="-1">Leave this box empty</label></div>
       <label class="check"><input type="checkbox" name="consent" required>
         <span>I'm in this band or manage it. I agree that MAP shows this listing publicly on movingartsprogram.com, with WhatsApp and Call buttons that use my number, and that I can ask MAP to remove it any time.</span></label>
@@ -515,7 +515,7 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     TEXT.forEach(function(n){ if(typeof d[n] === "string") f.elements[n].value = d[n]; });
     TICKS.forEach(function(n){ [].forEach.call(f.querySelectorAll("input[name=" + n + "]"), function(x){ x.checked = (d[n] || []).indexOf(x.value) >= 0; }); });
     if(/^[0-9a-f]{8}$/.test(d.sid)) sid = d.sid;
-    topEl.textContent = "Welcome back! We kept what you typed. Please choose your photo and press kit again, then tick the box at the end. ";
+    topEl.textContent = "Welcome back! We kept what you typed. Please choose your photo (and press kit, if you have one) again, then tick the box at the end. ";
     var b = document.createElement("button"); b.type = "button"; b.className = "lnk"; b.textContent = "Start again";
     b.addEventListener("click", function(){ forget(); f.reset(); sid = newId(); place(); count(); photo = epk = null; ok("photo"); ok("epk"); ok("phone"); dialSet = false; topEl.hidden = true; });
     topEl.appendChild(b); topEl.hidden = false;
@@ -660,7 +660,6 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     }
     if(!photo) no("photo", "Please add a photo: a live shot of you playing works best.");
     d.epkLink = link(v("epkLink"));
-    if(!epk && !d.epkLink) no("epk", "Please upload your EPK as a PDF, or paste a link to it below.");
     if(d.epkLink && !/^https:\/\/[^\s"'<>\/]+\.[^\s"'<>]{2,280}$/.test(d.epkLink)) no("epkLink", "This link doesn't look right. Open your press kit, copy its address and paste it here. It should start with https://");
     if(!f.elements.consent.checked) no("consent", "Please tick this box to agree.");
     d.consent = true; d.website = f.elements.robot.checked ? "robot" : ""; d.sid = sid;
