@@ -782,6 +782,11 @@ var MAP_WA = "919849690077";
     var v = (a.videos || [])[0], im;
     if(a.photo){
       im = el("img", cls); im.src = large ? big(a.photo) : a.photo;
+      /* photo can't be opened: a frame from their video, else their initials */
+      im.addEventListener("error", function(){
+        if(v && !im.dataset.fb){ im.dataset.fb = "1"; im.src = yt(v, false); return; }
+        if(im.parentNode) im.parentNode.replaceChild(el(large ? "span" : "div", large ? "bb-ini" : "ini", initials(a.band)), im);
+      });
       if(onTall) im.addEventListener("load", function(){ if(im.naturalHeight > im.naturalWidth * .9) onTall(); });
     } else if(v){
       im = el("img", cls);
@@ -1027,6 +1032,11 @@ var MAP_WA = "919849690077";
         var im = el("img", isPhoto ? "fit" : ""); im.alt = a.band + (v ? " playing live" : ""); im.src = src;
         if(!isPhoto){ im.addEventListener("load", function(){ if(im.naturalWidth <= 120 && !im.dataset.fb){ im.dataset.fb = 1; im.src = bg.src = yt(v, false); } });
                       im.addEventListener("error", function(){ if(!im.dataset.fb){ im.dataset.fb = 1; im.src = bg.src = yt(v, false); } }); }
+        else im.addEventListener("error", function(){
+          bg.remove();
+          if(vids[0] && !im.dataset.fb){ im.dataset.fb = 1; im.className = ""; im.src = yt(vids[0], false); }
+          else if(im.parentNode) im.parentNode.replaceChild(el("div", "ini", initials(a.band)), im);
+        });
         media.appendChild(im);
       } else media.appendChild(el("div", "ini", initials(a.band)));
       if(v){
@@ -1147,7 +1157,8 @@ var MAP_WA = "919849690077";
     route();
   }
   function route(){
-    var slug = decodeURIComponent(location.hash.slice(1)), a = slug && find(slug);
+    var slug; try { slug = decodeURIComponent(location.hash.slice(1)); } catch(e){ slug = location.hash.slice(1); }
+    var a = slug && find(slug);
     if(a){
       if(!homeEl.hidden){ homeY = window.scrollY; cameFromList = booted; }
       profile(a);
@@ -1187,6 +1198,13 @@ var MAP_WA = "919849690077";
     if(!startedOnce || (pvEl.hidden && location.hash.length > 1)) route();
     startedOnce = booted = true;
   }
+  /* A shared link to an artist who isn't in the fresh list (not live yet, or taken down): say so. */
+  function lost(){
+    var h = location.hash.slice(1);
+    if(!h || !pvEl.hidden || document.getElementById(h) || !/^[a-z0-9-]+$/.test(h)) return;
+    statusEl.insertBefore(el("span", "", "That artist's page isn't live right now. New sign-ups appear once MAP has checked them. "), statusEl.firstChild);
+    statusEl.scrollIntoView({block:"center"});
+  }
 
   if(DEMO){ start(SAMPLE); return; }
   if(!SCRIPT_URL){ start([]); return; }
@@ -1195,8 +1213,8 @@ var MAP_WA = "919849690077";
   fetch(SCRIPT_URL + "?action=list").then(function(r){ return r.json(); }).then(function(d){
     if(!d || !d.ok) throw 0;
     try { localStorage.setItem(CK, JSON.stringify({t:Date.now(), list:d.artists})); } catch(e){}
-    if(JSON.stringify(d.artists) === JSON.stringify(all) && startedOnce) return;   // nothing new: leave the billboard running
-    start(d.artists);
+    if(JSON.stringify(d.artists) === JSON.stringify(all) && startedOnce){ lost(); return; }   // nothing new: leave the billboard running
+    start(d.artists); lost();
   }).catch(function(){ if(!all.length){ statusEl.textContent = "Couldn't load the artists. Check your internet and refresh."; gridEl.replaceChildren(); $("tools").hidden = true; } });
 })();
 </script>

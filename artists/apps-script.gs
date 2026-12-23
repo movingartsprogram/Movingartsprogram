@@ -15,9 +15,7 @@
       Copy the Web app URL (ends in /exec) and send it to Claude.
    After changing this script later: Deploy -> Manage deployments ->
    pencil -> Version: New version -> Deploy (the URL stays the same).
-   5. EMAILS TO ARTISTS (once): top bar, choose "setupEmails", press Run,
-      allow access. From then on, setting Approved to "Yes" emails the
-      artist that they are live (once per artist; see "Live email sent").
+   (setup also switches on the "you're live" emails and the morning test.)
 
    DAILY USE:
    - New sign-ups arrive as rows with Approved = "Pending". You get an
@@ -39,13 +37,20 @@
      Weddings, Corporate events, Cafés & bars, Private parties,
      Festivals & concerts, separated by commas.
 
-   UPDATING TO THIS VERSION (Dec 2026): paste this whole file, or (on a
-   phone or DeX, where long pastes break) the short loader Claude gives
-   you, which fetches this file from the website repo at a fixed commit.
-   Save, Run "setup" once (it adds the new columns at the end and keeps
-   every row; with the loader, Google also asks to "connect to an
-   external service": allow it), then Deploy -> Manage deployments ->
-   pencil -> Version: New version -> Deploy.
+   NOTHING GETS LOST (23 Dec 2026):
+   - A sign-up is kept if EITHER the Sheet OR the email to MAP works. If the
+     photo or press kit can't be saved in Drive, they come attached to
+     MAP's email, and the email says what to do.
+   - Every morning "daily" tests the Sheet, Drive and email. It writes to
+     MAP only if something is broken. It also retries "you're live" emails
+     that failed.
+   - Columns may be moved or added: the script finds them by their title in
+     row 1. Don't rename or delete the titles.
+
+   UPDATING: the Sheet holds a short loader that fetches this file from the
+   website repo at a fixed commit. Change the loader, Save, Run "setup"
+   (allow what Google asks; MAP gets a test report by email), then Deploy ->
+   Manage deployments -> pencil -> Version: New version -> Deploy.
    ===================================================================== */
 
 var TAB = "Artists";
@@ -65,31 +70,31 @@ var ACTS = ["Solo", "Duo", "Trio", "Band", "DJ"];
 var REPS = ["Originals", "Covers", "Both"];
 var EVENTS = ["Weddings", "Corporate events", "Cafés & bars", "Private parties", "Festivals & concerts"];
 
-/* ---------- one-time set-up ---------- */
+/* ---------- set-up: safe to run again at any time ---------- */
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = fit_(ss.getSheetByName(TAB) || ss.insertSheet(TAB));
+  var sh = tab_(true), c = cols_(sh);
   if (sh.getMaxRows() < 1000) sh.insertRowsAfter(sh.getMaxRows(), 1000 - sh.getMaxRows());
-  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
   sh.setFrozenRows(1);
-  var yn = SpreadsheetApp.newDataValidation().requireValueInList(["Pending", "Yes", "No"], true).build();
-  sh.getRange(2, 2, 999, 1).setDataValidation(yn);
-  var played = SpreadsheetApp.newDataValidation().requireValueInList(["Yes", "No"], true).build();
-  sh.getRange(2, 3, 999, 1).setDataValidation(played);
-  sh.getRange(2, HEADERS.indexOf("Last checked") + 1, 999, 1).setNumberFormat("d mmm yyyy");
-  sh.getRange(2, HEADERS.indexOf("Act type") + 1, 999, 1).setDataValidation(
-    SpreadsheetApp.newDataValidation().requireValueInList(ACTS, true).build());
-  sh.getRange(2, HEADERS.indexOf("Originals / covers") + 1, 999, 1).setDataValidation(
-    SpreadsheetApp.newDataValidation().requireValueInList(REPS, true).build());
-  var first = ss.getSheets()[0];
-  if (first.getName() !== TAB && first.getLastRow() === 0) ss.deleteSheet(first);
-
-  var props = PropertiesService.getScriptProperties();
-  if (!props.getProperty("FOLDER_ID")) {
-    var folder = DriveApp.createFolder("MAP Artists Corner uploads");
-    props.setProperty("FOLDER_ID", folder.getId());
+  function list(h, vals) {
+    sh.getRange(2, c[h] + 1, 999, 1).setDataValidation(
+      SpreadsheetApp.newDataValidation().requireValueInList(vals, true).build());
   }
-  Logger.log("Done. Now Deploy -> New deployment -> Web app.");
+  list("Approved", ["Pending", "Yes", "No"]);
+  list("Played at MAP", ["Yes", "No"]);
+  list("Act type", ACTS);
+  list("Originals / covers", REPS);
+  sh.getRange(2, c["Last checked"] + 1, 999, 1).setNumberFormat("d mmm yyyy");
+  var first = ss.getSheets()[0];
+  if (first.getName() !== sh.getName() && first.getLastRow() === 0) ss.deleteSheet(first);
+
+  setupEmails();
+  clearCache();
+  var h = health_();
+  CacheService.getScriptCache().remove("health");
+  MailApp.sendEmail(MAP_EMAIL, h.ok ? "Artists Corner test: all working" : "Artists Corner test: NEEDS FIXING", report_(h) +
+    (h.ok ? "\n\nLast step, if you haven't done it: Deploy -> Manage deployments -> pencil -> Version: New version -> Deploy." : ""));
+  Logger.log(report_(h));
 }
 
 function onOpen() {
@@ -103,211 +108,365 @@ function clearCache() {
   try { SpreadsheetApp.getActiveSpreadsheet().toast("Website will show the changes now."); } catch (e) {}
 }
 
-/* ---------- the website asks for the approved list ---------- */
+/* ---------- the website asks: the approved list, or "is all well?" ---------- */
 function doGet(e) {
   var action = (e && e.parameter && e.parameter.action) || "list";
-  if (action !== "list") return json_({ ok: false, error: "unknown action" });
   var cache = CacheService.getScriptCache();
-  var hit = cache.get("list_v2");
-  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  try {
+    if (action === "health") {
+      var seen = cache.get("health");
+      if (seen) return json_(JSON.parse(seen));
+      var h = health_(), pub = { ok: h.ok, canSave: h.sheet === "ok" || h.mail === "ok",
+        sheet: h.sheet === "ok", drive: h.drive === "ok", mail: h.mail === "ok" };
+      try { cache.put("health", JSON.stringify(pub), h.ok ? 21600 : 300); } catch (e1) {}
+      return json_(pub);
+    }
+    if (action !== "list") return json_({ ok: false, error: "unknown action" });
+    var hit = cache.get("list_v2");
+    if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+    var body = JSON.stringify({ ok: true, artists: approved_() });
+    try { cache.put("list_v2", body, 300); } catch (e2) {}
+    return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return json_({ ok: false, error: "The list can't be read right now." });
+  }
+}
 
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB);
-  var w = Math.min(HEADERS.length, sh.getMaxColumns());
-  var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, w).getValues() : [];
-  var col = {};
-  HEADERS.forEach(function (h, i) { col[h] = i; });
+function approved_() {
+  var sh = tab_(), col = cols_(sh);
+  var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).getValues() : [];
   var out = [];
   rows.forEach(function (r) {
-    if (String(r[col["Approved"]]).trim().toLowerCase() !== "yes") return;
-    var photo = String(r[col["Photo"]] || "");
-    var epk = String(r[col["EPK file"]] || "");
+    function t(h) { return String(r[col[h]] == null ? "" : r[col[h]]).trim(); }
+    function day(h) { return r[col[h]] instanceof Date ? Utilities.formatDate(r[col[h]], "Asia/Kolkata", "yyyy-MM-dd") : ""; }
+    if (t("Approved").toLowerCase() !== "yes" || !t("Band") || !t("Slug")) return;
     out.push({
-      slug: String(r[col["Slug"]]),
-      band: String(r[col["Band"]]),
-      city: String(r[col["Based in"]]),
-      genre: String(r[col["Genre"]]),
-      about: String(r[col["About"]]),
-      contact: String(r[col["Contact name"]]),
-      phone: String(r[col["Phone"]]).replace(/\D/g, ""),
-      instagram: String(r[col["Instagram"]] || ""),
-      videos: [r[col["YouTube 1"]], r[col["YouTube 2"]], r[col["YouTube 3"]]]
-        .map(String).filter(function (v) { return /^[A-Za-z0-9_-]{11}$/.test(v); }),
-      photo: photo ? "https://drive.google.com/thumbnail?id=" + photo + "&sz=w800" : "",
-      epk: epk ? "https://drive.google.com/uc?export=download&id=" + epk : String(r[col["EPK link"]] || ""),
-      played: String(r[col["Played at MAP"]]).trim().toLowerCase() === "yes",
-      added: r[col["Submitted"]] instanceof Date ? Utilities.formatDate(r[col["Submitted"]], "Asia/Kolkata", "yyyy-MM-dd") : "",
-      checked: r[col["Last checked"]] instanceof Date ? Utilities.formatDate(r[col["Last checked"]], "Asia/Kolkata", "yyyy-MM-dd") : "",
-      pitch: String(r[col["One-line pitch"]] || "").trim(),
-      act: pick_(r[col["Act type"]], ACTS),
-      rep: pick_(r[col["Originals / covers"]], REPS),
-      events: String(r[col["Events"]] || "").split(/\s*,\s*/).map(function (x) { return pick_(x, EVENTS); }).filter(Boolean),
-      languages: String(r[col["Languages"]] || "").trim()
+      slug: t("Slug"), band: t("Band"), city: t("Based in"), genre: t("Genre"), about: t("About"),
+      contact: t("Contact name"), phone: t("Phone").replace(/\D/g, ""), instagram: t("Instagram"),
+      videos: [t("YouTube 1"), t("YouTube 2"), t("YouTube 3")].filter(function (v) { return /^[A-Za-z0-9_-]{11}$/.test(v); }),
+      photo: t("Photo") ? "https://drive.google.com/thumbnail?id=" + t("Photo") + "&sz=w800" : "",
+      epk: t("EPK file") ? "https://drive.google.com/uc?export=download&id=" + t("EPK file") : t("EPK link"),
+      played: t("Played at MAP").toLowerCase() === "yes",
+      added: day("Submitted"), checked: day("Last checked"), pitch: t("One-line pitch"),
+      act: pick_(t("Act type"), ACTS), rep: pick_(t("Originals / covers"), REPS),
+      events: t("Events").split(/\s*,\s*/).map(function (x) { return pick_(x, EVENTS); }).filter(Boolean),
+      languages: t("Languages")
     });
   });
   out.sort(function (a, b) { return (b.played - a.played) || a.band.localeCompare(b.band); });
-  var body = JSON.stringify({ ok: true, artists: out });
-  try { cache.put("list_v2", body, 300); } catch (err) {}
-  return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+  return out;
 }
 
 /* ---------- an artist signs up ---------- */
 function doPost(e) {
-  var lock = LockService.getScriptLock();
-  try {
-    var d = JSON.parse(e.postData.contents);
-    if (d.website) return json_({ ok: true });                       // honeypot: bots fill it
-
-    var band = clean_(d.band, 80), city = clean_(d.city, 60), contact = clean_(d.contact, 60);
-    var picked = (Array.isArray(d.genres) ? d.genres : [d.genre]).filter(function (g) { return GENRES.indexOf(g) >= 0; });
-    picked = picked.filter(function (g, i) { return picked.indexOf(g) === i; }).slice(0, 3);
-    var genre = picked.length ? picked.join(", ") : "Other";
-    var about = clean_(d.about, 400);
-    var phone = String(d.phone || "").replace(/\D/g, "");
-    if (phone.length === 10) phone = "91" + phone;
-    if (!band || !city || !contact) return json_({ ok: false, error: "Please fill band name, city and contact name." });
-    if (phone.length < 11 || phone.length > 15) return json_({ ok: false, error: "Please give a full phone number with country code." });
-    if (!d.consent) return json_({ ok: false, error: "Please tick the consent box." });
-    var email = String(d.email || "").trim();
-    if (!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200)
-      return json_({ ok: false, error: "Please give your email: MAP sends your confirmation there." });
-    var insta = String(d.instagram || "").replace(/^.*instagram\.com\//i, "").replace(/[\/?#].*$/, "").replace(/^@/, "");
-    insta = /^[A-Za-z0-9._]{1,30}$/.test(insta) ? insta : "";
-    var vids = (d.videos || []).slice(0, 3).map(ytId_).filter(Boolean);
-    var epkLink = /^https:\/\/[^\s"'<>]{4,300}$/.test(String(d.epkLink || "")) ? String(d.epkLink) : "";
-    if (!d.epk && !epkLink) return json_({ ok: false, error: "Please upload your EPK as a PDF, or paste a link to it." });
-    if (!d.photo) return json_({ ok: false, error: "Please add a photo: a live shot works best." });
-    var pitch = clean_(d.pitch, 60);
-    var act = pick_(d.act, ACTS), rep = pick_(d.rep, REPS);
-    var evs = (Array.isArray(d.events) ? d.events : []).map(function (x) { return pick_(x, EVENTS); }).filter(Boolean);
-    evs = evs.filter(function (x, i) { return evs.indexOf(x) === i; });
-    var langs = clean_(d.languages, 60);
-
-    /* spam brake: one sign-up per phone number every 10 minutes, MAX_PER_DAY a day */
-    var cache = CacheService.getScriptCache();
-    if (cache.get("p_" + phone)) return json_({ ok: false, error: "We already have this sign-up. Give us a few days to check it." });
-    var props = PropertiesService.getScriptProperties();
-    var today = Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd");
-    var countKey = "count_" + today;
-    if (Number(props.getProperty(countKey) || 0) >= MAX_PER_DAY) return json_({ ok: false, error: "Too many sign-ups today. Please try again tomorrow." });
-
-    var folder = DriveApp.getFolderById(props.getProperty("FOLDER_ID"));
-    var slugBase = band.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "artist";
-    var id = Utilities.getUuid().slice(0, 8);
-
-    var photoId = "";
-    if (d.photo) {
-      var pb = Utilities.base64Decode(String(d.photo).replace(/^data:[^,]*,/, ""));
-      if (pb.length > MAX_PHOTO_BYTES) return json_({ ok: false, error: "Photo is too big." });
-      if (!(pb[0] === -1 && pb[1] === -40)) return json_({ ok: false, error: "Photo must be a JPEG." }); // FF D8
-      var pf = folder.createFile(Utilities.newBlob(pb, "image/jpeg", slugBase + "-" + id + ".jpg"));
-      pf.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-      photoId = pf.getId();
-    }
-    var epkId = "";
-    if (d.epk) {
-      var eb = Utilities.base64Decode(String(d.epk).replace(/^data:[^,]*,/, ""));
-      if (eb.length > MAX_EPK_BYTES) return json_({ ok: false, error: "EPK is over 10 MB. Paste a link to it instead." });
-      if (Utilities.newBlob(eb.slice(0, 5)).getDataAsString() !== "%PDF-") return json_({ ok: false, error: "EPK must be a PDF." });
-      var ef = folder.createFile(Utilities.newBlob(eb, "application/pdf", slugBase + "-EPK-" + id + ".pdf"));
-      ef.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-      epkId = ef.getId();
-    }
-
-    lock.waitLock(20000);
-    var sh = fit_(SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB));
-    var slugs = sh.getLastRow() > 1 ? sh.getRange(2, 5, sh.getLastRow() - 1, 1).getValues().map(function (r) { return String(r[0]); }) : [];
-    var slug = slugBase, n = 2;
-    while (slugs.indexOf(slug) >= 0) slug = slugBase + "-" + (n++);
-    sh.appendRow([new Date(), "Pending", "No", band, slug, city, genre, contact, "'" + phone, insta,
-      vids[0] || "", vids[1] || "", vids[2] || "", about, photoId, epkId, epkLink, email,
-      "Agreed " + Utilities.formatDate(new Date(), "Asia/Kolkata", "d MMM yyyy HH:mm"), id,
-      "", "", pitch, act, rep, evs.join(", "), langs]);
-    lock.releaseLock();
-
-    cache.put("p_" + phone, "1", 600);
-    props.setProperty(countKey, String(Number(props.getProperty(countKey) || 0) + 1));
-
+  var d;
+  try { d = JSON.parse(e.postData.contents) || {}; }
+  catch (err) { return json_({ ok: false, code: "cut", error: "The sign-up arrived incomplete. Please send it again." }); }
+  try { return json_(signUp_(d)); }
+  catch (err2) {
+    console.error(err2);
+    /* Something nobody foresaw: MAP still gets the answers by email. */
     try {
-      MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
-        "Artists Corner: new sign-up from " + band,
-        band + " (" + genre + ", " + city + ")\n" + (pitch ? "\"" + pitch + "\"\n" : "") +
-        [act, rep, evs.join(", "), langs].filter(Boolean).join(" · ") + "\nContact: " + contact + ", +" + phone +
-        "\n\nCheck it and set Approved to Yes or No:\n" + SpreadsheetApp.getActiveSpreadsheet().getUrl());
-    } catch (mailErr) {}
-
-    try { mailArtist_(email, "We got your Artists Corner sign-up: " + band,
-      "Hi " + contact + ",\n\n" +
-      "Thanks for signing up " + band + " on the MAP Artists Corner.\n\n" +
-      "What happens next: MAP checks every listing, usually within a few days. " +
-      "We'll email you the moment " + band + " is live.\n\n" +
-      "You sent: " + genre + " · " + city + "\n\n" +
-      "Listing on the Artists Corner is free, and MAP takes no cut of your gigs: " +
-      "venues reach you directly on WhatsApp or by phone.\n\n" +
-      "Questions or changes? Just reply to this email.\n\n" +
-      "Moving Arts Program\n" + SITE);
-    } catch (mailErr2) {}
-
-    return json_({ ok: true });
-  } catch (err) {
-    try { lock.releaseLock(); } catch (e2) {}
-    return json_({ ok: false, error: "Something went wrong. Please try again, or email " + MAP_EMAIL + "." });
+      var told = mailMap_("Artists Corner: sign-up NOT in the Sheet: " + clean_(d.band, 80),
+        "The script hit a problem, so this sign-up is only in this email. Show it to Claude.\n\nProblem: " + err2 + "\n\n" + plain_(d), [], d.email);
+      if (told) return json_({ ok: true, mailed: false });
+    } catch (err3) {}
+    return json_({ ok: false, code: "server", error: "Something went wrong. Please try again, or email " + MAP_EMAIL + "." });
   }
+}
+
+function no_(field, msg) { return { ok: false, code: "check", field: field, error: msg }; }
+
+function signUp_(d) {
+  /* 1. Check the answers. Nothing is saved until they are all right. */
+  var band = clean_(d.band, 80), city = clean_(d.city, 60), contact = clean_(d.contact, 60);
+  var picked = (Array.isArray(d.genres) ? d.genres : [d.genre]).filter(function (g) { return GENRES.indexOf(g) >= 0; });
+  picked = picked.filter(function (g, i) { return picked.indexOf(g) === i; }).slice(0, 3);
+  var genre = picked.length ? picked.join(", ") : "Other";
+  if (!band) return no_("band", "Please add your band or artist name.");
+  if (!city) return no_("place", "Please add where you're based.");
+  if (!contact) return no_("contact", "Please add a contact name.");
+  var phone = phone_(d.phone);
+  if (!phone) return no_("phone", "Please give a full phone number with country code (e.g. +91).");
+  var email = String(d.email || "").trim();
+  if (!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200)
+    return no_("email", "Please give your email: MAP sends your confirmation there.");
+  if (!d.consent) return no_("consent", "Please tick the consent box.");
+  var insta = String(d.instagram || "").trim().replace(/^.*instagr(?:am\.com|\.am)\//i, "").replace(/[\/?#].*$/, "").replace(/^@/, "");
+  insta = /^[A-Za-z0-9._]{1,30}$/.test(insta) ? insta : "";
+  var vids = (Array.isArray(d.videos) ? d.videos : []).slice(0, 3).map(ytId_).filter(Boolean);
+  var epkLink = /^https:\/\/[^\s"'<>]{4,300}$/.test(String(d.epkLink || "")) ? String(d.epkLink) : "";
+  if (!d.epk && !epkLink) return no_("epk", "Please upload your EPK as a PDF, or paste a link to it.");
+  if (!d.photo) return no_("photo", "Please add a photo: a live shot works best.");
+
+  var slugBase = band.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "artist";
+  var id = /^[0-9a-f]{8}$/.test(String(d.sid || "")) ? String(d.sid) : Utilities.getUuid().slice(0, 8);
+  var pb = bytes_(d.photo), eb = d.epk ? bytes_(d.epk) : null;
+  if (!pb || !(pb[0] === -1 && pb[1] === -40)) return no_("photo", "Photo must be a JPEG. Please choose the photo again."); // FF D8
+  if (pb.length > MAX_PHOTO_BYTES) return no_("photo", "Photo is too big. Please choose a smaller one.");
+  if (d.epk) {
+    if (!eb || Utilities.newBlob(eb.slice(0, 1024)).getDataAsString("ISO-8859-1").indexOf("%PDF-") < 0) return no_("epk", "EPK must be a PDF. Please choose it again, or paste a link.");
+    if (eb.length > MAX_EPK_BYTES) return no_("epkLink", "EPK is over 10 MB. Paste a link to it instead.");
+  }
+  var photo = Utilities.newBlob(pb, "image/jpeg", slugBase + "-" + id + ".jpg");
+  var epk = eb ? Utilities.newBlob(eb, "application/pdf", slugBase + "-EPK-" + id + ".pdf") : null;
+
+  /* 2. Sent twice? The page puts one ID on each sign-up, so a resend never makes a second row. */
+  var cache = CacheService.getScriptCache(), props = PropertiesService.getScriptProperties();
+  if (cache.get("s_" + id)) return { ok: true, again: true, mailed: true, ref: id };
+  if (cache.get("p_" + phone + slugBase))
+    return { ok: false, code: "dup", error: "We already have this sign-up from a few minutes ago, so there's no need to send it again. To change something, email " + MAP_EMAIL + "." };
+  var countKey = "count_" + Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd");
+  var sentToday = Number(props.getProperty(countKey) || 0);
+  if (sentToday >= MAX_PER_DAY) return { ok: false, code: "busy", error: "We've had too many sign-ups today." };
+
+  /* 3. Save the files. A Drive problem doesn't stop the sign-up. */
+  var wrong = [], photoId = "", epkId = "", files = [];
+  function keep(blob, what) {
+    try {
+      var f = folder_().createFile(blob);
+      files.push(f);
+      try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); }
+      catch (e1) { wrong.push("The " + what + " is in Drive but not public. In the uploads folder, share \"" + blob.getName() + "\" with \"Anyone with the link\"."); }
+      return f.getId();
+    } catch (e2) {
+      wrong.push("The " + what + " could not be saved in Drive (" + e2 + "). It is attached to this email.");
+      return "";
+    }
+  }
+  photoId = keep(photo, "photo");
+  if (epk) epkId = keep(epk, "press kit");
+
+  /* 4. Write the row. */
+  var act = pick_(d.act, ACTS), rep = pick_(d.rep, REPS), pitch = clean_(d.pitch, 60), langs = clean_(d.languages, 60);
+  var evs = (Array.isArray(d.events) ? d.events : []).map(function (x) { return pick_(x, EVENTS); }).filter(Boolean);
+  evs = evs.filter(function (x, i) { return evs.indexOf(x) === i; });
+  var spam = !!d.website, inSheet = false, repeat = "", lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(30000);
+    var sh = tab_(), c = cols_(sh), last = sh.getLastRow();
+    var old = last > 1 ? sh.getRange(2, 1, last - 1, sh.getLastColumn()).getValues() : [];
+    function has(h, v) { return old.some(function (r) { return String(r[c[h]]) === v; }); }
+    if (has("ID", id)) { lock.releaseLock(); trash_(files); return { ok: true, again: true, mailed: true, ref: id }; }
+    if (has("Phone", phone)) repeat = "This phone number is already in the Sheet: it may be a second sign-up from the same artist.";
+    var slug = slugBase, n = 2;
+    while (has("Slug", slug)) slug = slugBase + "-" + (n++);
+    var v = { "Submitted": new Date(), "Approved": "Pending", "Played at MAP": "No", "Band": band, "Slug": slug, "Based in": city,
+      "Genre": genre, "Contact name": contact, "Phone": phone, "Instagram": insta, "YouTube 1": vids[0], "YouTube 2": vids[1],
+      "YouTube 3": vids[2], "About": clean_(d.about, 400), "Photo": photoId, "EPK file": epkId, "EPK link": epkLink, "Email": email,
+      "Consent": "Agreed " + Utilities.formatDate(new Date(), "Asia/Kolkata", "d MMM yyyy HH:mm"), "ID": id,
+      "One-line pitch": pitch, "Act type": act, "Originals / covers": rep, "Events": evs.join(", "), "Languages": langs };
+    var row = [];
+    for (var i = 0; i < sh.getLastColumn(); i++) row.push("");
+    /* The ' keeps text as text: a name like "=X" or "+91" or "1975" must not turn into a formula or a number. */
+    Object.keys(v).forEach(function (h) { row[c[h]] = typeof v[h] === "string" && v[h] ? "'" + v[h] : (v[h] || ""); });
+    ["Approved", "Played at MAP", "Act type", "Originals / covers"].forEach(function (h) { row[c[h]] = v[h]; });   // dropdown cells
+    sh.appendRow(row);
+    SpreadsheetApp.flush();
+    inSheet = true;
+  } catch (e3) {
+    wrong.push("It could NOT be written in the Sheet (" + e3 + "). Add it by hand from this email, or show this email to Claude.");
+  }
+  try { lock.releaseLock(); } catch (e4) {}
+
+  /* 5. Emails. MAP's copy carries whatever couldn't be saved. */
+  var shut = epkLink && !epk ? isPrivate_(epkLink) : false;
+  if (shut) wrong.push("The press kit link looks private: people can't open it. The artist has been told how to fix it.");
+  function tellMap(artistTold) {
+    return mailMap_((inSheet ? "Artists Corner: new sign-up from " : "Artists Corner: sign-up NOT in the Sheet: ") + band,
+      (spam ? "POSSIBLE SPAM: check it before you approve it.\n\n" : "") +
+      (wrong.length ? "PLEASE CHECK:\n- " + wrong.join("\n- ") + "\n\n" : "") + (repeat ? repeat + "\n\n" : "") +
+      plain_({ band: band, pitch: pitch, city: city, genres: picked, act: act, rep: rep, events: evs, languages: langs, contact: contact,
+        phone: phone, email: email, instagram: insta, videos: vids, epkLink: epkLink, about: d.about }) +
+      (photoId ? "\nPhoto: https://drive.google.com/file/d/" + photoId + "/view" : "") +
+      (epkId ? "\nPress kit: https://drive.google.com/file/d/" + epkId + "/view" : "") +
+      (artistTold ? "" : "\n\nThe artist did NOT get a confirmation email.") +
+      (inSheet ? "\n\nCheck it and set Approved to Yes or No:\n" + url_() : ""),
+      (photoId ? [] : [photo]).concat(epk && !epkId ? [epk] : []), email);
+  }
+  function tellArtist() {
+    if (spam) return false;
+    try {
+      if (MailApp.getRemainingDailyQuota() < 2) return false;      // the last email of the day is MAP's
+      mailArtist_(email, "We got your Artists Corner sign-up: " + band,
+        "Hi " + contact + ",\n\n" +
+        "Thanks for signing up " + band + " on the MAP Artists Corner.\n\n" +
+        "What happens next: MAP checks every listing, usually within a few days. " +
+        "We'll email you the moment " + band + " is live.\n\n" +
+        "You sent: " + genre + " · " + city + " · +" + phone + "\n" +
+        (shut ? "\nOne thing to fix: your press kit link looks private, so venues can't open it. In Google Drive tap Share, " +
+          "then General access, and choose \"Anyone with the link\".\n" : "") +
+        "\nListing on the Artists Corner is free, and MAP takes no cut of your gigs: " +
+        "venues reach you directly on WhatsApp or by phone.\n\n" +
+        "Questions or changes? Just reply to this email.\n\n" +
+        "Moving Arts Program\n" + SITE);
+      return true;
+    } catch (e5) { return false; }
+  }
+  var artistTold = false, mapTold = false;
+  if (inSheet) { artistTold = tellArtist(); mapTold = tellMap(artistTold); }
+  else { mapTold = tellMap(true); if (mapTold) artistTold = tellArtist(); }
+
+  if (!inSheet && !mapTold) {
+    trash_(files);
+    return { ok: false, code: "server", error: "Something went wrong. Please try again, or email " + MAP_EMAIL + "." };
+  }
+  try {
+    cache.put("s_" + id, "1", 21600);
+    cache.put("p_" + phone + slugBase, "1", 600);
+    props.setProperty(countKey, String(sentToday + 1));
+  } catch (e6) {}
+  return { ok: true, mailed: artistTold, epkPrivate: shut, ref: id };
 }
 
 /* ---------- "you're live" email when you set Approved to Yes ---------- */
 function setupEmails() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === "onApprove") ScriptApp.deleteTrigger(t);
+    if (["onApprove", "daily"].indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger("onApprove").forSpreadsheet(ss).onEdit().create();
-  var sh = fit_(ss.getSheetByName(TAB));
-  sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight("bold");
-  MailApp.getRemainingDailyQuota();   // asks for the email permission now
-  Logger.log("Done. Setting Approved to Yes now emails the artist.");
+  ScriptApp.newTrigger("daily").timeBased().everyDays(1).atHour(9).create();
 }
 
 function onApprove(e) {
   var sh = e.range.getSheet();
-  if (sh.getName() !== TAB) return;
-  var colApproved = HEADERS.indexOf("Approved") + 1;
-  if (e.range.getColumn() > colApproved || e.range.getLastColumn() < colApproved) return;
-  var col = {};
-  HEADERS.forEach(function (h, i) { col[h] = i; });
-  for (var row = Math.max(2, e.range.getRow()); row <= e.range.getLastRow(); row++) {
-    var r = sh.getRange(row, 1, 1, Math.min(HEADERS.length, sh.getMaxColumns())).getValues()[0];
-    if (String(r[col["Approved"]]).trim().toLowerCase() !== "yes") continue;
-    if (r[col["Live email sent"]]) continue;                      // only once per artist
-    var email = String(r[col["Email"]] || "").trim();
-    if (!/@/.test(email)) continue;
-    var band = String(r[col["Band"]]), contact = String(r[col["Contact name"]]);
-    var link = SITE + "#" + String(r[col["Slug"]]);
-    try {
-      mailArtist_(email, band + " is LIVE on the MAP Artists Corner",
-        "Hi " + contact + ",\n\n" +
-        "Good news: " + band + " is now live on the MAP Artists Corner.\n\n" +
-        "Your listing: " + link + "\n\n" +
-        "Venues, shacks and party hosts can now watch your videos, download your press kit " +
-        "and reach you directly on WhatsApp or by phone. MAP takes no cut: your gig, your fee.\n\n" +
-        "Get more bookings: share your listing link on your Instagram and in your WhatsApp groups.\n\n" +
-        "To change anything or take the listing down, just reply to this email.\n\n" +
-        "Moving Arts Program\n" + SITE);
-      sh.getRange(row, col["Live email sent"] + 1).setValue(new Date());
-    } catch (err) {}
-  }
-  CacheService.getScriptCache().remove("list_v2");   // show the approval on the website at once
+  if (sh.getName() !== tab_().getName()) return;
+  var at = cols_(sh)["Approved"] + 1;
+  if (e.range.getColumn() > at || e.range.getLastColumn() < at) return;
+  for (var row = Math.max(2, e.range.getRow()); row <= e.range.getLastRow(); row++) live_(sh, row);
+  CacheService.getScriptCache().remove("list_v2");   // show the change on the website at once
+}
+
+/* Tell the artist they're live, once. If it can't be sent, say so in the "Live email sent" cell's note. */
+function live_(sh, row) {
+  var c = cols_(sh), r = sh.getRange(row, 1, 1, sh.getLastColumn()).getValues()[0];
+  if (String(r[c["Approved"]]).trim().toLowerCase() !== "yes" || r[c["Live email sent"]]) return;
+  var band = String(r[c["Band"]]), contact = String(r[c["Contact name"]]), email = String(r[c["Email"]] || "").trim();
+  if (!band) return;
+  var cell = sh.getRange(row, c["Live email sent"] + 1);
+  if (!/@/.test(email)) { cell.setNote("No email address, so the artist was not told."); return; }
+  try {
+    mailArtist_(email, band + " is LIVE on the MAP Artists Corner",
+      "Hi " + contact + ",\n\n" +
+      "Good news: " + band + " is now live on the MAP Artists Corner.\n\n" +
+      "Your listing: " + SITE + "#" + String(r[c["Slug"]]) + "\n\n" +
+      "Venues, shacks and party hosts can now watch your videos, download your press kit " +
+      "and reach you directly on WhatsApp or by phone. MAP takes no cut: your gig, your fee.\n\n" +
+      "Get more bookings: share your listing link on your Instagram and in your WhatsApp groups.\n\n" +
+      "To change anything or take the listing down, just reply to this email.\n\n" +
+      "Moving Arts Program\n" + SITE);
+    cell.setValue(new Date());
+    cell.clearNote();
+  } catch (err) { cell.setNote("The email could not be sent (" + err + "). It is tried again every morning."); }
+}
+
+/* ---------- every morning: test everything, write only if something is broken ---------- */
+function daily() {
+  var h = health_();
+  CacheService.getScriptCache().remove("health");
+  if (!h.ok) mailMap_("Artists Corner: NEEDS FIXING", report_(h), []);
+  try {
+    var sh = tab_();
+    for (var row = 2; row <= sh.getLastRow(); row++) live_(sh, row);
+  } catch (e) {}
+  try {
+    var props = PropertiesService.getScriptProperties(), today = "count_" + Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd");
+    props.getKeys().forEach(function (k) { if (/^count_/.test(k) && k !== today) props.deleteProperty(k); });
+  } catch (e2) {}
+}
+
+function health_() {
+  var h = { sheet: "ok", drive: "ok", mail: "ok" };
+  try { cols_(tab_()); } catch (e) { h.sheet = String(e); }
+  try {
+    var f = folder_().createFile(Utilities.newBlob("test", "text/plain", "map-test.txt"));
+    try { f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } finally { f.setTrashed(true); }
+  } catch (e2) { h.drive = String(e2); }
+  try { if (MailApp.getRemainingDailyQuota() < 2) h.mail = "Today's Google email limit is used up. It comes back by itself within a day."; } catch (e3) { h.mail = String(e3); }
+  h.ok = h.sheet === "ok" && h.drive === "ok" && h.mail === "ok";
+  return h;
+}
+
+function report_(h) {
+  function line(name, v) { return name + ": " + (v === "ok" ? "working" : "BROKEN. " + v); }
+  return "Artists Corner sign-up form\n\n" + line("Saving to the Sheet", h.sheet) + "\n" + line("Saving photos and press kits", h.drive) + "\n" +
+    line("Sending emails", h.mail) + (h.ok ? "" : "\n\nCopy this email to Claude to get it fixed.");
 }
 
 function mailArtist_(to, subject, body) {
   MailApp.sendEmail({ to: to, subject: subject, body: body, name: "Moving Arts Program", replyTo: MAP_EMAIL });
 }
+function mailMap_(subject, body, attachments, replyTo) {
+  var m = { to: MAP_EMAIL, subject: subject, body: body };
+  if (attachments && attachments.length) m.attachments = attachments;
+  if (/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(String(replyTo || ""))) m.replyTo = String(replyTo);
+  try { MailApp.sendEmail(m); return true; } catch (e) { console.error(e); return false; }
+}
 
 /* ---------- helpers ---------- */
-/* Every header needs its own column; a new Google Sheet has only 26 (A to Z). */
-function fit_(sh) {
-  var have = sh.getMaxColumns();
-  if (have < HEADERS.length) sh.insertColumnsAfter(have, HEADERS.length - have);
-  return sh;
+/* The artists' tab, even if someone renamed it. */
+function tab_(make) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(TAB);
+  if (sh) return sh;
+  var other = ss.getSheets().filter(function (x) {
+    if (!x.getLastColumn()) return false;
+    var top = x.getRange(1, 1, 1, x.getLastColumn()).getValues()[0];
+    return top.indexOf("Band") >= 0 && top.indexOf("Approved") >= 0;
+  })[0];
+  if (other) return other;
+  if (make) return ss.insertSheet(TAB);
+  throw new Error("The \"" + TAB + "\" tab is missing");
+}
+/* Where each column is, by its title in row 1. Missing titles are added at the end. */
+function cols_(sh) {
+  var top = sh.getLastColumn() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(function (x) { return String(x).trim(); }) : [];
+  if (sh.getLastRow() > 1 && (top.indexOf("Band") < 0 || top.indexOf("Approved") < 0)) throw new Error("The titles in row 1 were changed");
+  var add = HEADERS.filter(function (h) { return top.indexOf(h) < 0; });
+  if (add.length) {
+    var need = top.length + add.length;
+    if (sh.getMaxColumns() < need) sh.insertColumnsAfter(sh.getMaxColumns(), need - sh.getMaxColumns());
+    sh.getRange(1, top.length + 1, 1, add.length).setValues([add]).setFontWeight("bold");
+    top = top.concat(add);
+  }
+  var c = {};
+  HEADERS.forEach(function (h) { c[h] = top.indexOf(h); });
+  return c;
+}
+/* The uploads folder; a new one if it was deleted. */
+function folder_() {
+  var props = PropertiesService.getScriptProperties(), id = props.getProperty("FOLDER_ID");
+  if (id) { try { var f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
+  var made = DriveApp.createFolder("MAP Artists Corner uploads");
+  props.setProperty("FOLDER_ID", made.getId());
+  return made;
+}
+function trash_(files) { files.forEach(function (f) { try { f.setTrashed(true); } catch (e) {} }); }
+function url_() { try { return SpreadsheetApp.getActiveSpreadsheet().getUrl(); } catch (e) { return ""; } }
+function bytes_(dataUrl) { try { return Utilities.base64Decode(String(dataUrl).replace(/^data:[^,]*,/, "")); } catch (e) { return null; } }
+/* A Google Drive or Docs link that sends visitors to the sign-in page is private. */
+function isPrivate_(u) {
+  if (!/^https:\/\/(drive|docs)\.google\.com\//.test(u)) return false;
+  try {
+    var r = UrlFetchApp.fetch(u, { followRedirects: false, muteHttpExceptions: true }), h = r.getHeaders(), code = r.getResponseCode();
+    return code === 401 || code === 403 || /accounts\.google\.com/.test(String(h.Location || h.location || ""));
+  } catch (e) { return false; }
+}
+/* Full number, digits only, or "" if it isn't one. Same rules as the page. */
+function phone_(raw) {
+  var s = String(raw || "").trim(), intl = /^(\+|00)/.test(s), n = s.replace(/\D/g, "").replace(/^00/, "");
+  if (!intl && /^0?[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
+  if (/^910[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
+  if (/^0/.test(n) || n.length < 8 || n.length > 15 || (!intl && n.length < 11) || (/^91/.test(n) && n.length !== 12)) return "";
+  return n;
+}
+function plain_(d) {
+  function l(x) { return Array.isArray(x) ? x.join(", ") : String(x || ""); }
+  return [["Artist", d.band], ["One line", d.pitch], ["Based in", d.city], ["Genre", l(d.genres)], ["Act", d.act], ["Originals / covers", d.rep],
+    ["Events", l(d.events)], ["Languages", d.languages], ["Contact", d.contact], ["Phone", d.phone ? "+" + String(d.phone).replace(/^\+/, "") : ""], ["Email", d.email],
+    ["Instagram", d.instagram], ["Videos", (Array.isArray(d.videos) ? d.videos : []).map(function (v) { return ytId_(v) ? "https://youtu.be/" + ytId_(v) : ""; }).join(" ")],
+    ["Press kit link", d.epkLink], ["About", d.about]]
+    .filter(function (x) { return String(x[1] || "").trim(); }).map(function (x) { return x[0] + ": " + clean_(x[1], 500); }).join("\n");
 }
 function clean_(s, max) {
   return String(s || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);

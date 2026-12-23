@@ -311,6 +311,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 .or{color:var(--phos-dim);font-size:16px;text-align:center;margin:-4px 0;}
 .count{display:block;text-align:right;color:var(--phos-dim);font-size:15px;margin-top:3px;}
 .count.full{color:var(--vu);}
+.ferr{display:block;color:#ff9ddb;font-size:17px;line-height:1.25;margin-top:5px;}
+.ferr::before{content:"\26A0\FE0E  ";}
+.fok{display:block;color:var(--phos);font-size:16px;line-height:1.25;margin-top:5px;overflow-wrap:anywhere;}
+.bad input:not([type=checkbox]):not([type=radio]),.bad select,.bad textarea{border-color:var(--mag);}
+.msg.note{border:1px solid #6b5f14;background:rgba(255,225,53,.06);color:#ffeeb0;margin:0 0 10px;}
+.msg .lnk{all:unset;cursor:pointer;text-decoration:underline;color:var(--vu);}
+.msg .lnk:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.msg ul{margin:6px 0 0;padding-left:20px;}
+.rescue{display:grid;gap:2px;}
+#done p{overflow-wrap:anywhere;}
 [hidden]{display:none !important;}
 </style>
 </head>
@@ -328,9 +338,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
     <p class="kicker">Your videos, your press kit and your booking contact on movingartsprogram.com.</p>
     <p class="updated">MAP checks every sign-up before it goes live, usually within a few days. Your phone number is not shown as text: people reach you through WhatsApp and Call buttons.</p>
 
-    <div id="done" class="msg ok" hidden>
-      <p style="margin:0 0 6px;color:var(--phos)">&#10003; Got it, thank you!</p>
-      <p style="margin:0">We've emailed you a confirmation (check spam too). MAP will check your listing, usually within a few days, and email you the moment it's live. Questions? Email <a href="mailto:movingartsp@gmail.com?subject=Artists%20Corner">movingartsp@gmail.com</a>.</p>
+    <noscript><div class="msg err">This form needs JavaScript, and it's switched off in your browser. Switch it on, or email your details and photo to movingartsp@gmail.com.</div></noscript>
+    <div id="top" class="msg note" role="status" hidden></div>
+    <div id="done" class="msg ok" role="status" tabindex="-1" hidden>
+      <p style="margin:0 0 6px;color:var(--phos)" id="doneT">&#10003; Got it, thank you!</p>
+      <p style="margin:0 0 6px" id="doneMail"></p>
+      <p style="margin:0 0 6px;color:var(--vu)" id="doneFix" hidden></p>
+      <p style="margin:0" id="doneNext"></p>
       <a class="btn" href="/artists/">SEE THE ARTISTS CORNER</a>
     </div>
 
@@ -378,13 +392,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
       <label>Photo * <small>(a live shot of you playing, landscape if you can. No posters, logos or screenshots: it goes on the stage billboard.)</small><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
       <label>EPK (press kit) as a PDF <small>(up to 10 MB)</small><input name="epk" type="file" accept="application/pdf,.pdf"></label>
       <p class="or">or</p>
-      <label>Link to your EPK <small>(Google Drive, Dropbox or your website)</small><input name="epkLink" type="url" placeholder="https://..."></label>
-      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label>Link to your EPK <small>(Google Drive, Dropbox or your website. For Drive: Share &rsaquo; General access &rsaquo; &ldquo;Anyone with the link&rdquo;)</small><input name="epkLink" type="url" placeholder="https://..."></label>
+      <div class="hp" aria-hidden="true"><label><input type="checkbox" name="robot" tabindex="-1">Leave this box empty</label></div>
       <label class="check"><input type="checkbox" name="consent" required>
         <span>I'm in this band or manage it. I agree that MAP shows this listing publicly on movingartsprogram.com, with WhatsApp and Call buttons that use my number, and that I can ask MAP to remove it any time.</span></label>
-      <div id="err" class="msg err" hidden></div>
-      <a class="btn" id="rescue" href="mailto:movingartsp@gmail.com" hidden>&#9993; EMAIL MY SIGN-UP TO MAP</a>
-      <button class="btn" type="submit" id="go">&#127928; SEND MY LISTING</button>
+      <div id="err" class="msg err" role="alert" hidden></div>
+      <button class="btn" type="submit" id="go" disabled>&#127928; SEND MY LISTING</button>
+      <div class="rescue" id="rescue" hidden>
+        <a class="btn" id="resMail" href="mailto:movingartsp@gmail.com">&#9993; EMAIL MY SIGN-UP TO MAP</a>
+        <button class="btn" type="button" id="resCopy">COPY MY DETAILS</button>
+      </div>
     </form>
 
     <div class="foot">
@@ -402,117 +419,271 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
 
 (function(){
   "use strict";
+  var MAIL = "movingartsp@gmail.com", DRAFT = "map_join_draft", KEEP_DAYS = 7;
   var DEMO = /[?&]demo=1/.test(location.search);
-  if(!SCRIPT_URL && !DEMO){ document.getElementById("f").hidden = true; var m = document.getElementById("err"); m.textContent = "Sign-ups open very soon. Meanwhile, email movingartsp@gmail.com to get on the list."; m.hidden = false; return; }
-  var f = document.getElementById("f"), errEl = document.getElementById("err"), go = document.getElementById("go");
+  function $(id){ return document.getElementById(id); }
+  var f = $("f"), errEl = $("err"), topEl = $("top"), go = $("go"), GO = go.innerHTML, sending = false;
 
-  function fail(m, field){ errEl.textContent = m; errEl.hidden = false; go.disabled = false; go.innerHTML = "&#127928; SEND MY LISTING"; if(field) field.focus(); else errEl.scrollIntoView({block:"center"}); }
-  /* The sign-up couldn't be saved: offer the same details as a ready-made email, so no artist is lost. */
-  function rescue(d, why){
-    mapTrack("artist_join_failed", {reason:why});
-    fail("Sorry, our form couldn't save your sign-up. Your answers are still here. Tap EMAIL MY SIGN-UP TO MAP: it opens an email with your details filled in. Attach your photo" + (d.epk ? " and EPK" : "") + ", then press send.");
-    var rows = [["Artist", d.band], ["One line", d.pitch], ["Based in", d.city], ["Genre", d.genres.join(", ")], ["Act", d.act], ["Originals / covers", d.rep], ["Events", d.events.join(", ")],
-      ["Languages", d.languages], ["Contact", d.contact], ["Phone", "+" + d.phone], ["Email", d.email], ["Instagram", d.instagram], ["Videos", d.videos.join(" ")], ["EPK link", d.epkLink], ["About", d.about]];
-    var body = rows.filter(function(x){ return x[1]; }).map(function(x){ return x[0] + ": " + x[1]; }).join("\r\n") +
-      "\r\n\r\nI agree that MAP shows this listing publicly, with WhatsApp and Call buttons that use my number.\r\n\r\nPlease attach: your photo" + (d.epk ? " and your EPK (PDF)" : "") + ".";
-    var a = document.getElementById("rescue");
-    a.href = "mailto:movingartsp@gmail.com?subject=" + encodeURIComponent("Artists Corner sign-up: " + d.band) + "&body=" + encodeURIComponent(body);
-    a.hidden = false;
+  if(!window.fetch || !window.Promise || !window.FileReader || !HTMLCanvasElement.prototype.toDataURL){
+    topEl.textContent = "This browser is too old for our form. Please open this page in an up-to-date Chrome or Safari, or email your details and photo to " + MAIL + ".";
+    topEl.hidden = false; return;
   }
-  document.getElementById("rescue").addEventListener("click", function(){ mapTrack("artist_join_email"); });
-  function readAs(file){ return new Promise(function(ok, no){ var r = new FileReader(); r.onload = function(){ ok(r.result); }; r.onerror = no; r.readAsDataURL(file); }); }
-  function ytId(u){ var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; }
+  if(!SCRIPT_URL && !DEMO){ f.hidden = true; topEl.textContent = "Sign-ups open very soon. Meanwhile, email " + MAIL + " to get on the list."; topEl.hidden = false; return; }
+  go.disabled = false;
 
+  function v(n){ return (f.elements[n].value || "").trim(); }
+  function boxes(n){ return Array.prototype.filter.call(f.querySelectorAll("input[name=" + n + "]"), function(x){ return x.checked; }).map(function(x){ return x.value; }); }
+  function newId(){ var a = new Uint8Array(4), s = ""; (window.crypto || {getRandomValues:function(b){ for(var i = 0; i < 4; i++) b[i] = Math.random() * 256; }}).getRandomValues(a); for(var i = 0; i < 4; i++) s += ("0" + a[i].toString(16)).slice(-2); return s; }
+
+  /* ---------- messages next to the box they are about ---------- */
+  function wrap(n){ var x = f.querySelector("[name=" + n + "]"); return x && (x.closest("fieldset") || x.closest("label")); }
+  function clear(n){ var w = wrap(n); if(!w) return; w.classList.remove("bad"); [].forEach.call(w.querySelectorAll(".ferr"), function(x){ x.remove(); }); [].forEach.call(w.querySelectorAll("[aria-invalid]"), function(x){ x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); }); }
+  function mark(n, m){
+    clear(n); var w = wrap(n); if(!w) return;
+    var e = document.createElement("span"); e.className = "ferr"; e.id = "e-" + n; e.textContent = m; w.appendChild(e); w.classList.add("bad");
+    var x = w.querySelector("[name=" + n + "]"); x.setAttribute("aria-invalid", "true"); x.setAttribute("aria-describedby", e.id);
+  }
+  function ok(n, m){ clear(n); var w = wrap(n), o = w.querySelector(".fok"); if(!m){ if(o) o.remove(); return; } if(!o){ o = document.createElement("span"); o.className = "fok"; w.appendChild(o); } o.textContent = m; }
+  function say(m){ errEl.textContent = m; errEl.hidden = !m; }
+  function goTo(n){ var w = wrap(n), x = f.querySelector("[name=" + n + "]"); if(!w) return; try{ x.focus({preventScroll:true}); }catch(e){} w.scrollIntoView({block:"center"}); }
+  f.addEventListener("input", function(e){ if(e.target.name) clear(e.target.name); $("rescue").hidden = true; save(); });
+  f.addEventListener("change", function(e){ if(e.target.name && e.target.type !== "file") clear(e.target.name);
+    if(e.target.name === "genre" && boxes("genre").length > 3){ e.target.checked = false; mark("genre", "Up to 3 genres, please. Untick one to choose another."); }
+    save(); });
+
+  /* ---------- what's typed is kept on this phone, so a refresh or a dropped call loses nothing ---------- */
+  var sid = newId(), timer;
+  var TEXT = ["band","pitch","place","city","languages","contact","phone","email","about","yt1","yt2","yt3","instagram","epkLink"], TICKS = ["genre","act","rep","events"];
+  function save(){ clearTimeout(timer); timer = setTimeout(function(){
+    if(DEMO || f.hidden) return;
+    var d = {t:Date.now(), sid:sid}; TEXT.forEach(function(n){ d[n] = f.elements[n].value; }); TICKS.forEach(function(n){ d[n] = boxes(n); });
+    try{ localStorage.setItem(DRAFT, JSON.stringify(d)); }catch(e){} }, 300); }
+  function forget(){ clearTimeout(timer); try{ localStorage.removeItem(DRAFT); }catch(e){} }
+  function place(){ $("cityOther").hidden = f.elements.place.value !== "other"; }
+  function count(){ var n = f.elements.pitch.value.length, pc = $("pitchCount"); pc.textContent = n + " / 60"; pc.classList.toggle("full", n >= 55); }
+  (function(){
+    var d; try{ d = JSON.parse(localStorage.getItem(DRAFT) || "null"); }catch(e){}
+    if(DEMO || !d || !(Date.now() - d.t < KEEP_DAYS * 864e5) || !(d.band || d.contact || d.email || d.pitch)) return;
+    TEXT.forEach(function(n){ if(typeof d[n] === "string") f.elements[n].value = d[n]; });
+    TICKS.forEach(function(n){ [].forEach.call(f.querySelectorAll("input[name=" + n + "]"), function(x){ x.checked = (d[n] || []).indexOf(x.value) >= 0; }); });
+    if(/^[0-9a-f]{8}$/.test(d.sid)) sid = d.sid;
+    topEl.textContent = "Welcome back! We kept what you typed. Please choose your photo and press kit again, then tick the box at the end. ";
+    var b = document.createElement("button"); b.type = "button"; b.className = "lnk"; b.textContent = "Start again";
+    b.addEventListener("click", function(){ forget(); f.reset(); sid = newId(); place(); count(); photo = epk = null; ok("photo"); ok("epk"); topEl.hidden = true; });
+    topEl.appendChild(b); topEl.hidden = false;
+  })();
+  place(); count();
+  f.elements.place.addEventListener("change", function(){ place(); if(this.value === "other") f.elements.city.focus(); });
+  f.elements.pitch.addEventListener("input", count);
+
+  /* ---------- photo and press kit: checked the moment they're chosen ---------- */
+  var photo = null, epk = null;            // {file, p: Promise of the data}
+  function read(file){ return new Promise(function(yes, no){ var r = new FileReader(); r.onload = function(){ yes(r.result); }; r.onerror = r.onabort = function(){ no(new Error("read")); }; r.readAsDataURL(file); }); }
+  function bad(m){ var e = new Error(m); e.say = m; return e; }
   /* Shrink the photo to 1000px wide JPEG on the phone: faster upload, and it drops the photo's location data. */
   function shrink(file){
-    return readAs(file).then(function(src){ return new Promise(function(ok, no){
-      var img = new Image();
+    if(/\.(hei[cf])$/i.test(file.name) && !/Safari/.test(navigator.userAgent.replace(/Chrome.*$/, ""))) return Promise.reject(bad("This is a HEIC photo, and this browser can't open it. Take a screenshot of the photo, or send it to yourself on WhatsApp, and choose that copy."));
+    return new Promise(function(yes, no){
+      var img = new Image(), u = URL.createObjectURL(file);
       img.onload = function(){
-        var s = Math.min(1, 1000 / Math.max(img.width, img.height));
-        var c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-        var x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-        ok(c.toDataURL("image/jpeg", 0.82));
+        try{
+          var big = Math.max(img.naturalWidth, img.naturalHeight);
+          if(big < 400) return no(bad("This photo is too small (" + img.naturalWidth + " × " + img.naturalHeight + "): it would look blurred on the stage. Please choose a bigger one."));
+          var s = Math.min(1, 1000 / big), c = document.createElement("canvas");
+          c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+          var x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+          var d = c.toDataURL("image/jpeg", 0.82);
+          if(!/^data:image\/jpeg;base64,.{500}/.test(d)) return no(bad("Your phone couldn't prepare this photo. Close other apps and try again, or choose a smaller photo."));
+          yes(d);
+        }catch(e){ no(bad("Your phone couldn't prepare this photo. Close other apps and try again, or choose a smaller photo.")); }
+        finally{ URL.revokeObjectURL(u); }
       };
-      img.onerror = function(){ no(new Error("photo")); };
-      img.src = src;
-    }); });
+      img.onerror = function(){ URL.revokeObjectURL(u); no(bad("We couldn't open this photo. Use a JPG or PNG. If it's in Google Photos or iCloud, download it to your phone first, then choose it.")); };
+      img.src = u;
+    });
+  }
+  function pdf(file){
+    if(!file.size) return Promise.reject(bad("This file is empty. If it's in Google Drive or iCloud, download it to your phone first, then choose it."));
+    if(file.size > 10 * 1024 * 1024) return Promise.reject(bad("Your EPK is " + Math.ceil(file.size / 1048576) + " MB, and the limit is 10 MB. Paste a link to it below instead."));
+    return read(file).then(function(d){
+      var head = ""; try{ head = atob(d.split(",")[1].slice(0, 1364)); }catch(e){}
+      if(head.indexOf("%PDF-") < 0) throw bad("That file isn't a PDF. Save it as a PDF and choose it again, or paste a link to it below.");
+      return d;
+    }, function(){ throw bad("We couldn't open this file. If it's in Google Drive or iCloud, download it to your phone first, or paste a link to it below."); });
+  }
+  function pick(n, fn, done){
+    f.elements[n].addEventListener("change", function(){
+      var file = this.files[0], o = file ? {file:file} : null;
+      if(n === "photo") photo = o; else epk = o;
+      clear(n); ok(n); if(!file) return;
+      ok(n, "Checking " + file.name + "…");
+      o.p = fn(file);
+      o.p.then(function(){ if((n === "photo" ? photo : epk) === o) ok(n, "✓ " + done + ": " + file.name); },
+               function(e){ if((n === "photo" ? photo : epk) !== o) return; ok(n); mark(n, e.say || "We couldn't open this file. Please choose it again."); mapTrack("artist_join_error", {field:n}); });
+    });
+  }
+  pick("photo", shrink, "Photo ready"); pick("epk", pdf, "Press kit ready");
+  if(/Instagram|FBAN|FBAV/i.test(navigator.userAgent)){
+    var t = document.createElement("div"); t.className = "msg note";
+    t.textContent = "If a \"Choose File\" button doesn't open, tap ⋮ or ⋯ at the top and choose \"Open in browser\".";
+    wrap("photo").parentNode.insertBefore(t, wrap("photo"));
   }
 
-  f.elements.place.addEventListener("change", function(){
-    var other = this.value === "other";
-    document.getElementById("cityOther").hidden = !other;
-    if(other) f.elements.city.focus();
-  });
-  var pc = document.getElementById("pitchCount");
-  f.elements.pitch.addEventListener("input", function(){
-    var n = this.value.length; pc.textContent = n + " / 60"; pc.classList.toggle("full", n >= 55);
-  });
+  /* ---------- checks ---------- */
+  function ytId(u){ var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; }
+  /* Same rules as phone_() in the script. Indian mobiles may leave out +91; every other number needs its country code. */
+  function phoneNo(raw){
+    var s = raw.trim(), intl = /^(\+|00)/.test(s), n = s.replace(/\D/g, "").replace(/^00/, "");
+    if(!intl && /^0?[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
+    if(/^910[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
+    if(/^0/.test(n) || n.length < 8 || n.length > 15 || (!intl && n.length < 11) || (/^91/.test(n) && n.length !== 12)) return "";
+    return n;
+  }
+  var TYPOS = {"gmial.com":"gmail.com","gmai.com":"gmail.com","gmal.com":"gmail.com","gnail.com":"gmail.com","gamil.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","gmail.om":"gmail.com","yaho.com":"yahoo.com","yahoo.con":"yahoo.com","hotmial.com":"hotmail.com","hotmail.con":"hotmail.com","outlook.con":"outlook.com"};
+  function link(u){ u = u.trim(); if(!u) return ""; if(/^http:\/\//i.test(u)) u = "https" + u.slice(4); else if(!/^https:\/\//i.test(u)) u = "https://" + u; return u.replace(/^https/i, "https"); }
 
-  f.querySelectorAll('input[name=genre]').forEach(function(box){
-    box.addEventListener("change", function(){
-      var on = f.querySelectorAll('input[name=genre]:checked');
-      if(on.length > 3){ box.checked = false; errEl.textContent = "Up to 3 genres, please."; errEl.hidden = false; } else errEl.hidden = true;
-    });
-  });
-
-  f.addEventListener("submit", function(e){
-    e.preventDefault(); errEl.hidden = true; document.getElementById("rescue").hidden = true;
-    var v = function(n){ return (f.elements[n].value || "").trim(); };
-    if(!v("band")) return fail("Please add your band or artist name.", f.elements.band);
-    if(!v("pitch")) return fail("Please add one line about your act.", f.elements.pitch);
-    var city = f.elements.place.value === "other" ? v("city") : f.elements.place.value;
-    if(!city) return fail(f.elements.place.value === "other" ? "Please add your city." : "Please choose where you're based.", f.elements.place.value === "other" ? f.elements.city : f.elements.place);
-    var genres = Array.prototype.filter.call(f.querySelectorAll('input[name=genre]'), function(x){ return x.checked; }).map(function(x){ return x.value; });
-    if(!genres.length) return fail("Please choose at least one genre.", f.querySelector('input[name=genre]'));
-    var act = (f.querySelector('input[name=act]:checked') || {}).value || "";
-    if(!act) return fail("Please choose how you play: solo, duo, trio, band or DJ.", f.querySelector('input[name=act]'));
-    var rep = (f.querySelector('input[name=rep]:checked') || {}).value || "";
-    if(!rep) return fail("Please choose originals, covers or both.", f.querySelector('input[name=rep]'));
-    var events = Array.prototype.filter.call(f.querySelectorAll('input[name=events]'), function(x){ return x.checked; }).map(function(x){ return x.value; });
-    if(!v("contact")) return fail("Please add a contact name.", f.elements.contact);
-    var phone = v("phone").replace(/\D/g, "");
-    if(phone.length === 10) phone = "91" + phone;
-    if(phone.length < 11 || phone.length > 15) return fail("Please give a full phone number, with country code (e.g. +91).", f.elements.phone);
-    if(!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return fail("Please add your email. MAP sends your confirmation there.", f.elements.email);
-    var vids = [];
+  function check(){
+    var bad = [], d = {};
+    function no(n, m){ if(!bad.some(function(b){ return b[0] === n; })) bad.push([n, m]); }
+    ["band","pitch","city","languages","contact","email","about"].forEach(function(n){ d[n] = v(n); });
+    if(!d.band) no("band", "Please add your band or artist name.");
+    if(!d.pitch) no("pitch", "Please add one line about your act.");
+    if(!f.elements.place.value) no("place", "Please choose where you're based.");
+    else if(f.elements.place.value !== "other") d.city = f.elements.place.value;
+    else if(!d.city) no("city", "Please add your city.");
+    d.genres = boxes("genre"); d.genre = d.genres[0]; d.act = boxes("act")[0] || ""; d.rep = boxes("rep")[0] || ""; d.events = boxes("events");
+    if(!d.genres.length) no("genre", "Please choose at least one genre.");
+    if(!d.act) no("act", "Please choose how you play: solo, duo, trio, band or DJ.");
+    if(!d.rep) no("rep", "Please choose originals, covers or both.");
+    if(!d.contact) no("contact", "Please add a contact name.");
+    var ph = phoneNo(v("phone")); d.phone = "+" + ph;
+    if(!v("phone")) no("phone", "Please add your WhatsApp or phone number.");
+    else if(!ph) no("phone", "This number isn't complete. Start with + and your country code, e.g. +91 98xxx xxxxx or +44 7xxx xxxxxx.");
+    var dom = d.email.split("@")[1] || "";
+    if(!d.email) no("email", "Please add your email. MAP sends your confirmation there.");
+    else if(!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) no("email", "This email isn't complete. It should look like name@gmail.com.");
+    else if(TYPOS[dom.toLowerCase()]) no("email", "Is there a typing slip? Did you mean " + d.email.split("@")[0] + "@" + TYPOS[dom.toLowerCase()] + "?");
+    d.videos = [];
     for(var i = 1; i <= 3; i++){
       var u = v("yt" + i); if(!u) continue;
-      if(/instagram\.com|instagr\.am/i.test(u)) return fail("That's an Instagram link. The video boxes take YouTube links only, and they're optional: leave them empty if your videos are on Instagram, and put your Instagram account in the Instagram box.", f.elements["yt" + i]);
-      if(!ytId(u)) return fail("The video boxes take YouTube links only (youtube.com or youtu.be), and they're optional. This one doesn't look right: " + u, f.elements["yt" + i]);
-      vids.push(u);
+      if(/instagram\.com|instagr\.am/i.test(u)) no("yt" + i, "That's an Instagram link. The video boxes take YouTube links only, and they're optional: leave them empty if your videos are on Instagram, and put your Instagram account in the Instagram box.");
+      else if(!ytId(u) && /youtube\.com\/(@|c\/|channel\/|user\/|playlist)/i.test(u)) no("yt" + i, "That's a link to a channel or playlist. Open one video, tap Share, then Copy link. Or leave this box empty.");
+      else if(!ytId(u)) no("yt" + i, "This isn't a YouTube video link (youtube.com or youtu.be). Open the video, tap Share, then Copy link. Or leave this box empty.");
+      else d.videos.push(u);
     }
-    var ig = v("instagram");
+    var ig = v("instagram"); d.instagram = "";
     if(ig){
-      if(/instagr(?:am\.com|\.am)\/(?:p|reels?|tv|stories|explore)\//i.test(ig)) return fail("That's a link to one Instagram post. Put your account instead: @yourband, or your profile link.", f.elements.instagram);
-      var h = ig.replace(/^.*instagr(?:am\.com|\.am)\//i, "").replace(/[\/?#].*$/, "").replace(/^@/, "");
-      if(!/^[A-Za-z0-9._]{1,30}$/.test(h)) return fail("Your Instagram doesn't look right. Put your account: @yourband, or your profile link (instagram.com/yourband).", f.elements.instagram);
-      ig = "@" + h;
+      var h = ig.replace(/^.*instagr(?:am\.com|\.am)\//i, "").replace(/[\/?#].*$/, "").replace(/^@\s*/, "");
+      if(/instagr(?:am\.com|\.am)\/(?:p|reels?|tv|stories|explore)\//i.test(ig)) no("instagram", "That's a link to one Instagram post. Put your account instead: @yourband, or your profile link.");
+      else if(!/^[A-Za-z0-9._]{1,30}$/.test(h)) no("instagram", "Your Instagram doesn't look right. Put your account: @yourband, or your profile link (instagram.com/yourband).");
+      else d.instagram = "@" + h;
     }
-    var epkFile = f.elements.epk.files[0], epkLink = v("epkLink");
-    var photoFile = f.elements.photo.files[0];
-    if(!photoFile) return fail("Please add a photo: a live shot of you playing works best.", f.elements.photo);
-    if(!epkFile && !epkLink) return fail("Please upload your EPK as a PDF, or paste a link to it.", f.elements.epk);
-    if(epkFile && !/pdf$/i.test(epkFile.type || epkFile.name)) return fail("The EPK must be a PDF.", f.elements.epk);
-    if(epkFile && epkFile.size > 10 * 1024 * 1024) return fail("Your EPK is over 10 MB. Paste a link to it instead.", f.elements.epkLink);
-    if(epkLink && !/^https:\/\//.test(epkLink)) return fail("The EPK link should start with https://", f.elements.epkLink);
-    if(!f.elements.consent.checked) return fail("Please tick the box to agree.", f.elements.consent);
+    if(!photo) no("photo", "Please add a photo: a live shot of you playing works best.");
+    d.epkLink = link(v("epkLink"));
+    if(!epk && !d.epkLink) no("epk", "Please upload your EPK as a PDF, or paste a link to it below.");
+    if(d.epkLink && !/^https:\/\/[^\s"'<>\/]+\.[^\s"'<>]{2,280}$/.test(d.epkLink)) no("epkLink", "This link doesn't look right. Open your press kit, copy its address and paste it here. It should start with https://");
+    if(!f.elements.consent.checked) no("consent", "Please tick this box to agree.");
+    d.consent = true; d.website = f.elements.robot.checked ? "robot" : ""; d.sid = sid;
+    return {bad:bad, d:d};
+  }
+  function show(bad){
+    bad.forEach(function(b){ mark(b[0], b[1]); });
+    say(bad.length === 1 ? bad[0][1] : bad.length + " things to fix. Each one is marked in pink above.");
+    goTo(bad[0][0]); mapTrack("artist_join_error", {field:bad.map(function(b){ return b[0]; }).join(",").slice(0, 90)});
+  }
 
-    go.disabled = true; go.textContent = "SENDING… DON'T CLOSE THIS PAGE";
-    var data = null;
-    Promise.all([photoFile ? shrink(photoFile) : "", epkFile ? readAs(epkFile) : ""]).then(function(r){
-      data = {band:v("band"), city:city, pitch:v("pitch"), act:act, rep:rep, events:events, languages:v("languages"), genre:genres[0], genres:genres, contact:v("contact"), phone:phone, email:v("email"),
-        about:v("about"), videos:vids, instagram:ig, photo:r[0], epk:r[1], epkLink:epkLink,
-        consent:true, website:v("website")};
-      mapTrack("artist_join_submit", {genre:genres.join(", ")});
-      if(DEMO){ return new Promise(function(ok){ setTimeout(function(){ ok({ok:true}); }, 800); }); }
-      return fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(data)})
-        .then(function(res){ return res.json(); });
-    }).then(function(d){
-      if(!d || !d.ok) return (d && d.error && !/^Something went wrong/.test(d.error)) ? fail(d.error) : rescue(data, "server");
-      f.hidden = true; document.getElementById("done").hidden = false; window.scrollTo(0, 0);
-      mapTrack("artist_join_done");
-    }).catch(function(){ if(data) return rescue(data, "network"); fail("Couldn't read your photo or EPK. Please choose the file again, or email movingartsp@gmail.com."); });
+  /* ---------- sending ---------- */
+  function busy(on){ sending = on; go.disabled = on; if(!on) go.innerHTML = GO; }
+  window.addEventListener("beforeunload", function(e){ if(sending){ e.preventDefault(); e.returnValue = ""; } });
+  function post(body){
+    var c = window.AbortController ? new AbortController() : null, t = c && setTimeout(function(){ c.abort(); }, 180000);
+    return fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:body, signal:c ? c.signal : undefined})
+      .then(function(r){ return r.text(); }).then(function(x){ clearTimeout(t); try{ return JSON.parse(x); }catch(e){ throw new Error("reply"); } }, function(e){ clearTimeout(t); throw e; });
+  }
+  /* No answer, or a Google error page: try once more by itself. The same ID goes along, so it can't be listed twice. */
+  function send(body){
+    return post(body).catch(function(){ go.textContent = "TRYING AGAIN… DON'T CLOSE THIS PAGE"; return new Promise(function(yes){ setTimeout(yes, 2500); }).then(function(){ return post(body); }); });
+  }
+
+  f.addEventListener("submit", function(e){
+    e.preventDefault(); if(sending) return;
+    say(""); $("rescue").hidden = true;
+    var c = check(), d = c.d;
+    if(c.bad.length) return show(c.bad);
+    if(navigator.onLine === false) return say("You're offline. Your answers are safe on this page: get back online, then press the button again.");
+    busy(true); go.textContent = "GETTING YOUR PHOTO READY…";
+    var slow;
+    photo.p.then(function(x){ d.photo = x; }, function(e){ throw {field:"photo", say:e.say}; })
+      .then(function(){ return epk ? epk.p.then(function(x){ d.epk = x; }, function(e){ throw {field:"epk", say:e.say}; }) : null; })
+      .then(function(){
+        go.textContent = "SENDING… DON'T CLOSE THIS PAGE";
+        slow = setTimeout(function(){ if(sending) say("Still sending. On a slow connection this can take a few minutes: please keep this page open."); }, 15000);
+        mapTrack("artist_join_submit", {genre:d.genres.join(", ")});
+        if(DEMO) return new Promise(function(yes){ setTimeout(function(){ yes({ok:true, mailed:true}); }, 800); });
+        return send(JSON.stringify(d));
+      })
+      .then(function(r){
+        clearTimeout(slow); busy(false); say("");
+        if(r && r.ok) return finish(d, r);
+        r = r || {};
+        if(r.field && wrap(r.field)){ if(r.field === "photo" || r.field === "epk") ok(r.field); return show([[r.field, r.error]]); }
+        if(r.code === "dup" || /already have this sign-up/i.test(r.error || "")){ mapTrack("artist_join_dup"); return say(r.error); }
+        if(r.code === "cut" || r.code === "busy" || !r.error || /^(Something went wrong|Too many)/.test(r.error)) return rescue(d, r.code || "server");
+        say(r.error); mapTrack("artist_join_error", {field:"script"});
+      })
+      .catch(function(e){
+        clearTimeout(slow); busy(false); say("");
+        if(e && e.field) return show([[e.field, e.say || "We couldn't open this file. Please choose it again."]]);
+        rescue(d, navigator.onLine === false ? "offline" : "network");
+      });
   });
+
+  function finish(d, r){
+    forget(); f.hidden = true; topEl.hidden = true;
+    $("doneT").textContent = r.again ? "✓ We already have this sign-up. Nothing more to do." : "✓ Got it, " + d.band + "! Your sign-up is saved.";
+    $("doneMail").textContent = r.mailed === false
+      ? "We couldn't send you a confirmation email, but there's no need to sign up again: MAP has your details and will write to " + d.email + "."
+      : "We've emailed a confirmation to " + d.email + ". Not there in 10 minutes? Look in spam. If that address is wrong, tell us at " + MAIL + ".";
+    if(r.epkPrivate){ $("doneFix").textContent = "One thing to fix: your press kit link looks private, so venues can't open it. In Google Drive tap Share, then General access, and choose \"Anyone with the link\"."; $("doneFix").hidden = false; }
+    $("doneNext").textContent = "What happens next: MAP checks your listing, usually within a few days, and emails you the moment it's live. Venues will reach you on " + d.phone + ". Questions or changes: " + MAIL + ".";
+    $("done").hidden = false; window.scrollTo(0, 0); try{ $("done").focus({preventScroll:true}); }catch(e){}
+    mapTrack("artist_join_done");
+  }
+
+  /* ---------- it couldn't be saved: the same details as a ready-made email, so no artist is lost ---------- */
+  var details = "";
+  function rescue(d, why){
+    mapTrack("artist_join_failed", {reason:why});
+    var rows = [["Artist", d.band], ["One line", d.pitch], ["Based in", d.city], ["Genre", d.genres.join(", ")], ["Act", d.act], ["Originals / covers", d.rep], ["Events", d.events.join(", ")],
+      ["Languages", d.languages], ["Contact", d.contact], ["Phone", d.phone], ["Email", d.email], ["Instagram", d.instagram], ["Videos", d.videos.join(" ")], ["EPK link", d.epkLink], ["About", d.about]];
+    details = rows.filter(function(x){ return x[1]; }).map(function(x){ return x[0] + ": " + x[1]; }).join("\r\n") +
+      "\r\n\r\nI agree that MAP shows this listing publicly, with WhatsApp and Call buttons that use my number.\r\n\r\nPlease attach: your photo" + (epk ? " and your EPK (PDF)" : "") + ".";
+    $("resMail").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Artists Corner sign-up: " + d.band) + "&body=" + encodeURIComponent(details);
+    say((why === "offline" ? "Your connection dropped, so we can't tell if your sign-up reached us. "
+        : why === "network" ? "We got no answer from our sign-up desk, so we can't tell if your sign-up reached us. "
+        : why === "busy" ? "We've had a lot of sign-ups today and the desk is full. "
+        : "Sorry, our form couldn't save your sign-up. The fault is ours, not yours. ") +
+      "Your answers are still here. " + (why === "busy" ? "Try again tomorrow" : "Press SEND MY LISTING again (you won't be listed twice)") +
+      ", or tap EMAIL MY SIGN-UP TO MAP: it opens an email with your details filled in. Attach your photo" + (epk ? " and EPK" : "") +
+      " and press send. No email app on this phone? Tap COPY MY DETAILS and paste them in an email to " + MAIL + ".");
+    $("rescue").hidden = false; errEl.scrollIntoView({block:"center"});
+  }
+  $("resMail").addEventListener("click", function(){ mapTrack("artist_join_email"); });
+  $("resCopy").addEventListener("click", function(){
+    var b = this;
+    function yes(){ b.textContent = "COPIED"; setTimeout(function(){ b.textContent = "COPY MY DETAILS"; }, 2500); }
+    function old(){ var t = document.createElement("textarea"); t.value = details; document.body.appendChild(t); t.select(); var k = false; try{ k = document.execCommand("copy"); }catch(e){} t.remove(); if(k) yes(); else b.textContent = "COULDN'T COPY: USE EMAIL"; }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(details).then(yes, old); else old();
+    mapTrack("artist_join_copy");
+  });
+
+  /* ---------- is the sign-up desk awake? Say so before anyone fills in a long form ---------- */
+  if(!DEMO) fetch(SCRIPT_URL + "?action=health").then(function(r){ return r.json(); }).then(function(h){
+    if(h && h.canSave === false && !sending && !f.hidden){
+      var p = document.createElement("div"); p.className = "msg note"; p.textContent = "Our sign-up desk has a problem right now, and we're on it. You can still fill in the form: if it can't be saved, it turns into an email to MAP with everything filled in.";
+      topEl.parentNode.insertBefore(p, topEl); mapTrack("artist_join_desk_down");
+    }
+  }).catch(function(){});
 })();
 </script>
 
