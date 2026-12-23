@@ -305,12 +305,42 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 .check{display:flex;gap:10px;align-items:flex-start;font-size:17px;color:#cfe9cf;}
 .check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--phos);}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+/* same tie-dye border as the Grateful Dead page */
+.tip{border:2px solid transparent;border-radius:var(--r-md);padding:12px 14px 10px;margin:12px 0 14px;
+  background:linear-gradient(#0a1f0a,#0a1f0a) padding-box,linear-gradient(90deg,#ff2fb0,#ff7a00,#ffe135,#7CFC00,#00d2ff,#7a5cff,#ff2fb0) border-box;}
+.tip-big{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(20px,5.4vw,28px);line-height:1.15;color:#fff;text-align:center;margin:0 0 8px;text-shadow:0 0 14px rgba(255,47,176,.6);}
+.tip-big span{white-space:nowrap;}
+.tip p{margin:0 0 7px;font-size:18px;line-height:1.3;color:#e6ffe6;}
+.tip b{font-weight:400;color:var(--vu);}
+.tip .tip-end{margin:0;text-align:center;color:#ffd7ef;text-wrap:balance;}
 .msg{border-radius:var(--r-sm);padding:10px 12px;font-size:18px;}
 .msg.err{border:1px solid var(--mag);background:rgba(255,47,176,.08);color:#ffd7ef;}
 .msg.ok{border:1px solid var(--phos);background:rgba(124,252,0,.08);color:var(--phos);}
 .or{color:var(--phos-dim);font-size:16px;text-align:center;margin:-4px 0;}
 .count{display:block;text-align:right;color:var(--phos-dim);font-size:15px;margin-top:3px;}
 .count.full{color:var(--vu);}
+.ferr{display:block;color:#ff9ddb;font-size:17px;line-height:1.25;margin-top:5px;}
+.check{flex-wrap:wrap;}
+.check > span:not(.ferr){flex:1;min-width:0;}
+.check .ferr{flex-basis:100%;margin-top:0;}
+.ferr::before{content:"\26A0\FE0E  ";}
+.fok{display:block;color:var(--phos);font-size:16px;line-height:1.25;margin-top:5px;overflow-wrap:anywhere;}
+.bad input:not([type=checkbox]):not([type=radio]),.bad select,.bad textarea{border-color:var(--mag);}
+.msg.note{border:1px solid #6b5f14;background:rgba(255,225,53,.06);color:#ffeeb0;margin:0 0 10px;}
+.msg .lnk{all:unset;cursor:pointer;text-decoration:underline;color:var(--vu);}
+.msg .lnk:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
+.msg ul{margin:6px 0 0;padding-left:20px;}
+.tel{display:grid;grid-template-columns:auto 1fr;gap:7px;margin-top:4px;}
+.tel input{margin:0;min-width:0;}
+.cc{position:relative;display:block;min-width:92px;color:#e6ffe6;background:var(--lcd-deep);border:1px solid var(--phos-line);border-radius:var(--r-sm);padding:8px 26px 8px 10px;font-size:19px;line-height:1.2;white-space:nowrap;}
+.cc::after{content:"\25BE";position:absolute;right:9px;top:8px;color:var(--phos);}
+.cc select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+.cc:focus-within{outline:2px solid var(--phos);outline-offset:1px;}
+.bad .cc{border-color:var(--mag);}
+.msg .fix{all:unset;cursor:pointer;display:block;padding:5px 0;text-decoration:underline;color:#ffd7ef;}
+.msg .fix:focus-visible{outline:2px solid var(--vu);}
+.rescue{display:grid;gap:2px;}
+#done p{overflow-wrap:anywhere;}
 [hidden]{display:none !important;}
 </style>
 </head>
@@ -328,23 +358,38 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
     <p class="kicker">Your videos, your press kit and your booking contact on movingartsprogram.com.</p>
     <p class="updated">MAP checks every sign-up before it goes live, usually within a few days. Your phone number is not shown as text: people reach you through WhatsApp and Call buttons.</p>
 
-    <div id="done" class="msg ok" hidden>
-      <p style="margin:0 0 6px;color:var(--phos)">&#10003; Got it, thank you!</p>
-      <p style="margin:0">We've emailed you a confirmation (check spam too). MAP will check your listing, usually within a few days, and email you the moment it's live. Questions? Email <a href="mailto:movingartsp@gmail.com?subject=Artists%20Corner">movingartsp@gmail.com</a>.</p>
+    <noscript><div class="msg err">This form needs JavaScript, and it's switched off in your browser. Switch it on, or email your details and photo to movingartsp@gmail.com.</div></noscript>
+    <div id="top" class="msg note" role="status" hidden></div>
+    <div id="done" class="msg ok" role="status" tabindex="-1" hidden>
+      <p style="margin:0 0 6px;color:var(--phos)" id="doneT">&#10003; Got it, thank you!</p>
+      <p style="margin:0 0 6px" id="doneMail"></p>
+      <p style="margin:0 0 6px;color:var(--vu)" id="doneFix" hidden></p>
+      <p style="margin:0" id="doneNext"></p>
       <a class="btn" href="/artists/">SEE THE ARTISTS CORNER</a>
     </div>
 
     <form id="f" novalidate>
+      <div class="tip">
+        <div class="tip-big"><span>Good pics.</span> <span>Good showreel.</span> <span>Good press kit.</span></div>
+        <p>This is how venues and organisers meet you, before they ever hear you live. So before you put anything here, please make sure it's the good stuff.</p>
+        <p><b>Photo:</b> sharp, well lit, you in your element. Not a dark shot from the back of the room.</p>
+        <p><b>Showreel:</b> your best live video goes first, with clean sound. The first few seconds do the talking.</p>
+        <p><b>Press kit (EPK):</b> short and up to date. Who you are, your line-up, what you need on stage.</p>
+        <p class="tip-end">You've put years into your music. Let it show here. We're rooting for you!</p>
+      </div>
       <label>Band or artist name *<input name="band" maxlength="80" required autocomplete="organization"></label>
       <label>One line about your act * <small>(up to 60 characters: this shows on the stage billboard)</small><input name="pitch" maxlength="60" required placeholder="e.g. Soulful Bollywood and ghazals, solo or with band"><span class="count" id="pitchCount">0 / 60</span></label>
       <div class="row2">
-        <label>Based in *<select name="place" required>
+        <label>Country you're based in *<select name="country" required autocomplete="country"><option value="">Choose&hellip;</option></select></label>
+        <label id="placeBox" hidden>Where in India *<select name="place">
           <option value="">Choose&hellip;</option>
           <option>North Goa</option><option>South Goa</option><option>Goa (North &amp; South)</option>
           <option>Mumbai</option><option>Bengaluru</option><option>Delhi NCR</option><option>Pune</option>
-          <option value="other">Other city&hellip;</option>
+          <option>Hyderabad</option><option>Chennai</option><option>Kolkata</option>
+          <option value="other">Another city&hellip;</option>
         </select></label>
-        <label id="cityOther" hidden>Your city *<input name="city" maxlength="60" placeholder="e.g. Kolkata, London"></label>
+        <label id="cityOther" hidden>Your city *<input name="city" maxlength="60" list="cities" placeholder="Start typing&hellip;" autocomplete="off"></label>
+        <datalist id="cities"></datalist>
       </div>
       <fieldset class="genres" id="genres">
         <legend>Genre * <small>(choose up to 3)</small></legend>
@@ -365,7 +410,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
       <label>Languages you sing in <small>(optional)</small><input name="languages" maxlength="60" placeholder="e.g. English, Hindi, Konkani"></label>
       <div class="row2">
         <label>Booking contact name *<input name="contact" maxlength="60" required autocomplete="name"></label>
-        <label>WhatsApp / phone number * <small>with country code</small><input name="phone" type="tel" inputmode="tel" required placeholder="+91 98xxx xxxxx" autocomplete="tel"></label>
+        <div class="fld"><label for="phone">WhatsApp / phone number *</label>
+          <div class="tel"><span class="cc"><span id="ccShow" aria-hidden="true">Code</span><select name="dial" aria-label="Country code" autocomplete="tel-country-code"><option value="">Choose the country code&hellip;</option></select></span><input id="phone" name="phone" type="tel" inputmode="tel" required placeholder="Your number" autocomplete="tel"></div></div>
       </div>
       <label>Email * <small>(not shown; MAP writes to you only here)</small><input name="email" type="email" maxlength="200" required autocomplete="email"></label>
       <label>About you <small>(up to 400 characters: style, line-up, where you've played)</small><textarea name="about" maxlength="400"></textarea></label>
@@ -376,19 +422,24 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
       </div>
       <label>Instagram <small>(your account, not a post: @name or your profile link)</small><input name="instagram" maxlength="100" placeholder="@yourband"></label>
       <label>Photo * <small>(a live shot of you playing, landscape if you can. No posters, logos or screenshots: it goes on the stage billboard.)</small><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
-      <label>EPK (press kit) as a PDF <small>(up to 10 MB)</small><input name="epk" type="file" accept="application/pdf,.pdf"></label>
+      <label>EPK (press kit) as a PDF <small>(optional, up to 10 MB. It helps venues book you)</small><input name="epk" type="file" accept="application/pdf,.pdf"></label>
       <p class="or">or</p>
-      <label>Link to your EPK <small>(Google Drive, Dropbox or your website)</small><input name="epkLink" type="url" placeholder="https://..."></label>
-      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label>Link to your EPK <small>(optional: Google Drive, Dropbox or your website. For Drive: Share &rsaquo; General access &rsaquo; &ldquo;Anyone with the link&rdquo;)</small><input name="epkLink" type="url" placeholder="https://..."></label>
+      <div class="hp" aria-hidden="true"><label><input type="checkbox" name="robot" tabindex="-1">Leave this box empty</label></div>
       <label class="check"><input type="checkbox" name="consent" required>
         <span>I'm in this band or manage it. I agree that MAP shows this listing publicly on movingartsprogram.com, with WhatsApp and Call buttons that use my number, and that I can ask MAP to remove it any time.</span></label>
-      <div id="err" class="msg err" hidden></div>
-      <button class="btn" type="submit" id="go">&#127928; SEND MY LISTING</button>
+      <div id="err" class="msg err" role="alert" hidden></div>
+      <button class="btn" type="submit" id="go" disabled>&#127928; SEND MY LISTING</button>
+      <div class="rescue" id="rescue" hidden>
+        <a class="btn" id="resMail" href="mailto:movingartsp@gmail.com">&#9993; EMAIL MY SIGN-UP TO MAP</a>
+        <button class="btn" type="button" id="resCopy">COPY MY DETAILS</button>
+      </div>
     </form>
 
     <div class="foot">
       Free for artists. MAP doesn't take a cut of bookings made directly with you.<br><br>
-      <a href="/">Home</a> &middot; <a href="/artists/">Artists Corner</a> &middot; <a href="/policies/">Policies</a>
+      <a href="/">Home</a> &middot; <a href="/artists/">Artists Corner</a> &middot; <a href="/policies/">Policies</a><br><br>
+      City names: <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0)
     </div>
   </div>
 </div>
@@ -401,103 +452,343 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
 
 (function(){
   "use strict";
+  var MAIL = "movingartsp@gmail.com", DRAFT = "map_join_draft", KEEP_DAYS = 7;
   var DEMO = /[?&]demo=1/.test(location.search);
-  if(!SCRIPT_URL && !DEMO){ document.getElementById("f").hidden = true; var m = document.getElementById("err"); m.textContent = "Sign-ups open very soon. Meanwhile, email movingartsp@gmail.com to get on the list."; m.hidden = false; return; }
-  var f = document.getElementById("f"), errEl = document.getElementById("err"), go = document.getElementById("go");
+  function $(id){ return document.getElementById(id); }
+  var f = $("f"), errEl = $("err"), topEl = $("top"), go = $("go"), GO = go.innerHTML, sending = false;
 
-  function fail(m, field){ errEl.textContent = m; errEl.hidden = false; go.disabled = false; go.innerHTML = "&#127928; SEND MY LISTING"; if(field) field.focus(); else errEl.scrollIntoView({block:"center"}); }
-  function readAs(file){ return new Promise(function(ok, no){ var r = new FileReader(); r.onload = function(){ ok(r.result); }; r.onerror = no; r.readAsDataURL(file); }); }
-  function ytId(u){ var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; }
+  if(!window.fetch || !window.Promise || !window.FileReader || !HTMLCanvasElement.prototype.toDataURL){
+    topEl.textContent = "This browser is too old for our form. Please open this page in an up-to-date Chrome or Safari, or email your details and photo to " + MAIL + ".";
+    topEl.hidden = false; return;
+  }
+  if(!SCRIPT_URL && !DEMO){ f.hidden = true; topEl.textContent = "Sign-ups open very soon. Meanwhile, email " + MAIL + " to get on the list."; topEl.hidden = false; return; }
+  go.disabled = false;
 
-  /* Shrink the photo to 1000px wide JPEG on the phone: faster upload, and it drops the photo's location data. */
-  function shrink(file){
-    return readAs(file).then(function(src){ return new Promise(function(ok, no){
-      var img = new Image();
-      img.onload = function(){
-        var s = Math.min(1, 1000 / Math.max(img.width, img.height));
-        var c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
-        var x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-        ok(c.toDataURL("image/jpeg", 0.82));
-      };
-      img.onerror = function(){ no(new Error("photo")); };
-      img.src = src;
-    }); });
+  function v(n){ return (f.elements[n].value || "").trim(); }
+  function boxes(n){ return Array.prototype.filter.call(f.querySelectorAll("input[name=" + n + "]"), function(x){ return x.checked; }).map(function(x){ return x.value; }); }
+  function newId(){ var a = new Uint8Array(4), s = ""; (window.crypto || {getRandomValues:function(b){ for(var i = 0; i < 4; i++) b[i] = Math.random() * 256; }}).getRandomValues(a); for(var i = 0; i < 4; i++) s += ("0" + a[i].toString(16)).slice(-2); return s; }
+
+  /* ---------- countries: ISO | name | dialling code | how many digits a number has | prefix used only inside the country | longest mobile number (0: no number there begins with its own code) ---------- */
+  var WORLD = "AF|Afghanistan|93|9|0|0;AX|Åland Islands|358|6.7.8.9.10|0|10;AL|Albania|355|8.9|0|0;DZ|Algeria|213|8.9|0|0;AS|American Samoa|1|10|1|0;AD|Andorra|376|6.9||9;AO|Angola|244|9||9;AI|Anguilla|1|10|1|0;AG|Antigua & Barbuda|1|10|1|0;AR|Argentina|54|10.11|0|0;AM|Armenia|374|8|0|0;AW|Aruba|297|7||0;AC|Ascension Island|247|5||5;AU|Australia|61|9|0|0;AT|Austria|43|7.8.9.10.11.12.13|0|13;AZ|Azerbaijan|994|9|0|9;BS|Bahamas|1|10|1|0;BH|Bahrain|973|8||8;BD|Bangladesh|880|7.8.9.10|0|0;BB|Barbados|1|10|1|0;BY|Belarus|375|9|8|0;BE|Belgium|32|8.9|0|0;BZ|Belize|501|7||7;BJ|Benin|229|10||0;BM|Bermuda|1|10|1|0;BT|Bhutan|975|7.8||0;BO|Bolivia|591|8|0|0;BA|Bosnia & Herzegovina|387|8.9|0|9;BW|Botswana|267|7.8||0;BR|Brazil|55|10.11|0|11;IO|British Indian Ocean Territory|246|7||0;VG|British Virgin Islands|1|10|1|0;BN|Brunei|673|7||0;BG|Bulgaria|359|7.8.9|0|9;BF|Burkina Faso|226|8||0;BI|Burundi|257|8||0;KH|Cambodia|855|8.9|0|9;CM|Cameroon|237|9||0;CA|Canada|1|10|1|0;CV|Cape Verde|238|7||7;BQ|Caribbean Netherlands|599|7||0;KY|Cayman Islands|1|10|1|0;CF|Central African Republic|236|8||0;TD|Chad|235|8||0;CL|Chile|56|9||0;CN|China|86|7.8.9.10.11|0|0;CX|Christmas Island|61|9|0|0;CC|Cocos Islands|61|9|0|0;CO|Colombia|57|8.10|0|0;KM|Comoros|269|7||0;CG|Congo|242|9||0;CK|Cook Islands|682|5||0;CR|Costa Rica|506|8||8;HR|Croatia|385|8.9|0|0;CU|Cuba|53|7.8.10|0|8;CW|Curaçao|599|7.8||0;CY|Cyprus|357|8||0;CZ|Czechia|420|9||0;DK|Denmark|45|8||8;DJ|Djibouti|253|8||0;DM|Dominica|1|10|1|0;DO|Dominican Republic|1|10|1|0;CD|DR Congo|243|7.8.9.10|0|9;EC|Ecuador|593|8.9|0|0;EG|Egypt|20|8.9.10|0|0;SV|El Salvador|503|8||8;GQ|Equatorial Guinea|240|9||0;ER|Eritrea|291|7|0|0;EE|Estonia|372|7.8||0;SZ|Eswatini|268|8||0;ET|Ethiopia|251|9|0|9;FK|Falkland Islands|500|5||5;FO|Faroe Islands|298|6||6;FJ|Fiji|679|7||7;FI|Finland|358|6.7.8.9.10|0|10;FR|France|33|9|0|9;GF|French Guiana|594|9|0|9;PF|French Polynesia|689|8||0;GA|Gabon|241|7.8||8;GM|Gambia|220|7.9||9;GE|Georgia|995|9|0|0;DE|Germany|49|7.8.9.10.11.12.13.14.15|0|11;GH|Ghana|233|9|0|9;GI|Gibraltar|350|8||0;GR|Greece|30|10||0;GL|Greenland|299|6||6;GD|Grenada|1|10|1|0;GP|Guadeloupe|590|9|0|9;GU|Guam|1|10|1|0;GT|Guatemala|502|8||8;GG|Guernsey|44|10|0|0;GN|Guinea|224|8.9||0;GW|Guinea-Bissau|245|9||0;GY|Guyana|592|7||0;HT|Haiti|509|8||0;HN|Honduras|504|8||0;HK|Hong Kong|852|8||0;HU|Hungary|36|8.9|06|0;IS|Iceland|354|7.9||0;IN|India|91|10|0|10;ID|Indonesia|62|7.8.9.10.11.12|0|12;IR|Iran|98|7.10|0|0;IQ|Iraq|964|8.9.10|0|0;IE|Ireland|353|7.8.9.10|0|0;IM|Isle of Man|44|10|0|0;IL|Israel|972|8.9.11.12|0|0;IT|Italy|39|7.8.9.10.11.12||10;CI|Ivory Coast|225|10||0;JM|Jamaica|1|10|1|0;JP|Japan|81|9.10|0|0;JE|Jersey|44|10|0|0;JO|Jordan|962|8.9|0|0;KZ|Kazakhstan|7|10|8|10;KE|Kenya|254|7.8.9|0|0;KI|Kiribati|686|8|0|0;XK|Kosovo|383|8.9.10.11.12|0|8;KW|Kuwait|965|8||8;KG|Kyrgyzstan|996|9|0|9;LA|Laos|856|8.9.10|0|0;LV|Latvia|371|8||0;LB|Lebanon|961|7.8|0|8;LS|Lesotho|266|8||8;LR|Liberia|231|7.8.9|0|0;LY|Libya|218|9|0|9;LI|Liechtenstein|423|7.9|0|0;LT|Lithuania|370|8|0|8;LU|Luxembourg|352|7.8.9.10.11||0;MO|Macao|853|8||8;MG|Madagascar|261|9|0|0;MW|Malawi|265|7.9|0|0;MY|Malaysia|60|8.9.10|0|0;MV|Maldives|960|7||7;ML|Mali|223|8||0;MT|Malta|356|8||0;MH|Marshall Islands|692|7|1|0;MQ|Martinique|596|9|0|9;MR|Mauritania|222|8||8;MU|Mauritius|230|7.8||0;YT|Mayotte|262|9|0|9;MX|Mexico|52|10||0;FM|Micronesia|691|7||0;MD|Moldova|373|8|0|8;MC|Monaco|377|8.9|0|9;MN|Mongolia|976|8.9.10|0|8;ME|Montenegro|382|8|0|0;MS|Montserrat|1|10|1|0;MA|Morocco|212|9|0|0;MZ|Mozambique|258|8.9||0;MM|Myanmar|95|7.8.9.10|0|10;NA|Namibia|264|8.9|0|0;NR|Nauru|674|7||0;NP|Nepal|977|8.10|0|0;NL|Netherlands|31|9.11|0|11;NC|New Caledonia|687|6||0;NZ|New Zealand|64|8.9.10|0|0;NI|Nicaragua|505|8||0;NE|Niger|227|8||0;NG|Nigeria|234|10|0|0;NU|Niue|683|4.7||7;NF|Norfolk Island|672|6||0;KP|North Korea|850|8.10|0|0;MK|North Macedonia|389|8|0|0;MP|Northern Mariana Islands|1|10|1|0;NO|Norway|47|8||8;OM|Oman|968|8||8;PK|Pakistan|92|9.10|0|10;PW|Palau|680|7||7;PS|Palestine|970|8.9|0|0;PA|Panama|507|7.8||8;PG|Papua New Guinea|675|7.8||0;PY|Paraguay|595|7.8.9|0|0;PE|Peru|51|8.9|0|0;PH|Philippines|63|8.9.10|0|0;PL|Poland|48|7.9||9;PT|Portugal|351|9||0;PR|Puerto Rico|1|10|1|0;QA|Qatar|974|8||0;RE|Réunion|262|9|0|9;RO|Romania|40|9|0|0;RU|Russia|7|10|8|10;RW|Rwanda|250|8.9|0|9;WS|Samoa|685|7.10||0;SM|San Marino|378|8.10||0;ST|São Tomé & Príncipe|239|7||0;SA|Saudi Arabia|966|9|0|0;SN|Senegal|221|9||0;RS|Serbia|381|7.8.9.10.11.12|0|0;SC|Seychelles|248|7||0;SL|Sierra Leone|232|8|0|0;SG|Singapore|65|8||8;SX|Sint Maarten|1|10|1|0;SK|Slovakia|421|7.9|0|9;SI|Slovenia|386|8|0|8;SB|Solomon Islands|677|5.7||7;SO|Somalia|252|7.8.9|0|9;ZA|South Africa|27|5.6.7.8.9|0|9;KR|South Korea|82|8.9.10|0|0;SS|South Sudan|211|9|0|0;ES|Spain|34|9||0;LK|Sri Lanka|94|9|0|0;BL|St. Barthélemy|590|9|0|9;SH|St. Helena|290|5||5;KN|St. Kitts & Nevis|1|10|1|0;LC|St. Lucia|1|10|1|0;MF|St. Martin|590|9|0|9;PM|St. Pierre & Miquelon|508|6.9|0|9;VC|St. Vincent & Grenadines|1|10|1|0;SD|Sudan|249|9|0|0;SR|Suriname|597|7||0;SJ|Svalbard & Jan Mayen|47|8||8;SE|Sweden|46|7.8.9|0|9;CH|Switzerland|41|9|0|9;SY|Syria|963|8.9|0|9;TW|Taiwan|886|8.9|0|0;TJ|Tajikistan|992|9||9;TZ|Tanzania|255|9|0|9;TH|Thailand|66|8.9|0|9;TL|Timor-Leste|670|7.8||0;TG|Togo|228|8||0;TK|Tokelau|690|4.5.6.7||0;TO|Tonga|676|7||0;TT|Trinidad & Tobago|1|10|1|0;TA|Tristan da Cunha|290|4||0;TN|Tunisia|216|8||8;TR|Türkiye|90|10|0|10;TM|Turkmenistan|993|8|8|0;TC|Turks & Caicos Islands|1|10|1|0;TV|Tuvalu|688|6.7||0;VI|U.S. Virgin Islands|1|10|1|0;UG|Uganda|256|9|0|0;UA|Ukraine|380|9|0|9;AE|United Arab Emirates|971|8.9|0|0;GB|United Kingdom|44|9.10|0|0;US|United States|1|10|1|0;UY|Uruguay|598|8|0|0;UZ|Uzbekistan|998|9||9;VU|Vanuatu|678|7||0;VA|Vatican City|39|7.8.9.10.11||10;VE|Venezuela|58|10|0|0;VN|Vietnam|84|9.10|0|9;WF|Wallis & Futuna|681|6||0;EH|Western Sahara|212|9|0|0;YE|Yemen|967|7.8.9|0|0;ZM|Zambia|260|9|0|0;ZW|Zimbabwe|263|9|0|0".split(";").map(function(x){ var a = x.split("|"); return {c:a[0], n:a[1], d:a[2], l:a[3].split(".").map(Number), p:a[4], max:Number(a[5])}; });
+  var OFTEN = ["IN","GB","US","DE","FR","RU","IL","AE","NP","LK"], MAIN = {"1":"US","44":"GB","7":"RU","39":"IT","61":"AU","212":"MA","262":"RE","290":"SH","358":"FI","47":"NO","590":"GP","599":"CW"};
+  function land(c){ return WORLD.filter(function(x){ return x.c === c; })[0]; }
+  function flag(c){ return String.fromCodePoint ? c.replace(/./g, function(x){ return String.fromCodePoint(127397 + x.charCodeAt(0)); }) : ""; }
+  function fillLands(sel, text){
+    [["Often chosen", OFTEN.map(land)], ["All countries", WORLD]].forEach(function(g){
+      var o = document.createElement("optgroup"); o.label = g[0];
+      g[1].forEach(function(x){ var e = document.createElement("option"); e.value = x.c; e.textContent = text(x); o.appendChild(e); });
+      sel.appendChild(o);
+    });
+  }
+  fillLands(f.elements.country, function(x){ return x.n; });
+  fillLands(f.elements.dial, function(x){ return x.n + " (+" + x.d + ")"; });
+  function showDial(){ var x = land(f.elements.dial.value); $("ccShow").textContent = x ? flag(x.c) + " +" + x.d : "Code"; }
+  /* City suggestions for the chosen country. Only help: any city can be typed, and the form works without the list. */
+  var cityFile = null;
+  function suggest(c){
+    var box = $("cities"); box.replaceChildren(); if(!c) return;
+    cityFile = cityFile || fetch("/artists/join/cities.json").then(function(r){ if(!r.ok) throw 0; return r.json(); });
+    cityFile.then(function(all){
+      if(f.elements.country.value !== c) return;
+      box.replaceChildren.apply(box, (all[c] || []).map(function(n){ var o = document.createElement("option"); o.value = n; return o; }));
+    }).catch(function(){ cityFile = null; });
   }
 
-  f.elements.place.addEventListener("change", function(){
-    var other = this.value === "other";
-    document.getElementById("cityOther").hidden = !other;
-    if(other) f.elements.city.focus();
-  });
-  var pc = document.getElementById("pitchCount");
-  f.elements.pitch.addEventListener("input", function(){
-    var n = this.value.length; pc.textContent = n + " / 60"; pc.classList.toggle("full", n >= 55);
-  });
+  /* ---------- messages next to the box they are about ---------- */
+  function wrap(n){ var x = f.querySelector("[name=" + n + "]"); return x && (x.closest("fieldset") || x.closest(".fld") || x.closest("label")); }
+  function clear(n){ var w = wrap(n); if(!w) return; w.classList.remove("bad"); [].forEach.call(w.querySelectorAll(".ferr"), function(x){ x.remove(); }); [].forEach.call(w.querySelectorAll("[aria-invalid]"), function(x){ x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); }); }
+  function mark(n, m){
+    clear(n); var w = wrap(n); if(!w) return;
+    var e = document.createElement("span"); e.className = "ferr"; e.id = "e-" + n; e.textContent = m; w.appendChild(e); w.classList.add("bad");
+    var x = w.querySelector("[name=" + n + "]"); x.setAttribute("aria-invalid", "true"); x.setAttribute("aria-describedby", e.id);
+  }
+  function ok(n, m){ clear(n); var w = wrap(n), o = w.querySelector(".fok"); if(!m){ if(o) o.remove(); return; } if(!o){ o = document.createElement("span"); o.className = "fok"; w.appendChild(o); } o.textContent = m; }
+  function say(m){ errEl.textContent = m; errEl.hidden = !m; }
+  function goTo(n){ var w = wrap(n), x = f.querySelector("[name=" + n + "]"); if(!w) return; try{ x.focus({preventScroll:true}); }catch(e){} w.scrollIntoView({block:"center"}); }
+  f.addEventListener("input", function(e){ if(e.target.name) clear(e.target.name); if(e.target.name === "phone") ok("phone"); $("rescue").hidden = true; save(); });
+  f.addEventListener("change", function(e){ if(e.target.name && e.target.type !== "file") clear(e.target.name);
+    if(e.target.name === "genre" && boxes("genre").length > 3){ e.target.checked = false; mark("genre", "Up to 3 genres, please. Untick one to choose another."); }
+    save(); }, true);       // true: old message goes first, then the box's own check may write a new one
 
-  f.querySelectorAll('input[name=genre]').forEach(function(box){
-    box.addEventListener("change", function(){
-      var on = f.querySelectorAll('input[name=genre]:checked');
-      if(on.length > 3){ box.checked = false; errEl.textContent = "Up to 3 genres, please."; errEl.hidden = false; } else errEl.hidden = true;
+  /* ---------- what's typed is kept on this phone, so a refresh or a dropped call loses nothing ---------- */
+  var sid = newId(), timer;
+  var TEXT = ["band","pitch","country","place","city","dial","languages","contact","phone","email","about","yt1","yt2","yt3","instagram","epkLink"], TICKS = ["genre","act","rep","events"];
+  function save(){ clearTimeout(timer); timer = setTimeout(function(){
+    if(DEMO || f.hidden) return;
+    var d = {t:Date.now(), sid:sid}; TEXT.forEach(function(n){ d[n] = f.elements[n].value; }); TICKS.forEach(function(n){ d[n] = boxes(n); });
+    try{ localStorage.setItem(DRAFT, JSON.stringify(d)); }catch(e){} }, 300); }
+  function forget(){ clearTimeout(timer); try{ localStorage.removeItem(DRAFT); }catch(e){} }
+  function place(){
+    var c = f.elements.country.value, india = c === "IN", typed = !!c && (!india || f.elements.place.value === "other");
+    $("placeBox").hidden = !india; $("cityOther").hidden = !typed;
+    if(typed) suggest(c);
+    showDial();
+  }
+  function count(){ var n = f.elements.pitch.value.length, pc = $("pitchCount"); pc.textContent = n + " / 60"; pc.classList.toggle("full", n >= 55); }
+  (function(){
+    var d; try{ d = JSON.parse(localStorage.getItem(DRAFT) || "null"); }catch(e){}
+    if(DEMO || !d || !(Date.now() - d.t < KEEP_DAYS * 864e5) || !(d.band || d.contact || d.email || d.pitch)) return;
+    TEXT.forEach(function(n){ if(typeof d[n] === "string") f.elements[n].value = d[n]; });
+    TICKS.forEach(function(n){ [].forEach.call(f.querySelectorAll("input[name=" + n + "]"), function(x){ x.checked = (d[n] || []).indexOf(x.value) >= 0; }); });
+    if(/^[0-9a-f]{8}$/.test(d.sid)) sid = d.sid;
+    topEl.textContent = "Welcome back! We kept what you typed. Please choose your photo (and press kit, if you have one) again, then tick the box at the end. ";
+    var b = document.createElement("button"); b.type = "button"; b.className = "lnk"; b.textContent = "Start again";
+    b.addEventListener("click", function(){ forget(); f.reset(); sid = newId(); place(); count(); photo = epk = null; ok("photo"); ok("epk"); ok("phone"); dialSet = false; topEl.hidden = true; });
+    topEl.appendChild(b); topEl.hidden = false;
+  })();
+  place(); count();
+  var dialSet = !!f.elements.dial.value;       // true once the artist picks a code or types one
+  f.elements.country.addEventListener("change", function(){
+    f.elements.city.value = ""; f.elements.place.value = ""; clear("city"); clear("place");
+    if(!dialSet || !v("phone")) f.elements.dial.value = this.value;
+    place(); if(v("phone")) tidyPhone();
+  });
+  f.elements.place.addEventListener("change", function(){ place(); if(this.value === "other") f.elements.city.focus(); });
+  f.elements.dial.addEventListener("change", function(){ dialSet = true; showDial(); if(v("phone")) tidyPhone(); });
+  f.elements.phone.addEventListener("change", tidyPhone);
+  /* "+44 7785…" typed or auto-filled in the number box: move the code to its own box. Then say if it's right. */
+  function tidyPhone(){
+    var r = phoneNo(v("phone"), f.elements.dial.value);
+    ok("phone");
+    if(r.c && r.c !== f.elements.dial.value){ f.elements.dial.value = r.c; dialSet = true; showDial(); }
+    if(r.n){ f.elements.phone.value = r.n; var w = land(r.c); ok("phone", "✓ +" + w.d + " " + r.n + (w.l.length > 1 && r.n.indexOf(w.d) === 0 ? "  Is +" + w.d + " in there twice? Then delete the second one." : "")); } else if(v("phone")) mark("phone", r.say);
+  }
+  f.elements.pitch.addEventListener("input", count);
+
+  /* ---------- photo and press kit: checked the moment they're chosen ---------- */
+  var photo = null, epk = null;            // {file, p: Promise of the data}
+  function read(file){ return new Promise(function(yes, no){ var r = new FileReader(); r.onload = function(){ yes(r.result); }; r.onerror = r.onabort = function(){ no(new Error("read")); }; r.readAsDataURL(file); }); }
+  function bad(m){ var e = new Error(m); e.say = m; return e; }
+  /* Shrink the photo to 1000px wide JPEG on the phone: faster upload, and it drops the photo's location data. */
+  function shrink(file){
+    if(/\.(hei[cf])$/i.test(file.name) && !/Safari/.test(navigator.userAgent.replace(/Chrome.*$/, ""))) return Promise.reject(bad("This is a HEIC photo, and this browser can't open it. Take a screenshot of the photo, or send it to yourself on WhatsApp, and choose that copy."));
+    return new Promise(function(yes, no){
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function(){
+        try{
+          var big = Math.max(img.naturalWidth, img.naturalHeight);
+          if(big < 400) return no(bad("This photo is too small (" + img.naturalWidth + " × " + img.naturalHeight + "): it would look blurred on the stage. Please choose a bigger one."));
+          var s = Math.min(1, 1000 / big), c = document.createElement("canvas");
+          c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+          var x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+          var d = c.toDataURL("image/jpeg", 0.82);
+          if(!/^data:image\/jpeg;base64,.{500}/.test(d)) return no(bad("Your phone couldn't prepare this photo. Close other apps and try again, or choose a smaller photo."));
+          yes(d);
+        }catch(e){ no(bad("Your phone couldn't prepare this photo. Close other apps and try again, or choose a smaller photo.")); }
+        finally{ URL.revokeObjectURL(u); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(u); no(bad("We couldn't open this photo. Use a JPG or PNG. If it's in Google Photos or iCloud, download it to your phone first, then choose it.")); };
+      img.src = u;
     });
-  });
+  }
+  function pdf(file){
+    if(!file.size) return Promise.reject(bad("This file is empty. If it's in Google Drive or iCloud, download it to your phone first, then choose it."));
+    if(file.size > 10 * 1024 * 1024) return Promise.reject(bad("Your EPK is " + Math.ceil(file.size / 1048576) + " MB, and the limit is 10 MB. Paste a link to it below instead."));
+    return read(file).then(function(d){
+      var head = ""; try{ head = atob(d.split(",")[1].slice(0, 1364)); }catch(e){}
+      if(head.indexOf("%PDF-") < 0) throw bad("That file isn't a PDF. Save it as a PDF and choose it again, or paste a link to it below.");
+      return d;
+    }, function(){ throw bad("We couldn't open this file. If it's in Google Drive or iCloud, download it to your phone first, or paste a link to it below."); });
+  }
+  function pick(n, fn, done){
+    f.elements[n].addEventListener("change", function(){
+      var file = this.files[0], o = file ? {file:file} : null;
+      if(n === "photo") photo = o; else epk = o;
+      clear(n); ok(n); if(!file) return;
+      ok(n, "Checking " + file.name + "…");
+      o.p = fn(file);
+      o.p.then(function(){ if((n === "photo" ? photo : epk) === o) ok(n, "✓ " + done + ": " + file.name); },
+               function(e){ if((n === "photo" ? photo : epk) !== o) return; ok(n); mark(n, e.say || "We couldn't open this file. Please choose it again."); mapTrack("artist_join_error", {field:n}); });
+    });
+  }
+  pick("photo", shrink, "Photo ready"); pick("epk", pdf, "Press kit ready");
+  if(/Instagram|FBAN|FBAV/i.test(navigator.userAgent)){
+    var t = document.createElement("div"); t.className = "msg note";
+    t.textContent = "If a \"Choose File\" button doesn't open, tap ⋮ or ⋯ at the top and choose \"Open in browser\".";
+    wrap("photo").parentNode.insertBefore(t, wrap("photo"));
+  }
 
-  f.addEventListener("submit", function(e){
-    e.preventDefault(); errEl.hidden = true;
-    var v = function(n){ return (f.elements[n].value || "").trim(); };
-    if(!v("band")) return fail("Please add your band or artist name.", f.elements.band);
-    if(!v("pitch")) return fail("Please add one line about your act.", f.elements.pitch);
-    var city = f.elements.place.value === "other" ? v("city") : f.elements.place.value;
-    if(!city) return fail(f.elements.place.value === "other" ? "Please add your city." : "Please choose where you're based.", f.elements.place.value === "other" ? f.elements.city : f.elements.place);
-    var genres = Array.prototype.filter.call(f.querySelectorAll('input[name=genre]'), function(x){ return x.checked; }).map(function(x){ return x.value; });
-    if(!genres.length) return fail("Please choose at least one genre.", f.querySelector('input[name=genre]'));
-    var act = (f.querySelector('input[name=act]:checked') || {}).value || "";
-    if(!act) return fail("Please choose how you play: solo, duo, trio, band or DJ.", f.querySelector('input[name=act]'));
-    var rep = (f.querySelector('input[name=rep]:checked') || {}).value || "";
-    if(!rep) return fail("Please choose originals, covers or both.", f.querySelector('input[name=rep]'));
-    var events = Array.prototype.filter.call(f.querySelectorAll('input[name=events]'), function(x){ return x.checked; }).map(function(x){ return x.value; });
-    if(!v("contact")) return fail("Please add a contact name.", f.elements.contact);
-    var phone = v("phone").replace(/\D/g, "");
-    if(phone.length === 10) phone = "91" + phone;
-    if(phone.length < 11 || phone.length > 15) return fail("Please give a full phone number, with country code (e.g. +91).", f.elements.phone);
-    if(!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return fail("Please add your email. MAP sends your confirmation there.", f.elements.email);
-    var vids = [];
+  /* ---------- checks ---------- */
+  function ytId(u){ var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; }
+  /* Gives {c: country, n: the number without its code} or {say: what's wrong}. */
+  function phoneNo(raw, iso){
+    var s = raw.trim().replace(/\(0\)/g, ""), intl = /^(\+|00)/.test(s), n = s.replace(/\D/g, ""), x = land(iso);
+    if(intl){
+      n = n.replace(/^00/, "");
+      if(!(x && n.indexOf(x.d) === 0)){
+        var hit = WORLD.filter(function(w){ return n.indexOf(w.d) === 0; }).sort(function(a, b){ return b.d.length - a.d.length || (MAIN[b.d] === b.c) - (MAIN[a.d] === a.c); })[0];
+        if(!hit) return {say:"We don't know the country code in this number. Choose the code in the box on the left, then type only your number."};
+        x = hit;
+      }
+      n = n.slice(x.d.length);
+    }
+    if(!x) return {say:"Choose your country code in the box on the left of the number."};
+    function fits(k){ return x.l.indexOf(k.length) >= 0; }
+    var tries = [n];
+    if(x.p && n.indexOf(x.p) === 0) tries.unshift(n.slice(x.p.length));      // 098765… or 07785…: the 0 is only used inside the country
+    if(!intl && n.indexOf(x.d) === 0){ var m = n.slice(x.d.length); var t = x.p && m.indexOf(x.p) === 0 ? [m.slice(x.p.length), m] : [m]; tries = n.length > x.max ? t.concat(tries) : tries.concat(t); }
+    for(var i = 0; i < tries.length; i++) if(fits(tries[i]) && !/^(\d)\1+$/.test(tries[i])) return {c:x.c, n:tries[i]};
+    var lo = x.l[0], hi = x.l[x.l.length - 1];
+    if(n.length > hi + 4) return {c:x.c, say:"That looks like more than one number. Please give just one."};
+    return {c:x.c, say:"Please check this number: you typed " + n.length + " digits, and numbers in " + x.n + " (+" + x.d + ") have " + (lo === hi ? lo : lo + " to " + hi) + ". Wrong country? Change the code in the box on the left."};
+  }
+  var TYPOS = {"gmial.com":"gmail.com","gmai.com":"gmail.com","gmal.com":"gmail.com","gnail.com":"gmail.com","gamil.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","gmail.om":"gmail.com","yaho.com":"yahoo.com","yahoo.con":"yahoo.com","hotmial.com":"hotmail.com","hotmail.con":"hotmail.com","outlook.con":"outlook.com"};
+  function link(u){ u = u.trim(); if(!u) return ""; if(/^http:\/\//i.test(u)) u = "https" + u.slice(4); else if(!/^https:\/\//i.test(u)) u = "https://" + u; return u.replace(/^https/i, "https"); }
+
+  function check(){
+    var bad = [], d = {};
+    function no(n, m){ if(!bad.some(function(b){ return b[0] === n; })) bad.push([n, m]); }
+    ["band","pitch","city","languages","contact","email","about"].forEach(function(n){ d[n] = v(n); });
+    d.email = d.email.replace(/^mailto:/i, "").replace(/[.,;:]+$/, "");
+    if(!d.band) no("band", "Please add your band or artist name.");
+    if(!d.pitch) no("pitch", "Please add one line about your act.");
+    var where = land(f.elements.country.value);
+    if(!where) no("country", "Please choose the country you're based in.");
+    else if(where.c === "IN" && !f.elements.place.value) no("place", "Please choose where in India you're based.");
+    else if(where.c === "IN" && f.elements.place.value !== "other") d.city = f.elements.place.value;
+    else if(!/[^\s\d.,-]{2}/.test(d.city)) no("city", "Please type your city or town.");
+    else if(where.c !== "IN"){ d.city = d.city.split(",")[0].trim(); if(d.city.toLowerCase() !== where.n.toLowerCase()) d.city += ", " + where.n; }
+    d.genres = boxes("genre"); d.genre = d.genres[0]; d.act = boxes("act")[0] || ""; d.rep = boxes("rep")[0] || ""; d.events = boxes("events");
+    if(!d.genres.length) no("genre", "Please choose at least one genre.");
+    if(!d.act) no("act", "Please choose how you play: solo, duo, trio, band or DJ.");
+    if(!d.rep) no("rep", "Please choose originals, covers or both.");
+    if(!d.contact) no("contact", "Please add a contact name.");
+    var ph = v("phone") ? phoneNo(v("phone"), f.elements.dial.value) : {say:"Please add your WhatsApp or phone number."};
+    if(ph.n) d.phone = "+" + land(ph.c).d + ph.n; else no("phone", ph.say);
+    var dom = d.email.split("@")[1] || "";
+    if(!d.email) no("email", "Please add your email. MAP sends your confirmation there.");
+    else if(!/^[^\s@,;:<>"()]{1,64}@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(d.email)) no("email", "This email doesn't look right. Give one address. It should look like name@gmail.com.");
+    else if(TYPOS[dom.toLowerCase()]) no("email", "Is there a typing slip? Did you mean " + d.email.split("@")[0] + "@" + TYPOS[dom.toLowerCase()] + "?");
+    d.videos = [];
     for(var i = 1; i <= 3; i++){
       var u = v("yt" + i); if(!u) continue;
-      if(/instagram\.com|instagr\.am/i.test(u)) return fail("That's an Instagram link. The video boxes take YouTube links only, and they're optional: leave them empty if your videos are on Instagram, and put your Instagram account in the Instagram box.", f.elements["yt" + i]);
-      if(!ytId(u)) return fail("The video boxes take YouTube links only (youtube.com or youtu.be), and they're optional. This one doesn't look right: " + u, f.elements["yt" + i]);
-      vids.push(u);
+      if(/instagram\.com|instagr\.am/i.test(u)) no("yt" + i, "That's an Instagram link. The video boxes take YouTube links only, and they're optional: leave them empty if your videos are on Instagram, and put your Instagram account in the Instagram box.");
+      else if(!ytId(u) && /youtube\.com\/(@|c\/|channel\/|user\/|playlist)/i.test(u)) no("yt" + i, "That's a link to a channel or playlist. Open one video, tap Share, then Copy link. Or leave this box empty.");
+      else if(!ytId(u)) no("yt" + i, "This isn't a YouTube video link (youtube.com or youtu.be). Open the video, tap Share, then Copy link. Or leave this box empty.");
+      else d.videos.push(u);
     }
-    var ig = v("instagram");
+    var ig = v("instagram"); d.instagram = "";
     if(ig){
-      if(/instagr(?:am\.com|\.am)\/(?:p|reels?|tv|stories|explore)\//i.test(ig)) return fail("That's a link to one Instagram post. Put your account instead: @yourband, or your profile link.", f.elements.instagram);
-      var h = ig.replace(/^.*instagr(?:am\.com|\.am)\//i, "").replace(/[\/?#].*$/, "").replace(/^@/, "");
-      if(!/^[A-Za-z0-9._]{1,30}$/.test(h)) return fail("Your Instagram doesn't look right. Put your account: @yourband, or your profile link (instagram.com/yourband).", f.elements.instagram);
-      ig = "@" + h;
+      var h = ig.replace(/^.*instagr(?:am\.com|\.am)\//i, "").replace(/[\/?#].*$/, "").replace(/^@\s*/, "");
+      if(/instagr(?:am\.com|\.am)\/(?:p|reels?|tv|stories|explore)\//i.test(ig)) no("instagram", "That's a link to one Instagram post. Put your account instead: @yourband, or your profile link.");
+      else if(!/^[A-Za-z0-9._]{1,30}$/.test(h)) no("instagram", "Your Instagram doesn't look right. Put your account: @yourband, or your profile link (instagram.com/yourband).");
+      else d.instagram = "@" + h;
     }
-    var epkFile = f.elements.epk.files[0], epkLink = v("epkLink");
-    var photoFile = f.elements.photo.files[0];
-    if(!photoFile) return fail("Please add a photo: a live shot of you playing works best.", f.elements.photo);
-    if(!epkFile && !epkLink) return fail("Please upload your EPK as a PDF, or paste a link to it.", f.elements.epk);
-    if(epkFile && !/pdf$/i.test(epkFile.type || epkFile.name)) return fail("The EPK must be a PDF.", f.elements.epk);
-    if(epkFile && epkFile.size > 10 * 1024 * 1024) return fail("Your EPK is over 10 MB. Paste a link to it instead.", f.elements.epkLink);
-    if(epkLink && !/^https:\/\//.test(epkLink)) return fail("The EPK link should start with https://", f.elements.epkLink);
-    if(!f.elements.consent.checked) return fail("Please tick the box to agree.", f.elements.consent);
-
-    go.disabled = true; go.textContent = "SENDING… DON'T CLOSE THIS PAGE";
-    Promise.all([photoFile ? shrink(photoFile) : "", epkFile ? readAs(epkFile) : ""]).then(function(r){
-      var data = {band:v("band"), city:city, pitch:v("pitch"), act:act, rep:rep, events:events, languages:v("languages"), genre:genres[0], genres:genres, contact:v("contact"), phone:phone, email:v("email"),
-        about:v("about"), videos:vids, instagram:ig, photo:r[0], epk:r[1], epkLink:epkLink,
-        consent:true, website:v("website")};
-      mapTrack("artist_join_submit", {genre:genres.join(", ")});
-      if(DEMO){ return new Promise(function(ok){ setTimeout(function(){ ok({ok:true}); }, 800); }); }
-      return fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(data)})
-        .then(function(res){ return res.json(); });
-    }).then(function(d){
-      if(!d || !d.ok) return fail((d && d.error) || "Something went wrong. Please try again.");
-      f.hidden = true; document.getElementById("done").hidden = false; window.scrollTo(0, 0);
-      mapTrack("artist_join_done");
-    }).catch(function(){ fail("Couldn't send. Check your internet and try again, or email movingartsp@gmail.com."); });
+    if(!photo) no("photo", "Please add a photo: a live shot of you playing works best.");
+    d.epkLink = link(v("epkLink"));
+    if(d.epkLink && !/^https:\/\/[^\s"'<>\/]+\.[^\s"'<>]{2,280}$/.test(d.epkLink)) no("epkLink", "This link doesn't look right. Open your press kit, copy its address and paste it here. It should start with https://");
+    if(!f.elements.consent.checked) no("consent", "Please tick this box to agree.");
+    d.consent = true; d.website = f.elements.robot.checked ? "robot" : ""; d.sid = sid;
+    return {bad:bad, d:d};
+  }
+  /* Leaving a box: say at once if what's in it isn't right. */
+  ["email","yt1","yt2","yt3","instagram","epkLink","city"].forEach(function(n){
+    f.elements[n].addEventListener("change", function(){ if(v(n)) check().bad.forEach(function(b){ if(b[0] === n) mark(n, b[1]); }); });
   });
+  function show(bad){
+    bad.forEach(function(b){ mark(b[0], b[1]); });
+    if(bad.length === 1) say(bad[0][1]);
+    else {
+      say("Almost there: " + bad.length + " things to fix. Tap one to go to it.");
+      bad.forEach(function(b){ var x = document.createElement("button"); x.type = "button"; x.className = "fix"; x.textContent = "› " + b[1]; x.addEventListener("click", function(){ goTo(b[0]); }); errEl.appendChild(x); });
+    }
+    goTo(bad[0][0]); mapTrack("artist_join_error", {field:bad.map(function(b){ return b[0]; }).join(",").slice(0, 90)});
+  }
+
+  /* ---------- sending ---------- */
+  function busy(on){ sending = on; go.disabled = on; if(!on) go.innerHTML = GO; }
+  window.addEventListener("beforeunload", function(e){ if(sending){ e.preventDefault(); e.returnValue = ""; } });
+  function post(body){
+    var c = window.AbortController ? new AbortController() : null, t = c && setTimeout(function(){ c.abort(); }, 180000);
+    return fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:body, signal:c ? c.signal : undefined})
+      .then(function(r){ return r.text(); }).then(function(x){ clearTimeout(t); try{ return JSON.parse(x); }catch(e){ throw new Error("reply"); } }, function(e){ clearTimeout(t); throw e; });
+  }
+  /* No answer, or a Google error page: try once more by itself. The same ID goes along, so it can't be listed twice. */
+  function send(body){
+    return post(body).catch(function(){ go.textContent = "TRYING AGAIN… DON'T CLOSE THIS PAGE"; return new Promise(function(yes){ setTimeout(yes, 2500); }).then(function(){ return post(body); }); });
+  }
+
+  f.addEventListener("submit", function(e){
+    e.preventDefault(); if(sending) return;
+    say(""); $("rescue").hidden = true;
+    var c = check(), d = c.d;
+    if(c.bad.length) return show(c.bad);
+    if(navigator.onLine === false) return say("You're offline. Your answers are safe on this page: get back online, then press the button again.");
+    busy(true); go.textContent = "GETTING YOUR PHOTO READY…";
+    var slow;
+    photo.p.then(function(x){ d.photo = x; }, function(e){ throw {field:"photo", say:e.say}; })
+      .then(function(){ return epk ? epk.p.then(function(x){ d.epk = x; }, function(e){ throw {field:"epk", say:e.say}; }) : null; })
+      .then(function(){
+        go.textContent = "SENDING… DON'T CLOSE THIS PAGE";
+        slow = setTimeout(function(){ if(sending) say("Still sending. On a slow connection this can take a few minutes: please keep this page open."); }, 15000);
+        mapTrack("artist_join_submit", {genre:d.genres.join(", ")});
+        if(DEMO) return new Promise(function(yes){ setTimeout(function(){ yes({ok:true, mailed:true}); }, 800); });
+        return send(JSON.stringify(d));
+      })
+      .then(function(r){
+        clearTimeout(slow); busy(false); say("");
+        if(r && r.ok) return finish(d, r);
+        r = r || {};
+        if(r.field && wrap(r.field)){ if(r.field === "photo" || r.field === "epk") ok(r.field); return show([[r.field, r.error]]); }
+        if(r.code === "dup" || /already have this sign-up/i.test(r.error || "")){ mapTrack("artist_join_dup"); return say(r.error); }
+        if(r.code === "cut" || r.code === "busy" || !r.error || /^(Something went wrong|Too many)/.test(r.error)) return rescue(d, r.code || "server");
+        say(r.error); mapTrack("artist_join_error", {field:"script"});
+      })
+      .catch(function(e){
+        clearTimeout(slow); busy(false); say("");
+        if(e && e.field) return show([[e.field, e.say || "We couldn't open this file. Please choose it again."]]);
+        rescue(d, navigator.onLine === false ? "offline" : "network");
+      });
+  });
+
+  function finish(d, r){
+    forget(); f.hidden = true; topEl.hidden = true;
+    $("doneT").textContent = r.again ? "✓ We already have your sign-up. No need to send it again." : "✓ Got it, " + d.band + "! Your sign-up is saved.";
+    $("doneMail").textContent = r.again && r.mailed !== false
+      ? "The first one you sent reached us, and the confirmation went to " + d.email + " (look in spam too). Changed something since then, like the photo? Email it to " + MAIL + "."
+      : r.mailed === false
+      ? "We couldn't send you a confirmation email, but there's no need to sign up again: MAP has your details and will write to " + d.email + "."
+      : "We've emailed a confirmation to " + d.email + ". Not there in 10 minutes? Look in spam. If that address is wrong, tell us at " + MAIL + ".";
+    if(r.epkPrivate){ $("doneFix").textContent = "One thing to fix: your press kit link looks private, so venues can't open it. In Google Drive tap Share, then General access, and choose \"Anyone with the link\"."; $("doneFix").hidden = false; }
+    $("doneNext").textContent = "What happens next: MAP checks your listing, usually within a few days, and emails you the moment it's live. Venues will reach you on " + d.phone + ". Questions or changes: " + MAIL + ".";
+    $("done").hidden = false; window.scrollTo(0, 0); try{ $("done").focus({preventScroll:true}); }catch(e){}
+    mapTrack("artist_join_done");
+  }
+
+  /* ---------- it couldn't be saved: the same details as a ready-made email, so no artist is lost ---------- */
+  var details = "";
+  function rescue(d, why){
+    mapTrack("artist_join_failed", {reason:why});
+    var rows = [["Artist", d.band], ["One line", d.pitch], ["Based in", d.city], ["Genre", d.genres.join(", ")], ["Act", d.act], ["Originals / covers", d.rep], ["Events", d.events.join(", ")],
+      ["Languages", d.languages], ["Contact", d.contact], ["Phone", d.phone], ["Email", d.email], ["Instagram", d.instagram], ["Videos", d.videos.join(" ")], ["EPK link", d.epkLink], ["About", d.about]];
+    details = rows.filter(function(x){ return x[1]; }).map(function(x){ return x[0] + ": " + x[1]; }).join("\r\n") +
+      "\r\n\r\nI agree that MAP shows this listing publicly, with WhatsApp and Call buttons that use my number.\r\n\r\nPlease attach: your photo" + (epk ? " and your EPK (PDF)" : "") + ".";
+    $("resMail").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Artists Corner sign-up: " + d.band) + "&body=" + encodeURIComponent(details);
+    say((why === "offline" ? "Your connection dropped, so we can't tell if your sign-up reached us. "
+        : why === "network" ? "We got no answer from our sign-up desk, so we can't tell if your sign-up reached us. "
+        : why === "busy" ? "We've had a lot of sign-ups today and the desk is full. "
+        : "Sorry, our form couldn't save your sign-up. The fault is ours, not yours. ") +
+      "Your answers are still here. " + (why === "busy" ? "Try again tomorrow" : "Press SEND MY LISTING again (you won't be listed twice)") +
+      ", or tap EMAIL MY SIGN-UP TO MAP: it opens an email with your details filled in. Attach your photo" + (epk ? " and EPK" : "") +
+      " and press send. No email app on this phone? Tap COPY MY DETAILS and paste them in an email to " + MAIL + ".");
+    $("rescue").hidden = false; errEl.scrollIntoView({block:"center"});
+  }
+  $("resMail").addEventListener("click", function(){ mapTrack("artist_join_email"); });
+  $("resCopy").addEventListener("click", function(){
+    var b = this;
+    function yes(){ b.textContent = "COPIED"; setTimeout(function(){ b.textContent = "COPY MY DETAILS"; }, 2500); }
+    function old(){ var t = document.createElement("textarea"); t.value = details; document.body.appendChild(t); t.select(); var k = false; try{ k = document.execCommand("copy"); }catch(e){} t.remove(); if(k) yes(); else b.textContent = "COULDN'T COPY: USE EMAIL"; }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(details).then(yes, old); else old();
+    mapTrack("artist_join_copy");
+  });
+
+  /* ---------- is the sign-up desk awake? Say so before anyone fills in a long form ---------- */
+  if(!DEMO) fetch(SCRIPT_URL + "?action=health").then(function(r){ return r.json(); }).then(function(h){
+    if(h && h.canSave === false && !sending && !f.hidden){
+      var p = document.createElement("div"); p.className = "msg note"; p.textContent = "Our sign-up desk has a problem right now, and we're on it. You can still fill in the form: if it can't be saved, it turns into an email to MAP with everything filled in.";
+      topEl.parentNode.insertBefore(p, topEl); mapTrack("artist_join_desk_down");
+    }
+  }).catch(function(){});
 })();
 </script>
 
