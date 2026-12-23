@@ -9,7 +9,7 @@ name: Site check
 
 on:
   push:
-    branches: [main, 'claude/**']
+    branches: [main]
   schedule:
     - cron: '50 15 * * *'     # 9:20 PM India time
   workflow_dispatch:
