@@ -319,6 +319,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 .msg .lnk{all:unset;cursor:pointer;text-decoration:underline;color:var(--vu);}
 .msg .lnk:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
 .msg ul{margin:6px 0 0;padding-left:20px;}
+.tel{display:grid;grid-template-columns:auto 1fr;gap:7px;margin-top:4px;}
+.tel input{margin:0;min-width:0;}
+.cc{position:relative;display:block;min-width:92px;color:#e6ffe6;background:var(--lcd-deep);border:1px solid var(--phos-line);border-radius:var(--r-sm);padding:8px 26px 8px 10px;font-size:19px;line-height:1.2;white-space:nowrap;}
+.cc::after{content:"\25BE";position:absolute;right:9px;top:8px;color:var(--phos);}
+.cc select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+.cc:focus-within{outline:2px solid var(--phos);outline-offset:1px;}
+.bad .cc{border-color:var(--mag);}
+.msg .fix{all:unset;cursor:pointer;display:block;padding:5px 0;text-decoration:underline;color:#ffd7ef;}
+.msg .fix:focus-visible{outline:2px solid var(--vu);}
 .rescue{display:grid;gap:2px;}
 #done p{overflow-wrap:anywhere;}
 [hidden]{display:none !important;}
@@ -352,13 +361,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
       <label>Band or artist name *<input name="band" maxlength="80" required autocomplete="organization"></label>
       <label>One line about your act * <small>(up to 60 characters: this shows on the stage billboard)</small><input name="pitch" maxlength="60" required placeholder="e.g. Soulful Bollywood and ghazals, solo or with band"><span class="count" id="pitchCount">0 / 60</span></label>
       <div class="row2">
-        <label>Based in *<select name="place" required>
+        <label>Country you're based in *<select name="country" required autocomplete="country"><option value="">Choose&hellip;</option></select></label>
+        <label id="placeBox" hidden>Where in India *<select name="place">
           <option value="">Choose&hellip;</option>
           <option>North Goa</option><option>South Goa</option><option>Goa (North &amp; South)</option>
           <option>Mumbai</option><option>Bengaluru</option><option>Delhi NCR</option><option>Pune</option>
-          <option value="other">Other city&hellip;</option>
+          <option>Hyderabad</option><option>Chennai</option><option>Kolkata</option>
+          <option value="other">Another city&hellip;</option>
         </select></label>
-        <label id="cityOther" hidden>Your city *<input name="city" maxlength="60" placeholder="e.g. Kolkata, London"></label>
+        <label id="cityOther" hidden>Your city *<input name="city" maxlength="60" list="cities" placeholder="Start typing&hellip;" autocomplete="off"></label>
+        <datalist id="cities"></datalist>
       </div>
       <fieldset class="genres" id="genres">
         <legend>Genre * <small>(choose up to 3)</small></legend>
@@ -379,7 +391,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
       <label>Languages you sing in <small>(optional)</small><input name="languages" maxlength="60" placeholder="e.g. English, Hindi, Konkani"></label>
       <div class="row2">
         <label>Booking contact name *<input name="contact" maxlength="60" required autocomplete="name"></label>
-        <label>WhatsApp / phone number * <small>with country code</small><input name="phone" type="tel" inputmode="tel" required placeholder="+91 98xxx xxxxx" autocomplete="tel"></label>
+        <div class="fld"><label for="phone">WhatsApp / phone number *</label>
+          <div class="tel"><span class="cc"><span id="ccShow" aria-hidden="true">Code</span><select name="dial" aria-label="Country code" autocomplete="tel-country-code"><option value="">Choose the country code&hellip;</option></select></span><input id="phone" name="phone" type="tel" inputmode="tel" required placeholder="Your number" autocomplete="tel"></div></div>
       </div>
       <label>Email * <small>(not shown; MAP writes to you only here)</small><input name="email" type="email" maxlength="200" required autocomplete="email"></label>
       <label>About you <small>(up to 400 characters: style, line-up, where you've played)</small><textarea name="about" maxlength="400"></textarea></label>
@@ -406,7 +419,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 
     <div class="foot">
       Free for artists. MAP doesn't take a cut of bookings made directly with you.<br><br>
-      <a href="/">Home</a> &middot; <a href="/artists/">Artists Corner</a> &middot; <a href="/policies/">Policies</a>
+      <a href="/">Home</a> &middot; <a href="/artists/">Artists Corner</a> &middot; <a href="/policies/">Policies</a><br><br>
+      City names: <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0)
     </div>
   </div>
 </div>
@@ -435,8 +449,34 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
   function boxes(n){ return Array.prototype.filter.call(f.querySelectorAll("input[name=" + n + "]"), function(x){ return x.checked; }).map(function(x){ return x.value; }); }
   function newId(){ var a = new Uint8Array(4), s = ""; (window.crypto || {getRandomValues:function(b){ for(var i = 0; i < 4; i++) b[i] = Math.random() * 256; }}).getRandomValues(a); for(var i = 0; i < 4; i++) s += ("0" + a[i].toString(16)).slice(-2); return s; }
 
+  /* ---------- countries: ISO | name | dialling code | how many digits a number has | prefix used only inside the country | longest mobile number (0: no number there begins with its own code) ---------- */
+  var WORLD = "AF|Afghanistan|93|9|0|0;AX|Åland Islands|358|6.7.8.9.10|0|10;AL|Albania|355|8.9|0|0;DZ|Algeria|213|8.9|0|0;AS|American Samoa|1|10|1|0;AD|Andorra|376|6.9||9;AO|Angola|244|9||9;AI|Anguilla|1|10|1|0;AG|Antigua & Barbuda|1|10|1|0;AR|Argentina|54|10.11|0|0;AM|Armenia|374|8|0|0;AW|Aruba|297|7||0;AC|Ascension Island|247|5||5;AU|Australia|61|9|0|0;AT|Austria|43|7.8.9.10.11.12.13|0|13;AZ|Azerbaijan|994|9|0|9;BS|Bahamas|1|10|1|0;BH|Bahrain|973|8||8;BD|Bangladesh|880|7.8.9.10|0|0;BB|Barbados|1|10|1|0;BY|Belarus|375|9|8|0;BE|Belgium|32|8.9|0|0;BZ|Belize|501|7||7;BJ|Benin|229|10||0;BM|Bermuda|1|10|1|0;BT|Bhutan|975|7.8||0;BO|Bolivia|591|8|0|0;BA|Bosnia & Herzegovina|387|8.9|0|9;BW|Botswana|267|7.8||0;BR|Brazil|55|10.11|0|11;IO|British Indian Ocean Territory|246|7||0;VG|British Virgin Islands|1|10|1|0;BN|Brunei|673|7||0;BG|Bulgaria|359|7.8.9|0|9;BF|Burkina Faso|226|8||0;BI|Burundi|257|8||0;KH|Cambodia|855|8.9|0|9;CM|Cameroon|237|9||0;CA|Canada|1|10|1|0;CV|Cape Verde|238|7||7;BQ|Caribbean Netherlands|599|7||0;KY|Cayman Islands|1|10|1|0;CF|Central African Republic|236|8||0;TD|Chad|235|8||0;CL|Chile|56|9||0;CN|China|86|7.8.9.10.11|0|0;CX|Christmas Island|61|9|0|0;CC|Cocos Islands|61|9|0|0;CO|Colombia|57|8.10|0|0;KM|Comoros|269|7||0;CG|Congo|242|9||0;CK|Cook Islands|682|5||0;CR|Costa Rica|506|8||8;HR|Croatia|385|8.9|0|0;CU|Cuba|53|7.8.10|0|8;CW|Curaçao|599|7.8||0;CY|Cyprus|357|8||0;CZ|Czechia|420|9||0;DK|Denmark|45|8||8;DJ|Djibouti|253|8||0;DM|Dominica|1|10|1|0;DO|Dominican Republic|1|10|1|0;CD|DR Congo|243|7.8.9.10|0|9;EC|Ecuador|593|8.9|0|0;EG|Egypt|20|8.9.10|0|0;SV|El Salvador|503|8||8;GQ|Equatorial Guinea|240|9||0;ER|Eritrea|291|7|0|0;EE|Estonia|372|7.8||0;SZ|Eswatini|268|8||0;ET|Ethiopia|251|9|0|9;FK|Falkland Islands|500|5||5;FO|Faroe Islands|298|6||6;FJ|Fiji|679|7||7;FI|Finland|358|6.7.8.9.10|0|10;FR|France|33|9|0|9;GF|French Guiana|594|9|0|9;PF|French Polynesia|689|8||0;GA|Gabon|241|7.8||8;GM|Gambia|220|7.9||9;GE|Georgia|995|9|0|0;DE|Germany|49|7.8.9.10.11.12.13.14.15|0|11;GH|Ghana|233|9|0|9;GI|Gibraltar|350|8||0;GR|Greece|30|10||0;GL|Greenland|299|6||6;GD|Grenada|1|10|1|0;GP|Guadeloupe|590|9|0|9;GU|Guam|1|10|1|0;GT|Guatemala|502|8||8;GG|Guernsey|44|10|0|0;GN|Guinea|224|8.9||0;GW|Guinea-Bissau|245|9||0;GY|Guyana|592|7||0;HT|Haiti|509|8||0;HN|Honduras|504|8||0;HK|Hong Kong|852|8||0;HU|Hungary|36|8.9|06|0;IS|Iceland|354|7.9||0;IN|India|91|10|0|10;ID|Indonesia|62|7.8.9.10.11.12|0|12;IR|Iran|98|7.10|0|0;IQ|Iraq|964|8.9.10|0|0;IE|Ireland|353|7.8.9.10|0|0;IM|Isle of Man|44|10|0|0;IL|Israel|972|8.9.11.12|0|0;IT|Italy|39|7.8.9.10.11.12||10;CI|Ivory Coast|225|10||0;JM|Jamaica|1|10|1|0;JP|Japan|81|9.10|0|0;JE|Jersey|44|10|0|0;JO|Jordan|962|8.9|0|0;KZ|Kazakhstan|7|10|8|10;KE|Kenya|254|7.8.9|0|0;KI|Kiribati|686|8|0|0;XK|Kosovo|383|8.9.10.11.12|0|8;KW|Kuwait|965|8||8;KG|Kyrgyzstan|996|9|0|9;LA|Laos|856|8.9.10|0|0;LV|Latvia|371|8||0;LB|Lebanon|961|7.8|0|8;LS|Lesotho|266|8||8;LR|Liberia|231|7.8.9|0|0;LY|Libya|218|9|0|9;LI|Liechtenstein|423|7.9|0|0;LT|Lithuania|370|8|0|8;LU|Luxembourg|352|7.8.9.10.11||0;MO|Macao|853|8||8;MG|Madagascar|261|9|0|0;MW|Malawi|265|7.9|0|0;MY|Malaysia|60|8.9.10|0|0;MV|Maldives|960|7||7;ML|Mali|223|8||0;MT|Malta|356|8||0;MH|Marshall Islands|692|7|1|0;MQ|Martinique|596|9|0|9;MR|Mauritania|222|8||8;MU|Mauritius|230|7.8||0;YT|Mayotte|262|9|0|9;MX|Mexico|52|10||0;FM|Micronesia|691|7||0;MD|Moldova|373|8|0|8;MC|Monaco|377|8.9|0|9;MN|Mongolia|976|8.9.10|0|8;ME|Montenegro|382|8|0|0;MS|Montserrat|1|10|1|0;MA|Morocco|212|9|0|0;MZ|Mozambique|258|8.9||0;MM|Myanmar|95|7.8.9.10|0|10;NA|Namibia|264|8.9|0|0;NR|Nauru|674|7||0;NP|Nepal|977|8.10|0|0;NL|Netherlands|31|9.11|0|11;NC|New Caledonia|687|6||0;NZ|New Zealand|64|8.9.10|0|0;NI|Nicaragua|505|8||0;NE|Niger|227|8||0;NG|Nigeria|234|10|0|0;NU|Niue|683|4.7||7;NF|Norfolk Island|672|6||0;KP|North Korea|850|8.10|0|0;MK|North Macedonia|389|8|0|0;MP|Northern Mariana Islands|1|10|1|0;NO|Norway|47|8||8;OM|Oman|968|8||8;PK|Pakistan|92|9.10|0|10;PW|Palau|680|7||7;PS|Palestine|970|8.9|0|0;PA|Panama|507|7.8||8;PG|Papua New Guinea|675|7.8||0;PY|Paraguay|595|7.8.9|0|0;PE|Peru|51|8.9|0|0;PH|Philippines|63|8.9.10|0|0;PL|Poland|48|7.9||9;PT|Portugal|351|9||0;PR|Puerto Rico|1|10|1|0;QA|Qatar|974|8||0;RE|Réunion|262|9|0|9;RO|Romania|40|9|0|0;RU|Russia|7|10|8|10;RW|Rwanda|250|8.9|0|9;WS|Samoa|685|7.10||0;SM|San Marino|378|8.10||0;ST|São Tomé & Príncipe|239|7||0;SA|Saudi Arabia|966|9|0|0;SN|Senegal|221|9||0;RS|Serbia|381|7.8.9.10.11.12|0|0;SC|Seychelles|248|7||0;SL|Sierra Leone|232|8|0|0;SG|Singapore|65|8||8;SX|Sint Maarten|1|10|1|0;SK|Slovakia|421|7.9|0|9;SI|Slovenia|386|8|0|8;SB|Solomon Islands|677|5.7||7;SO|Somalia|252|7.8.9|0|9;ZA|South Africa|27|5.6.7.8.9|0|9;KR|South Korea|82|8.9.10|0|0;SS|South Sudan|211|9|0|0;ES|Spain|34|9||0;LK|Sri Lanka|94|9|0|0;BL|St. Barthélemy|590|9|0|9;SH|St. Helena|290|5||5;KN|St. Kitts & Nevis|1|10|1|0;LC|St. Lucia|1|10|1|0;MF|St. Martin|590|9|0|9;PM|St. Pierre & Miquelon|508|6.9|0|9;VC|St. Vincent & Grenadines|1|10|1|0;SD|Sudan|249|9|0|0;SR|Suriname|597|7||0;SJ|Svalbard & Jan Mayen|47|8||8;SE|Sweden|46|7.8.9|0|9;CH|Switzerland|41|9|0|9;SY|Syria|963|8.9|0|9;TW|Taiwan|886|8.9|0|0;TJ|Tajikistan|992|9||9;TZ|Tanzania|255|9|0|9;TH|Thailand|66|8.9|0|9;TL|Timor-Leste|670|7.8||0;TG|Togo|228|8||0;TK|Tokelau|690|4.5.6.7||0;TO|Tonga|676|7||0;TT|Trinidad & Tobago|1|10|1|0;TA|Tristan da Cunha|290|4||0;TN|Tunisia|216|8||8;TR|Türkiye|90|10|0|10;TM|Turkmenistan|993|8|8|0;TC|Turks & Caicos Islands|1|10|1|0;TV|Tuvalu|688|6.7||0;VI|U.S. Virgin Islands|1|10|1|0;UG|Uganda|256|9|0|0;UA|Ukraine|380|9|0|9;AE|United Arab Emirates|971|8.9|0|0;GB|United Kingdom|44|9.10|0|0;US|United States|1|10|1|0;UY|Uruguay|598|8|0|0;UZ|Uzbekistan|998|9||9;VU|Vanuatu|678|7||0;VA|Vatican City|39|7.8.9.10.11||10;VE|Venezuela|58|10|0|0;VN|Vietnam|84|9.10|0|9;WF|Wallis & Futuna|681|6||0;EH|Western Sahara|212|9|0|0;YE|Yemen|967|7.8.9|0|0;ZM|Zambia|260|9|0|0;ZW|Zimbabwe|263|9|0|0".split(";").map(function(x){ var a = x.split("|"); return {c:a[0], n:a[1], d:a[2], l:a[3].split(".").map(Number), p:a[4], max:Number(a[5])}; });
+  var OFTEN = ["IN","GB","US","DE","FR","RU","IL","AE","NP","LK"], MAIN = {"1":"US","44":"GB","7":"RU","39":"IT","61":"AU","212":"MA","262":"RE","290":"SH","358":"FI","47":"NO","590":"GP","599":"CW"};
+  function land(c){ return WORLD.filter(function(x){ return x.c === c; })[0]; }
+  function flag(c){ return String.fromCodePoint ? c.replace(/./g, function(x){ return String.fromCodePoint(127397 + x.charCodeAt(0)); }) : ""; }
+  function fillLands(sel, text){
+    [["Often chosen", OFTEN.map(land)], ["All countries", WORLD]].forEach(function(g){
+      var o = document.createElement("optgroup"); o.label = g[0];
+      g[1].forEach(function(x){ var e = document.createElement("option"); e.value = x.c; e.textContent = text(x); o.appendChild(e); });
+      sel.appendChild(o);
+    });
+  }
+  fillLands(f.elements.country, function(x){ return x.n; });
+  fillLands(f.elements.dial, function(x){ return x.n + " (+" + x.d + ")"; });
+  function showDial(){ var x = land(f.elements.dial.value); $("ccShow").textContent = x ? flag(x.c) + " +" + x.d : "Code"; }
+  /* City suggestions for the chosen country. Only help: any city can be typed, and the form works without the list. */
+  var cityFile = null;
+  function suggest(c){
+    var box = $("cities"); box.replaceChildren(); if(!c) return;
+    cityFile = cityFile || fetch("/artists/join/cities.json").then(function(r){ if(!r.ok) throw 0; return r.json(); });
+    cityFile.then(function(all){
+      if(f.elements.country.value !== c) return;
+      box.replaceChildren.apply(box, (all[c] || []).map(function(n){ var o = document.createElement("option"); o.value = n; return o; }));
+    }).catch(function(){ cityFile = null; });
+  }
+
   /* ---------- messages next to the box they are about ---------- */
-  function wrap(n){ var x = f.querySelector("[name=" + n + "]"); return x && (x.closest("fieldset") || x.closest("label")); }
+  function wrap(n){ var x = f.querySelector("[name=" + n + "]"); return x && (x.closest("fieldset") || x.closest(".fld") || x.closest("label")); }
   function clear(n){ var w = wrap(n); if(!w) return; w.classList.remove("bad"); [].forEach.call(w.querySelectorAll(".ferr"), function(x){ x.remove(); }); [].forEach.call(w.querySelectorAll("[aria-invalid]"), function(x){ x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby"); }); }
   function mark(n, m){
     clear(n); var w = wrap(n); if(!w) return;
@@ -446,20 +486,25 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
   function ok(n, m){ clear(n); var w = wrap(n), o = w.querySelector(".fok"); if(!m){ if(o) o.remove(); return; } if(!o){ o = document.createElement("span"); o.className = "fok"; w.appendChild(o); } o.textContent = m; }
   function say(m){ errEl.textContent = m; errEl.hidden = !m; }
   function goTo(n){ var w = wrap(n), x = f.querySelector("[name=" + n + "]"); if(!w) return; try{ x.focus({preventScroll:true}); }catch(e){} w.scrollIntoView({block:"center"}); }
-  f.addEventListener("input", function(e){ if(e.target.name) clear(e.target.name); $("rescue").hidden = true; save(); });
+  f.addEventListener("input", function(e){ if(e.target.name) clear(e.target.name); if(e.target.name === "phone") ok("phone"); $("rescue").hidden = true; save(); });
   f.addEventListener("change", function(e){ if(e.target.name && e.target.type !== "file") clear(e.target.name);
     if(e.target.name === "genre" && boxes("genre").length > 3){ e.target.checked = false; mark("genre", "Up to 3 genres, please. Untick one to choose another."); }
-    save(); });
+    save(); }, true);       // true: old message goes first, then the box's own check may write a new one
 
   /* ---------- what's typed is kept on this phone, so a refresh or a dropped call loses nothing ---------- */
   var sid = newId(), timer;
-  var TEXT = ["band","pitch","place","city","languages","contact","phone","email","about","yt1","yt2","yt3","instagram","epkLink"], TICKS = ["genre","act","rep","events"];
+  var TEXT = ["band","pitch","country","place","city","dial","languages","contact","phone","email","about","yt1","yt2","yt3","instagram","epkLink"], TICKS = ["genre","act","rep","events"];
   function save(){ clearTimeout(timer); timer = setTimeout(function(){
     if(DEMO || f.hidden) return;
     var d = {t:Date.now(), sid:sid}; TEXT.forEach(function(n){ d[n] = f.elements[n].value; }); TICKS.forEach(function(n){ d[n] = boxes(n); });
     try{ localStorage.setItem(DRAFT, JSON.stringify(d)); }catch(e){} }, 300); }
   function forget(){ clearTimeout(timer); try{ localStorage.removeItem(DRAFT); }catch(e){} }
-  function place(){ $("cityOther").hidden = f.elements.place.value !== "other"; }
+  function place(){
+    var c = f.elements.country.value, india = c === "IN", typed = !!c && (!india || f.elements.place.value === "other");
+    $("placeBox").hidden = !india; $("cityOther").hidden = !typed;
+    if(typed) suggest(c);
+    showDial();
+  }
   function count(){ var n = f.elements.pitch.value.length, pc = $("pitchCount"); pc.textContent = n + " / 60"; pc.classList.toggle("full", n >= 55); }
   (function(){
     var d; try{ d = JSON.parse(localStorage.getItem(DRAFT) || "null"); }catch(e){}
@@ -469,11 +514,26 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     if(/^[0-9a-f]{8}$/.test(d.sid)) sid = d.sid;
     topEl.textContent = "Welcome back! We kept what you typed. Please choose your photo and press kit again, then tick the box at the end. ";
     var b = document.createElement("button"); b.type = "button"; b.className = "lnk"; b.textContent = "Start again";
-    b.addEventListener("click", function(){ forget(); f.reset(); sid = newId(); place(); count(); photo = epk = null; ok("photo"); ok("epk"); topEl.hidden = true; });
+    b.addEventListener("click", function(){ forget(); f.reset(); sid = newId(); place(); count(); photo = epk = null; ok("photo"); ok("epk"); ok("phone"); dialSet = false; topEl.hidden = true; });
     topEl.appendChild(b); topEl.hidden = false;
   })();
   place(); count();
+  var dialSet = !!f.elements.dial.value;       // true once the artist picks a code or types one
+  f.elements.country.addEventListener("change", function(){
+    f.elements.city.value = ""; f.elements.place.value = ""; clear("city"); clear("place");
+    if(!dialSet || !v("phone")) f.elements.dial.value = this.value;
+    place(); if(v("phone")) tidyPhone();
+  });
   f.elements.place.addEventListener("change", function(){ place(); if(this.value === "other") f.elements.city.focus(); });
+  f.elements.dial.addEventListener("change", function(){ dialSet = true; showDial(); if(v("phone")) tidyPhone(); });
+  f.elements.phone.addEventListener("change", tidyPhone);
+  /* "+44 7785…" typed or auto-filled in the number box: move the code to its own box. Then say if it's right. */
+  function tidyPhone(){
+    var r = phoneNo(v("phone"), f.elements.dial.value);
+    ok("phone");
+    if(r.c && r.c !== f.elements.dial.value){ f.elements.dial.value = r.c; dialSet = true; showDial(); }
+    if(r.n){ f.elements.phone.value = r.n; var w = land(r.c); ok("phone", "✓ +" + w.d + " " + r.n + (w.l.length > 1 && r.n.indexOf(w.d) === 0 ? "  Is +" + w.d + " in there twice? Then delete the second one." : "")); } else if(v("phone")) mark("phone", r.say);
+  }
   f.elements.pitch.addEventListener("input", count);
 
   /* ---------- photo and press kit: checked the moment they're chosen ---------- */
@@ -531,14 +591,27 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
 
   /* ---------- checks ---------- */
   function ytId(u){ var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; }
-  /* Same rules as phone_() in the script. Indian mobiles may leave out +91; every other number needs its country code. */
-  function phoneNo(raw){
-    var s = raw.trim().replace(/\(0\)/g, ""), intl = /^(\+|00)/.test(s), n = s.replace(/\D/g, "").replace(/^00/, "");
-    if(!intl && /^0?[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
-    if(/^910[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
-    if(/^440\d{10}$/.test(n)) n = "44" + n.slice(3);
-    if(/^0/.test(n) || n.length < 8 || n.length > 15 || (!intl && n.length < 11) || (/^91/.test(n) && n.length !== 12)) return "";
-    return n;
+  /* Gives {c: country, n: the number without its code} or {say: what's wrong}. */
+  function phoneNo(raw, iso){
+    var s = raw.trim().replace(/\(0\)/g, ""), intl = /^(\+|00)/.test(s), n = s.replace(/\D/g, ""), x = land(iso);
+    if(intl){
+      n = n.replace(/^00/, "");
+      if(!(x && n.indexOf(x.d) === 0)){
+        var hit = WORLD.filter(function(w){ return n.indexOf(w.d) === 0; }).sort(function(a, b){ return b.d.length - a.d.length || (MAIN[b.d] === b.c) - (MAIN[a.d] === a.c); })[0];
+        if(!hit) return {say:"We don't know the country code in this number. Choose the code in the box on the left, then type only your number."};
+        x = hit;
+      }
+      n = n.slice(x.d.length);
+    }
+    if(!x) return {say:"Choose your country code in the box on the left of the number."};
+    function fits(k){ return x.l.indexOf(k.length) >= 0; }
+    var tries = [n];
+    if(x.p && n.indexOf(x.p) === 0) tries.unshift(n.slice(x.p.length));      // 098765… or 07785…: the 0 is only used inside the country
+    if(!intl && n.indexOf(x.d) === 0){ var m = n.slice(x.d.length); var t = x.p && m.indexOf(x.p) === 0 ? [m.slice(x.p.length), m] : [m]; tries = n.length > x.max ? t.concat(tries) : tries.concat(t); }
+    for(var i = 0; i < tries.length; i++) if(fits(tries[i]) && !/^(\d)\1+$/.test(tries[i])) return {c:x.c, n:tries[i]};
+    var lo = x.l[0], hi = x.l[x.l.length - 1];
+    if(n.length > hi + 4) return {c:x.c, say:"That looks like more than one number. Please give just one."};
+    return {c:x.c, say:"Please check this number: you typed " + n.length + " digits, and numbers in " + x.n + " (+" + x.d + ") have " + (lo === hi ? lo : lo + " to " + hi) + ". Wrong country? Change the code in the box on the left."};
   }
   var TYPOS = {"gmial.com":"gmail.com","gmai.com":"gmail.com","gmal.com":"gmail.com","gnail.com":"gmail.com","gamil.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","gmail.om":"gmail.com","yaho.com":"yahoo.com","yahoo.con":"yahoo.com","hotmial.com":"hotmail.com","hotmail.con":"hotmail.com","outlook.con":"outlook.com"};
   function link(u){ u = u.trim(); if(!u) return ""; if(/^http:\/\//i.test(u)) u = "https" + u.slice(4); else if(!/^https:\/\//i.test(u)) u = "https://" + u; return u.replace(/^https/i, "https"); }
@@ -550,17 +623,19 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     d.email = d.email.replace(/^mailto:/i, "").replace(/[.,;:]+$/, "");
     if(!d.band) no("band", "Please add your band or artist name.");
     if(!d.pitch) no("pitch", "Please add one line about your act.");
-    if(!f.elements.place.value) no("place", "Please choose where you're based.");
-    else if(f.elements.place.value !== "other") d.city = f.elements.place.value;
-    else if(!d.city) no("city", "Please add your city.");
+    var where = land(f.elements.country.value);
+    if(!where) no("country", "Please choose the country you're based in.");
+    else if(where.c === "IN" && !f.elements.place.value) no("place", "Please choose where in India you're based.");
+    else if(where.c === "IN" && f.elements.place.value !== "other") d.city = f.elements.place.value;
+    else if(!/[^\s\d.,-]{2}/.test(d.city)) no("city", "Please type your city or town.");
+    else if(where.c !== "IN"){ d.city = d.city.split(",")[0].trim(); if(d.city.toLowerCase() !== where.n.toLowerCase()) d.city += ", " + where.n; }
     d.genres = boxes("genre"); d.genre = d.genres[0]; d.act = boxes("act")[0] || ""; d.rep = boxes("rep")[0] || ""; d.events = boxes("events");
     if(!d.genres.length) no("genre", "Please choose at least one genre.");
     if(!d.act) no("act", "Please choose how you play: solo, duo, trio, band or DJ.");
     if(!d.rep) no("rep", "Please choose originals, covers or both.");
     if(!d.contact) no("contact", "Please add a contact name.");
-    var ph = phoneNo(v("phone")); d.phone = "+" + ph;
-    if(!v("phone")) no("phone", "Please add your WhatsApp or phone number.");
-    else if(!ph) no("phone", "This number doesn't look right. Give one full number, starting with + and your country code, e.g. +91 98xxx xxxxx or +44 7xxx xxxxxx.");
+    var ph = v("phone") ? phoneNo(v("phone"), f.elements.dial.value) : {say:"Please add your WhatsApp or phone number."};
+    if(ph.n) d.phone = "+" + land(ph.c).d + ph.n; else no("phone", ph.say);
     var dom = d.email.split("@")[1] || "";
     if(!d.email) no("email", "Please add your email. MAP sends your confirmation there.");
     else if(!/^[^\s@,;:<>"()]{1,64}@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(d.email)) no("email", "This email doesn't look right. Give one address. It should look like name@gmail.com.");
@@ -588,9 +663,17 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     d.consent = true; d.website = f.elements.robot.checked ? "robot" : ""; d.sid = sid;
     return {bad:bad, d:d};
   }
+  /* Leaving a box: say at once if what's in it isn't right. */
+  ["email","yt1","yt2","yt3","instagram","epkLink","city"].forEach(function(n){
+    f.elements[n].addEventListener("change", function(){ if(v(n)) check().bad.forEach(function(b){ if(b[0] === n) mark(n, b[1]); }); });
+  });
   function show(bad){
     bad.forEach(function(b){ mark(b[0], b[1]); });
-    say(bad.length === 1 ? bad[0][1] : bad.length + " things to fix. Each one is marked in pink above.");
+    if(bad.length === 1) say(bad[0][1]);
+    else {
+      say("Almost there: " + bad.length + " things to fix. Tap one to go to it.");
+      bad.forEach(function(b){ var x = document.createElement("button"); x.type = "button"; x.className = "fix"; x.textContent = "› " + b[1]; x.addEventListener("click", function(){ goTo(b[0]); }); errEl.appendChild(x); });
+    }
     goTo(bad[0][0]); mapTrack("artist_join_error", {field:bad.map(function(b){ return b[0]; }).join(",").slice(0, 90)});
   }
 

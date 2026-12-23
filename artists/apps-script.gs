@@ -187,7 +187,7 @@ function no_(field, msg) { return { ok: false, code: "check", field: field, erro
 
 function signUp_(d) {
   /* 1. Check the answers. Nothing is saved until they are all right. */
-  var band = clean_(d.band, 80), city = clean_(d.city, 60), contact = clean_(d.contact, 60);
+  var band = clean_(d.band, 80), city = clean_(d.city, 100), contact = clean_(d.contact, 60);
   var picked = (Array.isArray(d.genres) ? d.genres : [d.genre]).filter(function (g) { return GENRES.indexOf(g) >= 0; });
   picked = picked.filter(function (g, i) { return picked.indexOf(g) === i; }).slice(0, 3);
   var genre = picked.length ? picked.join(", ") : "Other";
@@ -203,7 +203,6 @@ function signUp_(d) {
   var insta = insta_(d.instagram);
   var vids = (Array.isArray(d.videos) ? d.videos : []).slice(0, 3).map(ytId_).filter(Boolean);
   var epkLink = /^https:\/\/[^\s"'<>]{4,300}$/.test(String(d.epkLink || "")) ? String(d.epkLink) : "";
-  if (!d.epk && !epkLink) return no_("epk", "Please upload your EPK as a PDF, or paste a link to it.");
   if (!d.photo) return no_("photo", "Please add a photo: a live shot works best.");
 
   var slugBase = slug_(band);
@@ -278,6 +277,8 @@ function signUp_(d) {
     wrong.push("It could NOT be written in the Sheet (" + e3 + "). Add it by hand from this email (leave Slug empty; Photo and EPK file take a Drive link), or show this email to Claude.");
   }
   try { lock.releaseLock(); } catch (e4) {}
+
+  if (!epk && !epkLink) wrong.push("No press kit was sent with this sign-up.");   // the page decides if one is needed
 
   /* 5. Emails. MAP's copy carries whatever couldn't be saved. */
   var shut = epkLink && !epk ? isPrivate_(epkLink) : false;
@@ -493,7 +494,7 @@ function phone_(raw) {
   if (!intl && /^0?[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
   if (/^910[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
   if (/^440\d{10}$/.test(n)) n = "44" + n.slice(3);
-  if (/^0/.test(n) || n.length < 8 || n.length > 15 || (!intl && n.length < 11) || (/^91/.test(n) && n.length !== 12)) return "";
+  if (/^0/.test(n) || n.length < 7 || n.length > 15 || (!intl && n.length < 11) || (/^91/.test(n) && n.length !== 12)) return "";
   return n;
 }
 function plain_(d) {
