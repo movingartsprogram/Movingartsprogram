@@ -383,6 +383,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
       <label class="check"><input type="checkbox" name="consent" required>
         <span>I'm in this band or manage it. I agree that MAP shows this listing publicly on movingartsprogram.com, with WhatsApp and Call buttons that use my number, and that I can ask MAP to remove it any time.</span></label>
       <div id="err" class="msg err" hidden></div>
+      <a class="btn" id="rescue" href="mailto:movingartsp@gmail.com" hidden>&#9993; EMAIL MY SIGN-UP TO MAP</a>
       <button class="btn" type="submit" id="go">&#127928; SEND MY LISTING</button>
     </form>
 
@@ -406,6 +407,19 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
   var f = document.getElementById("f"), errEl = document.getElementById("err"), go = document.getElementById("go");
 
   function fail(m, field){ errEl.textContent = m; errEl.hidden = false; go.disabled = false; go.innerHTML = "&#127928; SEND MY LISTING"; if(field) field.focus(); else errEl.scrollIntoView({block:"center"}); }
+  /* The sign-up couldn't be saved: offer the same details as a ready-made email, so no artist is lost. */
+  function rescue(d, why){
+    mapTrack("artist_join_failed", {reason:why});
+    fail("Sorry, our form couldn't save your sign-up. Your answers are still here. Tap EMAIL MY SIGN-UP TO MAP: it opens an email with your details filled in. Attach your photo" + (d.epk ? " and EPK" : "") + ", then press send.");
+    var rows = [["Artist", d.band], ["One line", d.pitch], ["Based in", d.city], ["Genre", d.genres.join(", ")], ["Act", d.act], ["Originals / covers", d.rep], ["Events", d.events.join(", ")],
+      ["Languages", d.languages], ["Contact", d.contact], ["Phone", "+" + d.phone], ["Email", d.email], ["Instagram", d.instagram], ["Videos", d.videos.join(" ")], ["EPK link", d.epkLink], ["About", d.about]];
+    var body = rows.filter(function(x){ return x[1]; }).map(function(x){ return x[0] + ": " + x[1]; }).join("\r\n") +
+      "\r\n\r\nI agree that MAP shows this listing publicly, with WhatsApp and Call buttons that use my number.\r\n\r\nPlease attach: your photo" + (d.epk ? " and your EPK (PDF)" : "") + ".";
+    var a = document.getElementById("rescue");
+    a.href = "mailto:movingartsp@gmail.com?subject=" + encodeURIComponent("Artists Corner sign-up: " + d.band) + "&body=" + encodeURIComponent(body);
+    a.hidden = false;
+  }
+  document.getElementById("rescue").addEventListener("click", function(){ mapTrack("artist_join_email"); });
   function readAs(file){ return new Promise(function(ok, no){ var r = new FileReader(); r.onload = function(){ ok(r.result); }; r.onerror = no; r.readAsDataURL(file); }); }
   function ytId(u){ var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; }
 
@@ -442,7 +456,7 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
   });
 
   f.addEventListener("submit", function(e){
-    e.preventDefault(); errEl.hidden = true;
+    e.preventDefault(); errEl.hidden = true; document.getElementById("rescue").hidden = true;
     var v = function(n){ return (f.elements[n].value || "").trim(); };
     if(!v("band")) return fail("Please add your band or artist name.", f.elements.band);
     if(!v("pitch")) return fail("Please add one line about your act.", f.elements.pitch);
@@ -484,8 +498,9 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     if(!f.elements.consent.checked) return fail("Please tick the box to agree.", f.elements.consent);
 
     go.disabled = true; go.textContent = "SENDING… DON'T CLOSE THIS PAGE";
+    var data = null;
     Promise.all([photoFile ? shrink(photoFile) : "", epkFile ? readAs(epkFile) : ""]).then(function(r){
-      var data = {band:v("band"), city:city, pitch:v("pitch"), act:act, rep:rep, events:events, languages:v("languages"), genre:genres[0], genres:genres, contact:v("contact"), phone:phone, email:v("email"),
+      data = {band:v("band"), city:city, pitch:v("pitch"), act:act, rep:rep, events:events, languages:v("languages"), genre:genres[0], genres:genres, contact:v("contact"), phone:phone, email:v("email"),
         about:v("about"), videos:vids, instagram:ig, photo:r[0], epk:r[1], epkLink:epkLink,
         consent:true, website:v("website")};
       mapTrack("artist_join_submit", {genre:genres.join(", ")});
@@ -493,10 +508,10 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
       return fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(data)})
         .then(function(res){ return res.json(); });
     }).then(function(d){
-      if(!d || !d.ok) return fail((d && d.error) || "Something went wrong. Please try again.");
+      if(!d || !d.ok) return (d && d.error && !/^Something went wrong/.test(d.error)) ? fail(d.error) : rescue(data, "server");
       f.hidden = true; document.getElementById("done").hidden = false; window.scrollTo(0, 0);
       mapTrack("artist_join_done");
-    }).catch(function(){ fail("Couldn't send. Check your internet and try again, or email movingartsp@gmail.com."); });
+    }).catch(function(){ if(data) return rescue(data, "network"); fail("Couldn't read your photo or EPK. Please choose the file again, or email movingartsp@gmail.com."); });
   });
 })();
 </script>
