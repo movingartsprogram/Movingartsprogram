@@ -9,7 +9,6 @@ MAP runs its own gig series, the Grateful Dead Tribute Festival at Guru Bar, Anj
 <!-- UPCOMING:START (written by tools/site-refresh.js from /gigs.js, do not edit by hand) -->
 Upcoming MAP gigs (from the site's gig list, oldest first):
 
-- **AtmaSphere**: Wed 23 Dec 2026, 8 PM. D'Gazebo by The Blue Lagoon, Benaulim, Goa. With Raul Sengupta and Elvis Lobo. Free entry, no ticket needed. [Details](https://movingartsprogram.com/gigs/#atmasphere).
 - **5th Rock Revival**: Sat 16 Jan 2027, 7 PM. Domingos Gazebo, Varca, Goa. With Western Express Highway, Gory and Cream π. Early bird ₹399 (first 75, till 31 Dec) · ₹599 (1–15 Jan) · ₹800 on the day. [Book tickets](https://movingartsprogram.com/gig-bookings/). [Details](https://movingartsprogram.com/gigs/#rock-revival-5). [Gig info & FAQ](https://movingartsprogram.com/rock-revival/).
 - **The Feni Trail**: Sat 6 Feb 2027 – Sun 7 Feb 2027. Dudhsagar Plantation, South Goa. By invitation only. [Details](https://movingartsprogram.com/gigs/#the-feni-trail-3). [About The Feni Trail](https://movingartsprogram.com/the-feni-trail/).
 <!-- UPCOMING:END -->
@@ -24,6 +23,7 @@ Upcoming MAP gigs (from the site's gig list, oldest first):
 MAP has put on more than 200 gigs in Goa. These are a selection, newest first:
 
 <!-- PAST:START (written by tools/prerender-gigs.js, do not edit by hand) -->
+- [AtmaSphere](https://movingartsprogram.com/past-gigs/#atmasphere): Wed 23 Dec 2026, 8 PM. D'Gazebo by The Blue Lagoon, Benaulim, Goa. Raul Sengupta, Elvis Lobo.
 - [Solos & Sundowners](https://movingartsprogram.com/past-gigs/#solos-and-sundowners): Tue 15 Dec 2026, 5:30 PM. People's Beach Shack, Benaulim, Goa. Elvis Lobo, Peter.
 - [Space Odyssey](https://movingartsprogram.com/past-gigs/#space-odyssey): Thu 3 Dec 2026, 8 PM. Saltamontes, Anjuna, Goa. Elvis Lobo, DJ Voyager, DJ Lorenz.
 - [The Feni Trail: 2nd edition](https://movingartsprogram.com/past-gigs/#the-feni-trail): Sun 29 Nov – Mon 30 Nov 2026. Dudhsagar Plantation, South Goa, Goa.
@@ -69,6 +69,7 @@ MAP has put on more than 200 gigs in Goa. These are a selection, newest first:
 <!-- ARTISTS:START -->
 Artists listed now:
 
+- [3m](https://movingartsprogram.com/artists/#3m): Rock, Classic Rock, Bollywood. Goa (North & South). Bollywood and Classic rock music.
 - [Diksha Dixit](https://movingartsprogram.com/artists/#diksha-dixit): Rock, Bollywood, Acoustic / Singer-songwriter. Goa. Singer-songwriter playing as a duo or full band.
 - [ELENA AMEN](https://movingartsprogram.com/artists/#elena-amen): Electronic / DJ, World / Fusion. Goa (North & South). Organic, deep & melodic house DJ and music producer.
 - [Gory](https://movingartsprogram.com/artists/#gory): Rock, Blues, Other. Goa. Nomad rock and blues, four years on the road.
