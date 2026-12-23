@@ -351,6 +351,7 @@ body::after{
 
 /* ---------- toggles / rows ---------- */
 .wa-sliders{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:11px;flex-wrap:wrap;}
+@media (max-width:350px){.wa-sliders{gap:6px;}.wa-sliders .wa-toggle{padding:7px 8px;}}
 .wa-slider-group{display:flex;flex-direction:column;align-items:center;gap:3px;}
 .wa-slider-group label{font-family:Tahoma,Arial,sans-serif;font-size:10px;color:#ccc;}
 input[type=range].wa-vol{
@@ -1025,6 +1026,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
         <div class="wa-slider-group"><label for="waTextSize">TEXT</label><input type="range" class="wa-vol" id="waTextSize" min="90" max="150" step="10" value="100" aria-label="Text size" aria-valuetext="100%" title="Text size"></div>
         <button type="button" class="wa-toggle on" onclick="showPage('about')">About Us</button>
         <button type="button" class="wa-toggle on wa-boss-glow" onclick="showPage('boss')">The Boss Den</button>
+        <a class="wa-toggle on" href="/past-gigs/" title="Past gigs: posters and line-ups">Past Gigs</a>
       </div>
 
       <div class="wa-support-row">
