@@ -6,6 +6,11 @@
      sitemap.xml  every <lastmod> is set to the date that page's file last changed
                   in git (or today, if it has changes not committed yet).
 
+     artists      the live Artists Corner list (names, genre, place, one-liner; never phone
+                  numbers or emails) goes into llms.txt and a <noscript> block on /artists/,
+                  for AI assistants and search engines that don't run JavaScript.
+                  If the list can't be read, both are left as they are.
+
    Run from the repo root:   node tools/site-refresh.js
    The "Site refresh" GitHub Action runs it after every change to main and once a day.
    It only rewrites a file when something actually changed, so running it twice is harmless. */
@@ -50,7 +55,32 @@ const aEnd = llms.indexOf("-->", A) + 3;
 const nextLlms = llms.slice(0, aEnd) + "\n" + list + "\n" + llms.slice(B);
 if (nextLlms !== llms) { write("llms.txt", nextLlms); changed.push("llms.txt (" + gigs.length + " upcoming gigs)"); }
 
-/* ---------- 2. sitemap <lastmod> from git ---------- */
+/* ---------- 2. Artists Corner in plain text ---------- */
+const between = (s, a, b, v) => { const i = s.indexOf(a), j = s.indexOf(b); if (i < 0 || j < i) throw new Error("markers missing: " + a); return s.slice(0, i + a.length) + v + s.slice(j); };
+const clean = (v, n) => String(Array.isArray(v) ? v.join(", ") : v == null ? "" : v).replace(/[\u0000-\u001f<>\[\]`*]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+async function artists() {
+  const url = (read("artists/index.html").match(/var SCRIPT_URL = "([^"]+)"/) || [])[1];
+  let list;
+  for (let i = 0; i < 3 && !list; i++) {
+    try {
+      const d = await (await fetch(url + "?action=list", { signal: AbortSignal.timeout(40000) })).json();
+      if (d.ok && Array.isArray(d.artists)) list = d.artists;
+    } catch (e) { await new Promise(r => setTimeout(r, 5000)); }
+  }
+  if (!list) { console.log("::warning::Artists Corner list could not be read; the plain-text copy was left as it is."); return; }
+  const rows = list.filter(a => a.band && /^[a-z0-9-]+$/.test(a.slug)).sort((a, b) => a.slug < b.slug ? -1 : 1).map(a => ({
+    name: clean(a.band, 80), url: SITE + "/artists/#" + a.slug,
+    text: [clean(a.genre, 120), clean(a.city, 80), clean(a.pitch, 80)].filter(Boolean).join(". ") }));
+  const html = rows.length ? "\n<noscript>\n<h2>Artists you can book</h2>\n<ul>\n" + rows.map(r => '<li><a href="' + r.url + '">' + esc(r.name) + "</a>: " + esc(r.text) + ".</li>").join("\n") + "\n</ul>\n</noscript>\n" : "\n";
+  const md = rows.length ? "\nArtists listed now:\n\n" + rows.map(r => "- [" + r.name + "](" + r.url + "): " + r.text + ".").join("\n") + "\n" : "\n";
+  const page = read("artists/index.html"), next = between(page, "<!-- ARTISTS:START -->", "<!-- ARTISTS:END -->", html);
+  if (next !== page) { write("artists/index.html", next); changed.push("artists/index.html (" + rows.length + " artists)"); }
+  const l = read("llms.txt"), l2 = between(l, "<!-- ARTISTS:START -->", "<!-- ARTISTS:END -->", md);
+  if (l2 !== l) { write("llms.txt", l2); changed.push("llms.txt (" + rows.length + " artists)"); }
+}
+
+/* ---------- 3. sitemap <lastmod> from git ---------- */
 function lastChange(file) {
   const rel = path.relative(ROOT, file);
   try {
@@ -60,6 +90,8 @@ function lastChange(file) {
     return d || null;
   } catch (e) { return null; }
 }
+(async () => {
+await artists().catch(e => console.log("::warning::" + e.message));
 let sm = read("sitemap.xml"), updates = [];
 /* each <url> block is read whole: some list <image:image> entries between <loc> and <lastmod> */
 sm = sm.replace(/<url>([\s\S]*?)<\/url>/g, (block, inner) => {
@@ -77,3 +109,4 @@ sm = sm.replace(/<url>([\s\S]*?)<\/url>/g, (block, inner) => {
 if (updates.length) { write("sitemap.xml", sm); changed.push("sitemap.xml: " + updates.join(", ")); }
 
 console.log(changed.length ? "Updated:\n  " + changed.join("\n  ") : "Nothing to update.");
+})();

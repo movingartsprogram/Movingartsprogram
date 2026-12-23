@@ -8,3 +8,5 @@ notes/
 
 # tools install these on the fly (site refresh); never commit them
 node_modules/
+site-check.md
+alarm.md
