@@ -305,6 +305,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 .check{display:flex;gap:10px;align-items:flex-start;font-size:17px;color:#cfe9cf;}
 .check input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--phos);}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+/* same tie-dye border as the Grateful Dead page */
+.tip{border:2px solid transparent;border-radius:var(--r-md);padding:12px 14px 10px;margin:12px 0 14px;
+  background:linear-gradient(#0a1f0a,#0a1f0a) padding-box,linear-gradient(90deg,#ff2fb0,#ff7a00,#ffe135,#7CFC00,#00d2ff,#7a5cff,#ff2fb0) border-box;}
+.tip-big{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(20px,5.4vw,28px);line-height:1.15;color:#fff;text-align:center;margin:0 0 8px;text-shadow:0 0 14px rgba(255,47,176,.6);}
+.tip-big span{white-space:nowrap;}
+.tip p{margin:0 0 7px;font-size:18px;line-height:1.3;color:#e6ffe6;}
+.tip b{font-weight:400;color:var(--vu);}
+.tip .tip-end{margin:0;text-align:center;color:#ffd7ef;text-wrap:balance;}
 .msg{border-radius:var(--r-sm);padding:10px 12px;font-size:18px;}
 .msg.err{border:1px solid var(--mag);background:rgba(255,47,176,.08);color:#ffd7ef;}
 .msg.ok{border:1px solid var(--phos);background:rgba(124,252,0,.08);color:var(--phos);}
@@ -361,6 +369,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
     </div>
 
     <form id="f" novalidate>
+      <div class="tip">
+        <div class="tip-big"><span>Good pics.</span> <span>Good showreel.</span> <span>Good press kit.</span></div>
+        <p>This is how venues and organisers meet you, before they ever hear you live. So before you put anything here, please make sure it's the good stuff.</p>
+        <p><b>Photo:</b> sharp, well lit, you in your element. Not a dark shot from the back of the room.</p>
+        <p><b>Showreel:</b> your best live video goes first, with clean sound. The first few seconds do the talking.</p>
+        <p><b>Press kit (EPK):</b> short and up to date. Who you are, your line-up, what you need on stage.</p>
+        <p class="tip-end">You've put years into your music. Let it show here. We're rooting for you!</p>
+      </div>
       <label>Band or artist name *<input name="band" maxlength="80" required autocomplete="organization"></label>
       <label>One line about your act * <small>(up to 60 characters: this shows on the stage billboard)</small><input name="pitch" maxlength="60" required placeholder="e.g. Soulful Bollywood and ghazals, solo or with band"><span class="count" id="pitchCount">0 / 60</span></label>
       <div class="row2">
