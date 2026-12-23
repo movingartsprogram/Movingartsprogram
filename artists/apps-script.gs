@@ -22,12 +22,18 @@
      email, and the artist gets a "we got your sign-up" email.
    - Check the row (open the photo and EPK links). To publish it, set
      Approved to "Yes": the artist is emailed that they are live.
-     To refuse, set "No". Only "Yes" rows show.
+     Only "Yes" rows show.
+   - To refuse, first write your reason in "Note to artist" if you want one
+     in the email (optional), then set "No". A polite email goes out the
+     next morning, about 9 AM; "No email" shows the day. Changed your mind?
+     Set it back to Pending or Yes before then and nothing is sent. Each
+     artist gets it once. Not sent to spam, to artists who were live, or for a
+     second copy of the same sign-up.
    - Set "Played at MAP" to "Yes" for bands that have played a MAP gig.
      They get a badge.
    - The website picks up changes within 5 minutes. To show them at
      once: menu "Artists Corner" -> "Update website now".
-   - To take a band down, set Approved to "No".
+   - To take a band down, set Approved to "No" (no email goes out).
    - LAST CHECKED: put the date you last checked a listing. The artist's
      page shows "Checked by MAP · <month year>". Re-check once a year.
    - The booker fields (pitch, act type, originals/covers, events,
@@ -58,7 +64,8 @@ var TAB = "Artists";
 var HEADERS = ["Submitted", "Approved", "Played at MAP", "Band", "Slug", "Based in", "Genre",
   "Contact name", "Phone", "Instagram", "YouTube 1", "YouTube 2", "YouTube 3", "About",
   "Photo", "EPK file", "EPK link", "Email", "Consent", "ID", "Live email sent",
-  "Last checked", "One-line pitch", "Act type", "Originals / covers", "Events", "Languages"];
+  "Last checked", "One-line pitch", "Act type", "Originals / covers", "Events", "Languages",
+  "Note to artist", "No email"];
 var SITE = "https://movingartsprogram.com/artists/";
 var MAP_EMAIL = "movingartsp@gmail.com";
 var MAX_EPK_BYTES = 10 * 1024 * 1024;     // 10 MB
@@ -264,7 +271,8 @@ function signUp_(d) {
       "Genre": genre, "Contact name": contact, "Phone": phone, "Instagram": insta, "YouTube 1": vids[0], "YouTube 2": vids[1],
       "YouTube 3": vids[2], "About": clean_(d.about, 400), "Photo": photoId, "EPK file": epkId, "EPK link": epkLink, "Email": email,
       "Consent": "Agreed " + Utilities.formatDate(new Date(), "Asia/Kolkata", "d MMM yyyy HH:mm"), "ID": id,
-      "One-line pitch": pitch, "Act type": act, "Originals / covers": rep, "Events": evs.join(", "), "Languages": langs };
+      "One-line pitch": pitch, "Act type": act, "Originals / covers": rep, "Events": evs.join(", "), "Languages": langs,
+      "No email": spam ? "Not sent: possible spam" : "" };
     var row = [];
     for (var i = 0; i < sh.getLastColumn(); i++) row.push("");
     /* The ' keeps text as text: a name like "=X" or "+91" or "1975" must not turn into a formula or a number. */
@@ -345,7 +353,7 @@ function onApprove(e) {
   if (sh.getName() !== tab_().getName()) return;
   var at = cols_(sh)["Approved"] + 1;
   if (e.range.getColumn() > at || e.range.getLastColumn() < at) return;
-  for (var row = Math.max(2, e.range.getRow()); row <= e.range.getLastRow(); row++) live_(sh, row);
+  for (var row = Math.max(2, e.range.getRow()); row <= e.range.getLastRow(); row++) { live_(sh, row); sorry_(sh, row); }
   CacheService.getScriptCache().remove("list_v2");   // show the change on the website at once
 }
 
@@ -372,6 +380,44 @@ function live_(sh, row) {
   } catch (err) { cell.setNote("The email could not be sent (" + err + "). It is tried again every morning."); }
 }
 
+/* The polite "not right now" email. The "No email" cell keeps the state: empty, "Goes out <day>", then "Sent" or "Not sent".
+   It is planned for the next day, so a "No" set by mistake can be undone. */
+function sorry_(sh, row) {
+  var c = cols_(sh), r = sh.getRange(row, 1, 1, sh.getLastColumn()).getValues()[0];
+  function t(h) { return String(r[c[h]] == null ? "" : r[c[h]]).trim(); }
+  function day(ms) { return Utilities.formatDate(new Date(ms), "Asia/Kolkata", "yyyy-MM-dd"); }
+  var state = t("No email"), now = new Date().getTime(), cell = sh.getRange(row, c["No email"] + 1);
+  if (/^(Sent|Not sent)/.test(state)) return;
+  if (t("Approved").toLowerCase() !== "no" || t("Live email sent")) { if (state) { cell.setValue(""); cell.clearNote(); } return; }
+  if (!t("Band")) return;
+  if (!/@/.test(t("Email"))) { cell.setValue("Not sent: no email address"); return; }
+  var due = (state.match(/\d{4}-\d\d-\d\d/) || [""])[0];
+  if (!due) { cell.setValue("Goes out " + day(now + 864e5) + ", about 9 AM"); return; }
+  if (day(now) < due || MailApp.getRemainingDailyQuota() <= MAIL_RESERVE) return;
+  /* The same act signed up twice: no "no" while the other row is live or waiting, and never two on one day. */
+  var twin = sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).getValues().some(function (o, i) {
+    function u(h) { return String(o[c[h]] == null ? "" : o[c[h]]).trim().toLowerCase(); }
+    return i + 2 !== row && u("Band") === t("Band").toLowerCase() && (u("Email") === t("Email").toLowerCase() || (u("Phone") && u("Phone") === t("Phone").toLowerCase())) &&
+      (u("Approved") === "yes" || u("Approved") === "pending" || u("No email") === "sent " + day(now));
+  });
+  if (twin) { cell.setValue("Not sent: this artist has another sign-up"); return; }
+  var note = t("Note to artist");
+  cell.setValue("Sent " + day(now));           // written first, so it can never go twice
+  SpreadsheetApp.flush();
+  try {
+    mailArtist_(t("Email"), "Your Artists Corner sign-up: " + t("Band"),
+      "Hi" + (t("Contact name") ? " " + t("Contact name") : "") + ",\n\n" +
+      "Thank you for sending us " + t("Band") + ", and for the time you put into it.\n\n" +
+      "We've gone through your sign-up, and we're not able to put it up on the Artists Corner right now.\n\n" +
+      (note ? note + "\n\n" : "") +
+      "This isn't a closed door. If you have a sharper photo, a better live video or an updated press kit, please sign up again any time. We'd be happy to take a fresh look:\n" +
+      SITE + "join/\n\n" +
+      "Any questions, just reply to this email.\n\n" +
+      "Keep playing,\nMoving Arts Program");
+    cell.clearNote();
+  } catch (err) { cell.setValue(state); cell.setNote("The email could not be sent (" + err + "). It is tried again every morning."); }
+}
+
 /* ---------- every morning: test everything, write only if something is broken ---------- */
 function daily() {
   var h = health_();
@@ -379,7 +425,10 @@ function daily() {
   if (!h.ok) mailMap_("Artists Corner: NEEDS FIXING", report_(h), []);
   try {
     var sh = tab_();
-    for (var row = 2; row <= sh.getLastRow(); row++) live_(sh, row);
+    for (var row = 2; row <= sh.getLastRow(); row++) {
+      try { live_(sh, row); } catch (e3) { console.error(e3); }
+      try { sorry_(sh, row); } catch (e4) { console.error(e4); }
+    }
   } catch (e) {}
   try { remind_(); } catch (e1) {}
   try {
