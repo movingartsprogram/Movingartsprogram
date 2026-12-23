@@ -21,7 +21,7 @@ Upcoming MAP gigs (from the site's gig list, oldest first):
 
 ## Past gigs
 
-A selection; MAP has put on many more nights than are listed here. Newest first:
+MAP has put on more than 200 gigs in Goa. These are a selection, newest first:
 
 <!-- PAST:START (written by tools/prerender-gigs.js, do not edit by hand) -->
 - [Solos & Sundowners](https://movingartsprogram.com/past-gigs/#solos-and-sundowners): Tue 15 Dec 2026, 5:30 PM. People's Beach Shack, Benaulim, Goa. Elvis Lobo, Peter.
