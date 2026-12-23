@@ -312,6 +312,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--phos);outline-of
 .count{display:block;text-align:right;color:var(--phos-dim);font-size:15px;margin-top:3px;}
 .count.full{color:var(--vu);}
 .ferr{display:block;color:#ff9ddb;font-size:17px;line-height:1.25;margin-top:5px;}
+.check{flex-wrap:wrap;}
+.check > span:not(.ferr){flex:1;min-width:0;}
+.check .ferr{flex-basis:100%;margin-top:0;}
 .ferr::before{content:"\26A0\FE0E  ";}
 .fok{display:block;color:var(--phos);font-size:16px;line-height:1.25;margin-top:5px;overflow-wrap:anywhere;}
 .bad input:not([type=checkbox]):not([type=radio]),.bad select,.bad textarea{border-color:var(--mag);}
