@@ -1,6 +1,7 @@
-/* Writes a plain-HTML copy of the upcoming gigs into /gigs/index.html, so search engines
+/* Writes a plain-HTML copy of the upcoming gigs into /gigs/index.html (and of the finished
+   ones into /past-gigs/index.html), so search engines
    and AI crawlers that don't run JavaScript still see every gig and its event data.
-   Run from the repo root after every change to /gigs.js:   node tools/prerender-gigs.js
+   Run from the repo root after every change to /gigs.js or /past-gigs.js:   node tools/prerender-gigs.js
    It serves the repo locally, opens /gigs/ in Chromium, copies what the page's own script
    builds (list + event data) and puts it between the GIGS / GIGS-LD markers. */
 const http = require("http"), fs = require("fs"), path = require("path");
@@ -38,6 +39,18 @@ const server = http.createServer((req, res) => {
     put("<!-- GIGS-LD:START -->", "<!-- GIGS-LD:END -->",
         out.ld ? '\n<script type="application/ld+json" id="gigsLd">' + out.ld + "</script>\n" : "");
     fs.writeFileSync(FILE, s);
+    /* the same for the poster wall of finished gigs */
+    await page.goto(`http://127.0.0.1:${port}/past-gigs/`, {waitUntil: "load"});
+    const past = await page.evaluate(() => {
+      document.querySelectorAll("#past .tile").forEach(t => { t.className = "tile"; });
+      return {html: document.getElementById("past").innerHTML.trim(), n: document.querySelectorAll("#past .tile").length};
+    });
+    if (!past.n) throw new Error("the Past Gigs page came out empty");
+    const PF = path.join(ROOT, "past-gigs/index.html"); let ps = fs.readFileSync(PF, "utf8");
+    const pi = ps.indexOf("<!-- PAST:START -->"), pj = ps.indexOf("<!-- PAST:END -->");
+    if (pi < 0 || pj < pi) throw new Error("marker missing: PAST");
+    fs.writeFileSync(PF, ps.slice(0, pi + 19) + "\n" + past.html + "\n" + ps.slice(pj));
+    console.log("past-gigs/index.html: wrote " + past.n + " past gig(s) as plain HTML.");
     console.log("gigs/index.html: wrote " + out.n + " upcoming gig(s) as plain HTML + event data.");
   } finally { await browser.close(); server.close(); }
 });
