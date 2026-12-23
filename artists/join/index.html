@@ -533,9 +533,10 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
   function ytId(u){ var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; }
   /* Same rules as phone_() in the script. Indian mobiles may leave out +91; every other number needs its country code. */
   function phoneNo(raw){
-    var s = raw.trim(), intl = /^(\+|00)/.test(s), n = s.replace(/\D/g, "").replace(/^00/, "");
+    var s = raw.trim().replace(/\(0\)/g, ""), intl = /^(\+|00)/.test(s), n = s.replace(/\D/g, "").replace(/^00/, "");
     if(!intl && /^0?[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
     if(/^910[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
+    if(/^440\d{10}$/.test(n)) n = "44" + n.slice(3);
     if(/^0/.test(n) || n.length < 8 || n.length > 15 || (!intl && n.length < 11) || (/^91/.test(n) && n.length !== 12)) return "";
     return n;
   }
@@ -546,6 +547,7 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     var bad = [], d = {};
     function no(n, m){ if(!bad.some(function(b){ return b[0] === n; })) bad.push([n, m]); }
     ["band","pitch","city","languages","contact","email","about"].forEach(function(n){ d[n] = v(n); });
+    d.email = d.email.replace(/^mailto:/i, "").replace(/[.,;:]+$/, "");
     if(!d.band) no("band", "Please add your band or artist name.");
     if(!d.pitch) no("pitch", "Please add one line about your act.");
     if(!f.elements.place.value) no("place", "Please choose where you're based.");
@@ -558,10 +560,10 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
     if(!d.contact) no("contact", "Please add a contact name.");
     var ph = phoneNo(v("phone")); d.phone = "+" + ph;
     if(!v("phone")) no("phone", "Please add your WhatsApp or phone number.");
-    else if(!ph) no("phone", "This number isn't complete. Start with + and your country code, e.g. +91 98xxx xxxxx or +44 7xxx xxxxxx.");
+    else if(!ph) no("phone", "This number doesn't look right. Give one full number, starting with + and your country code, e.g. +91 98xxx xxxxx or +44 7xxx xxxxxx.");
     var dom = d.email.split("@")[1] || "";
     if(!d.email) no("email", "Please add your email. MAP sends your confirmation there.");
-    else if(!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) no("email", "This email isn't complete. It should look like name@gmail.com.");
+    else if(!/^[^\s@,;:<>"()]{1,64}@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(d.email)) no("email", "This email doesn't look right. Give one address. It should look like name@gmail.com.");
     else if(TYPOS[dom.toLowerCase()]) no("email", "Is there a typing slip? Did you mean " + d.email.split("@")[0] + "@" + TYPOS[dom.toLowerCase()] + "?");
     d.videos = [];
     for(var i = 1; i <= 3; i++){
@@ -640,8 +642,10 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0jw8Fz05LcIwFeCZ8Zkq
 
   function finish(d, r){
     forget(); f.hidden = true; topEl.hidden = true;
-    $("doneT").textContent = r.again ? "✓ We already have this sign-up. Nothing more to do." : "✓ Got it, " + d.band + "! Your sign-up is saved.";
-    $("doneMail").textContent = r.mailed === false
+    $("doneT").textContent = r.again ? "✓ We already have your sign-up. No need to send it again." : "✓ Got it, " + d.band + "! Your sign-up is saved.";
+    $("doneMail").textContent = r.again && r.mailed !== false
+      ? "The first one you sent reached us, and the confirmation went to " + d.email + " (look in spam too). Changed something since then, like the photo? Email it to " + MAIL + "."
+      : r.mailed === false
       ? "We couldn't send you a confirmation email, but there's no need to sign up again: MAP has your details and will write to " + d.email + "."
       : "We've emailed a confirmation to " + d.email + ". Not there in 10 minutes? Look in spam. If that address is wrong, tell us at " + MAIL + ".";
     if(r.epkPrivate){ $("doneFix").textContent = "One thing to fix: your press kit link looks private, so venues can't open it. In Google Drive tap Share, then General access, and choose \"Anyone with the link\"."; $("doneFix").hidden = false; }

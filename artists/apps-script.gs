@@ -44,6 +44,7 @@
    - Every morning "daily" tests the Sheet, Drive and email. It writes to
      MAP only if something is broken. It also retries "you're live" emails
      that failed.
+   - Sign-ups still "Pending" after 3 days: MAP gets a reminder.
    - Columns may be moved or added: the script finds them by their title in
      row 1. Don't rename or delete the titles.
 
@@ -63,6 +64,8 @@ var MAP_EMAIL = "movingartsp@gmail.com";
 var MAX_EPK_BYTES = 10 * 1024 * 1024;     // 10 MB
 var MAX_PHOTO_BYTES = 2 * 1024 * 1024;    // the page shrinks photos before sending
 var MAX_PER_DAY = 40;                     // spam brake
+var MAIL_RESERVE = 15;                    // Google allows about 100 emails a day for the whole account: leave some for ticket bookings
+var REMIND_DAYS = 3;                      // remind MAP of sign-ups still "Pending" after this many days
 var GENRES = ["Rock", "Classic Rock", "Metal", "Blues", "Jazz", "Funk / Soul", "Folk", "Indie",
   "Pop", "Bollywood", "Electronic / DJ", "World / Fusion", "Classical", "Acoustic / Singer-songwriter",
   "Hip-hop", "Other"];
@@ -135,17 +138,22 @@ function doGet(e) {
 function approved_() {
   var sh = tab_(), col = cols_(sh);
   var rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).getValues() : [];
-  var out = [];
+  var out = [], used = {};
   rows.forEach(function (r) {
     function t(h) { return String(r[col[h]] == null ? "" : r[col[h]]).trim(); }
     function day(h) { return r[col[h]] instanceof Date ? Utilities.formatDate(r[col[h]], "Asia/Kolkata", "yyyy-MM-dd") : ""; }
-    if (t("Approved").toLowerCase() !== "yes" || !t("Band") || !t("Slug")) return;
+    if (t("Approved").toLowerCase() !== "yes" || !t("Band")) return;
+    /* Rows typed by hand work too: no slug, full links instead of IDs, a 10-digit phone. */
+    var slug = t("Slug") || slug_(t("Band")), base = slug, n = 2;
+    while (used[slug]) slug = base + "-" + (n++);
+    used[slug] = 1;
+    var photo = fileId_(t("Photo")), epk = fileId_(t("EPK file"));
     out.push({
-      slug: t("Slug"), band: t("Band"), city: t("Based in"), genre: t("Genre"), about: t("About"),
-      contact: t("Contact name"), phone: t("Phone").replace(/\D/g, ""), instagram: t("Instagram"),
-      videos: [t("YouTube 1"), t("YouTube 2"), t("YouTube 3")].filter(function (v) { return /^[A-Za-z0-9_-]{11}$/.test(v); }),
-      photo: t("Photo") ? "https://drive.google.com/thumbnail?id=" + t("Photo") + "&sz=w800" : "",
-      epk: t("EPK file") ? "https://drive.google.com/uc?export=download&id=" + t("EPK file") : t("EPK link"),
+      slug: slug, band: t("Band"), city: t("Based in"), genre: t("Genre"), about: t("About"),
+      contact: t("Contact name"), phone: (t("ID") ? "" : phone_(t("Phone"))) || t("Phone").replace(/\D/g, ""), instagram: insta_(t("Instagram")),
+      videos: [t("YouTube 1"), t("YouTube 2"), t("YouTube 3")].map(ytId_).filter(Boolean),
+      photo: photo ? "https://drive.google.com/thumbnail?id=" + photo + "&sz=w800" : "",
+      epk: epk ? "https://drive.google.com/uc?export=download&id=" + epk : t("EPK link"),
       played: t("Played at MAP").toLowerCase() === "yes",
       added: day("Submitted"), checked: day("Last checked"), pitch: t("One-line pitch"),
       act: pick_(t("Act type"), ACTS), rep: pick_(t("Originals / covers"), REPS),
@@ -189,17 +197,16 @@ function signUp_(d) {
   var phone = phone_(d.phone);
   if (!phone) return no_("phone", "Please give a full phone number with country code (e.g. +91).");
   var email = String(d.email || "").trim();
-  if (!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200)
+  if (!/^[^\s@,;:<>"()]{1,64}@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(email) || email.length > 200)
     return no_("email", "Please give your email: MAP sends your confirmation there.");
   if (!d.consent) return no_("consent", "Please tick the consent box.");
-  var insta = String(d.instagram || "").trim().replace(/^.*instagr(?:am\.com|\.am)\//i, "").replace(/[\/?#].*$/, "").replace(/^@/, "");
-  insta = /^[A-Za-z0-9._]{1,30}$/.test(insta) ? insta : "";
+  var insta = insta_(d.instagram);
   var vids = (Array.isArray(d.videos) ? d.videos : []).slice(0, 3).map(ytId_).filter(Boolean);
   var epkLink = /^https:\/\/[^\s"'<>]{4,300}$/.test(String(d.epkLink || "")) ? String(d.epkLink) : "";
   if (!d.epk && !epkLink) return no_("epk", "Please upload your EPK as a PDF, or paste a link to it.");
   if (!d.photo) return no_("photo", "Please add a photo: a live shot works best.");
 
-  var slugBase = band.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "artist";
+  var slugBase = slug_(band);
   var id = /^[0-9a-f]{8}$/.test(String(d.sid || "")) ? String(d.sid) : Utilities.getUuid().slice(0, 8);
   var pb = bytes_(d.photo), eb = d.epk ? bytes_(d.epk) : null;
   if (!pb || !(pb[0] === -1 && pb[1] === -40)) return no_("photo", "Photo must be a JPEG. Please choose the photo again."); // FF D8
@@ -213,7 +220,8 @@ function signUp_(d) {
 
   /* 2. Sent twice? The page puts one ID on each sign-up, so a resend never makes a second row. */
   var cache = CacheService.getScriptCache(), props = PropertiesService.getScriptProperties();
-  if (cache.get("s_" + id)) return { ok: true, again: true, mailed: true, ref: id };
+  var before = cache.get("s_" + id);
+  if (before) return { ok: true, again: true, mailed: before === "told", ref: id };
   if (cache.get("p_" + phone + slugBase))
     return { ok: false, code: "dup", error: "We already have this sign-up from a few minutes ago, so there's no need to send it again. To change something, email " + MAP_EMAIL + "." };
   var countKey = "count_" + Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd");
@@ -230,7 +238,7 @@ function signUp_(d) {
       catch (e1) { wrong.push("The " + what + " is in Drive but not public. In the uploads folder, share \"" + blob.getName() + "\" with \"Anyone with the link\"."); }
       return f.getId();
     } catch (e2) {
-      wrong.push("The " + what + " could not be saved in Drive (" + e2 + "). It is attached to this email.");
+      wrong.push("The " + what + " could not be saved in Drive (" + e2 + "). It is attached to this email: put it in Drive, share it with \"Anyone with the link\", and paste its link in the Sheet.");
       return "";
     }
   }
@@ -241,13 +249,15 @@ function signUp_(d) {
   var act = pick_(d.act, ACTS), rep = pick_(d.rep, REPS), pitch = clean_(d.pitch, 60), langs = clean_(d.languages, 60);
   var evs = (Array.isArray(d.events) ? d.events : []).map(function (x) { return pick_(x, EVENTS); }).filter(Boolean);
   evs = evs.filter(function (x, i) { return evs.indexOf(x) === i; });
-  var spam = !!d.website, inSheet = false, repeat = "", lock = LockService.getScriptLock();
+  /* A web address where a name should be: usually a robot using our email to reach strangers. */
+  var spam = !!d.website || /https?:|www\.|\.(com|net|ru|xyz|top|info)\b\S*\//i.test(band + " " + contact + " " + city);
+  var inSheet = false, repeat = "", lock = LockService.getScriptLock();
   try {
     lock.waitLock(30000);
     var sh = tab_(), c = cols_(sh), last = sh.getLastRow();
     var old = last > 1 ? sh.getRange(2, 1, last - 1, sh.getLastColumn()).getValues() : [];
     function has(h, v) { return old.some(function (r) { return String(r[c[h]]) === v; }); }
-    if (has("ID", id)) { lock.releaseLock(); trash_(files); return { ok: true, again: true, mailed: true, ref: id }; }
+    if (has("ID", id)) { lock.releaseLock(); trash_(files); return { ok: true, again: true, ref: id }; }
     if (has("Phone", phone)) repeat = "This phone number is already in the Sheet: it may be a second sign-up from the same artist.";
     var slug = slugBase, n = 2;
     while (has("Slug", slug)) slug = slugBase + "-" + (n++);
@@ -265,7 +275,7 @@ function signUp_(d) {
     SpreadsheetApp.flush();
     inSheet = true;
   } catch (e3) {
-    wrong.push("It could NOT be written in the Sheet (" + e3 + "). Add it by hand from this email, or show this email to Claude.");
+    wrong.push("It could NOT be written in the Sheet (" + e3 + "). Add it by hand from this email (leave Slug empty; Photo and EPK file take a Drive link), or show this email to Claude.");
   }
   try { lock.releaseLock(); } catch (e4) {}
 
@@ -287,7 +297,7 @@ function signUp_(d) {
   function tellArtist() {
     if (spam) return false;
     try {
-      if (MailApp.getRemainingDailyQuota() < 2) return false;      // the last email of the day is MAP's
+      if (MailApp.getRemainingDailyQuota() <= MAIL_RESERVE) return false;
       mailArtist_(email, "We got your Artists Corner sign-up: " + band,
         "Hi " + contact + ",\n\n" +
         "Thanks for signing up " + band + " on the MAP Artists Corner.\n\n" +
@@ -312,7 +322,7 @@ function signUp_(d) {
     return { ok: false, code: "server", error: "Something went wrong. Please try again, or email " + MAP_EMAIL + "." };
   }
   try {
-    cache.put("s_" + id, "1", 21600);
+    cache.put("s_" + id, artistTold ? "told" : "kept", 21600);
     cache.put("p_" + phone + slugBase, "1", 600);
     props.setProperty(countKey, String(sentToday + 1));
   } catch (e6) {}
@@ -350,7 +360,7 @@ function live_(sh, row) {
     mailArtist_(email, band + " is LIVE on the MAP Artists Corner",
       "Hi " + contact + ",\n\n" +
       "Good news: " + band + " is now live on the MAP Artists Corner.\n\n" +
-      "Your listing: " + SITE + "#" + String(r[c["Slug"]]) + "\n\n" +
+      "Your listing: " + SITE + "#" + (String(r[c["Slug"]]).trim() || slug_(band)) + "\n\n" +
       "Venues, shacks and party hosts can now watch your videos, download your press kit " +
       "and reach you directly on WhatsApp or by phone. MAP takes no cut: your gig, your fee.\n\n" +
       "Get more bookings: share your listing link on your Instagram and in your WhatsApp groups.\n\n" +
@@ -370,10 +380,24 @@ function daily() {
     var sh = tab_();
     for (var row = 2; row <= sh.getLastRow(); row++) live_(sh, row);
   } catch (e) {}
+  try { remind_(); } catch (e1) {}
   try {
     var props = PropertiesService.getScriptProperties(), today = "count_" + Utilities.formatDate(new Date(), "Asia/Kolkata", "yyyy-MM-dd");
     props.getKeys().forEach(function (k) { if (/^count_/.test(k) && k !== today) props.deleteProperty(k); });
   } catch (e2) {}
+}
+
+/* Artists are promised an answer "within a few days": remind MAP of waiting sign-ups, at most every REMIND_DAYS days. */
+function remind_() {
+  var props = PropertiesService.getScriptProperties(), now = new Date().getTime(), gap = REMIND_DAYS * 864e5;
+  if (now - Number(props.getProperty("reminded") || 0) < gap - 36e5) return;
+  var sh = tab_(), c = cols_(sh), last = sh.getLastRow();
+  var wait = (last > 1 ? sh.getRange(2, 1, last - 1, sh.getLastColumn()).getValues() : []).filter(function (r) {
+    return String(r[c["Approved"]]).trim().toLowerCase() === "pending" && r[c["Band"]] && r[c["Submitted"]] instanceof Date && now - r[c["Submitted"]].getTime() > gap;
+  }).map(function (r) { return "- " + r[c["Band"]] + ", since " + Utilities.formatDate(r[c["Submitted"]], "Asia/Kolkata", "d MMM"); });
+  if (!wait.length) return;
+  if (mailMap_("Artists Corner: " + wait.length + (wait.length === 1 ? " artist is" : " artists are") + " waiting for your check",
+    wait.join("\n") + "\n\nSet Approved to Yes or No:\n" + url_(), [])) props.setProperty("reminded", String(now));
 }
 
 function health_() {
@@ -401,7 +425,11 @@ function mailMap_(subject, body, attachments, replyTo) {
   var m = { to: MAP_EMAIL, subject: subject, body: body };
   if (attachments && attachments.length) m.attachments = attachments;
   if (/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(String(replyTo || ""))) m.replyTo = String(replyTo);
-  try { MailApp.sendEmail(m); return true; } catch (e) { console.error(e); return false; }
+  try { MailApp.sendEmail(m); return true; } catch (e) { console.error(e); }
+  if (!m.attachments && !m.replyTo) return false;
+  /* Maybe an attachment or the reply address was refused: the details still go. */
+  try { MailApp.sendEmail({ to: MAP_EMAIL, subject: subject, body: body + (m.attachments ? "\n\nThe attached files could not be sent. Ask the artist to email them." : "") }); return true; }
+  catch (e2) { console.error(e2); return false; }
 }
 
 /* ---------- helpers ---------- */
@@ -452,11 +480,19 @@ function isPrivate_(u) {
     return code === 401 || code === 403 || /accounts\.google\.com/.test(String(h.Location || h.location || ""));
   } catch (e) { return false; }
 }
+function slug_(band) { return String(band).toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 50).replace(/^-|-$/g, "") || "artist"; }
+/* A Drive file ID, from the ID itself or a pasted Drive link. */
+function fileId_(v) { var m = v.match(/(?:\/d\/|[?&]id=)([\w-]{20,})/) || v.match(/^([\w-]{20,})$/); return m ? m[1] : ""; }
+function insta_(v) {
+  var h = String(v || "").trim().replace(/^.*instagr(?:am\.com|\.am)\//i, "").replace(/[\/?#].*$/, "").replace(/^@\s*/, "");
+  return /^[A-Za-z0-9._]{1,30}$/.test(h) ? h : "";
+}
 /* Full number, digits only, or "" if it isn't one. Same rules as the page. */
 function phone_(raw) {
-  var s = String(raw || "").trim(), intl = /^(\+|00)/.test(s), n = s.replace(/\D/g, "").replace(/^00/, "");
+  var s = String(raw || "").trim().replace(/\(0\)/g, ""), intl = /^(\+|00)/.test(s), n = s.replace(/\D/g, "").replace(/^00/, "");
   if (!intl && /^0?[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
   if (/^910[6-9]\d{9}$/.test(n)) n = "91" + n.slice(-10);
+  if (/^440\d{10}$/.test(n)) n = "44" + n.slice(3);
   if (/^0/.test(n) || n.length < 8 || n.length > 15 || (!intl && n.length < 11) || (/^91/.test(n) && n.length !== 12)) return "";
   return n;
 }
@@ -469,7 +505,7 @@ function plain_(d) {
     .filter(function (x) { return String(x[1] || "").trim(); }).map(function (x) { return x[0] + ": " + clean_(x[1], 500); }).join("\n");
 }
 function clean_(s, max) {
-  return String(s || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max);
+  return String(s == null ? "" : s).replace(/[<>]/g, "").replace(/\s+/g, " ").trim().slice(0, max).replace(/[\uD800-\uDBFF]$/, "");
 }
 function ytId_(u) {
   var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);

@@ -109,7 +109,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
      "name": "I'm an artist. How do I get listed?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Fill the short form with your band name, where you're based, a contact number, your email, your videos and your EPK. It's free. MAP checks every listing, usually within a few days, and emails you when it's live."
+      "text": "Fill the short form with your band name, where you're based, a contact number, your email, a live photo, your videos and your EPK. It's free. MAP checks every listing, usually within a few days, and emails you when it's live."
      }
     },
     {
@@ -699,7 +699,7 @@ details p{margin:0 0 10px;}
       </details>
       <details>
         <summary>I'm an artist. How do I get listed?</summary>
-        <p>Fill the <a href="/artists/join/" onclick="mapTrack('artists_join_click',{from:'faq'})">short form</a> with your band name, where you're based, a contact number, your email, your videos and your EPK. It's free. MAP checks every listing, usually within a few days, and emails you when it's live.</p>
+        <p>Fill the <a href="/artists/join/" onclick="mapTrack('artists_join_click',{from:'faq'})">short form</a> with your band name, where you're based, a contact number, your email, a live photo, your videos and your EPK. It's free. MAP checks every listing, usually within a few days, and emails you when it's live.</p>
       </details>
       <details>
         <summary>What does "Played at MAP" mean?</summary>
@@ -1210,8 +1210,8 @@ var MAP_WA = "919849690077";
   if(!SCRIPT_URL){ start([]); return; }
   var CK = "map_artists_v1";
   try { var c = JSON.parse(localStorage.getItem(CK) || "null"); if(c && c.list) start(c.list); } catch(e){}
-  fetch(SCRIPT_URL + "?action=list").then(function(r){ return r.json(); }).then(function(d){
-    if(!d || !d.ok) throw 0;
+  function load(){ return fetch(SCRIPT_URL + "?action=list").then(function(r){ return r.json(); }).then(function(d){ if(!d || !d.ok) throw 0; return d; }); }
+  load().catch(function(){ return new Promise(function(ok){ setTimeout(ok, 2000); }).then(load); }).then(function(d){   // one more try before giving up
     try { localStorage.setItem(CK, JSON.stringify({t:Date.now(), list:d.artists})); } catch(e){}
     if(JSON.stringify(d.artists) === JSON.stringify(all) && startedOnce){ lost(); return; }   // nothing new: leave the billboard running
     start(d.artists); lost();
