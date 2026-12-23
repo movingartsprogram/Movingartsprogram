@@ -1,0 +1,71 @@
+# Tests the live site like a visitor would: every page, the artist sign-up form, ticket bookings,
+# the Deadhead Wall and the gate scanner's table list (tools/site-check.js).
+# Also opens every page in Android-type and iPhone-type browsers, taps the forms, and fills in and
+# sends the artist sign-up form (caught on its way out, so nothing reaches the Sheet).
+# Runs every night at about 9:20 PM India time, and a few minutes after every change to main.
+# All well: no email at all (owner, 23 Dec 2026). Something broken: it opens an issue that names the
+# owner, so GitHub emails him, and adds a line each night while it lasts. Close the issue once fixed.
+name: Site check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '50 15 * * *'     # 9:20 PM India time
+  workflow_dispatch:
+    inputs:
+      test_alarm:
+        description: 'Send a test alarm email (yes / no)'
+        default: 'no'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Give the site time to publish
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: sleep 240
+      - name: Get the test browsers
+        run: |
+          for i in 1 2 3; do
+            npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium webkit && break
+            sleep 20
+          done
+      - name: Check the live site
+        id: check
+        run: |
+          code=0; node tools/site-check.js || code=1
+          cat site-check.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ inputs.test_alarm }}" = "yes" ]; then code=1; fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Raise the alarm
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Site check: something on the website is broken'
+          TEST: ${{ inputs.test_alarm }}
+        run: |
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --author 'app/github-actions' --json number,title --jq "map(select(.title==\"$TITLE\"))[0].number // empty")
+          if [ "${{ steps.check.outputs.code }}" = "1" ]; then
+            { echo "@${GITHUB_REPOSITORY_OWNER}"; echo
+              if [ "$TEST" = "yes" ]; then echo "THIS IS ONLY A TEST of the alarm. Nothing needs fixing unless a line below says ❌."; echo; fi
+              cat site-check.md; echo; echo "Show this to Claude to get it fixed."; } > alarm.md
+            if [ -n "$open" ]; then gh issue comment "$open" -R "$GITHUB_REPOSITORY" --body-file alarm.md
+            else gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body-file alarm.md; fi
+          fi
+      - name: Mark the run
+        if: steps.check.outputs.code == '1' && github.ref != 'refs/heads/main'   # on main the issue is the one email
+        run: exit 1

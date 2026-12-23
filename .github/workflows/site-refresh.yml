@@ -1,6 +1,7 @@
 # Keeps what search engines and AI assistants read up to date, by itself:
 #   - /gigs/ plain-HTML gig list and its event data (tools/prerender-gigs.js)
 #   - the "Upcoming gigs" list in llms.txt          (tools/site-refresh.js)
+#   - the plain-text artist list in llms.txt and on /artists/ (tools/site-refresh.js)
 #   - every <lastmod> date in sitemap.xml            (tools/site-refresh.js)
 #
 # Runs after every change pushed to main, and once a day just after midnight India
@@ -57,7 +58,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add sitemap.xml llms.txt gigs/index.html elvis-lobo/index.html
+          git add sitemap.xml llms.txt gigs/index.html elvis-lobo/index.html artists/index.html
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
