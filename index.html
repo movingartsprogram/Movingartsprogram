@@ -171,7 +171,19 @@ body::after{
 .bb-dots{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex;justify-content:center;gap:4px;}
 .bb-dots span{width:5px;height:5px;border-radius:50%;background:rgba(124,252,0,.2);}
 .bb-dots span.on{background:var(--phos);box-shadow:0 0 4px var(--phos);}
+/* the last slide, always there: the Past Gigs poster wall, drifting slowly behind the words */
+.bb-wall{border-radius:8px;overflow:hidden;text-decoration:none;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;
+  text-align:center;padding:0 6px 7px;box-sizing:border-box;border:1px solid var(--phos-line);background:#040c04 0 0/auto 118% no-repeat;}
+.bb-wall.on{animation:bb-drift 9s ease-in-out infinite alternate;}
+@keyframes bb-drift{from{background-position:0 0;}to{background-position:100% 0;}}
+.bb-wall::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,4,0) 22%,rgba(4,12,4,.86) 60%,rgba(4,12,4,.96) 100%);}
+.bb-wall > *{position:relative;}
+.bb-wall .bb-kicker{font-size:14px;color:#fff;}
+.bb-wall .bb-book{align-self:center;padding:4px 12px;margin:2px 0 0;}
+.bb-wall:focus-visible{outline:2px solid var(--vu);outline-offset:-2px;}
+@media (prefers-reduced-motion:reduce){.bb-wall.on{animation:none;}}
 @media (max-width:359px){
+  .bb-wall .bb-book{padding:2px 8px;}
   .bb-slide{gap:5px;align-items:center;}
   .bb-pic{height:84%;}
   .bb-name{font-size:7px;}
@@ -974,7 +986,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
             <!-- ═══ GIG BILLBOARD: fills the empty LCD space and rotates through upcoming
                  gigs. The gigs come from /gigs.js (the one gig list for the site): edit
                  gigs there, not here. Past gigs drop off by themselves. ═══ -->
-            <div class="bb-wrap" id="gigBoard" aria-label="Upcoming gigs" role="region">
+            <div class="bb-wrap" id="gigBoard" aria-label="Upcoming and past gigs" role="region">
               <div class="bb-inner"></div>
               <div class="bb-dots" aria-hidden="true"></div>
             </div>
@@ -2086,11 +2098,10 @@ showPage('home');
 </script>
 <script src="/gigs.js"></script>
 <script>
-/* Gig billboard in the LCD: built from /gigs.js, rotates slides, hides when no gigs are left. */
+/* Gig billboard in the LCD: built from /gigs.js, rotates slides. The Past Gigs poster wall is always the last slide. */
 (function(){
   var board = document.getElementById("gigBoard"); if(!board) return;
   var gigs = window.MAP_GIGS_UPCOMING ? window.MAP_GIGS_UPCOMING() : [];
-  if(!gigs.length){ board.hidden = true; return; }
   var inner = board.querySelector(".bb-inner"), dots = board.querySelector(".bb-dots");
   function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
   var slides = gigs.map(function(g){
@@ -2125,6 +2136,15 @@ showPage('home');
     dots.appendChild(document.createElement("span"));
     return sl;
   });
+  var wall = el("a", "bb-slide bb-wall"); wall.href = "/past-gigs/";
+  wall.setAttribute("aria-label", "The poster wall: see our past gigs");
+  wall.appendChild(el("span", "bb-kicker", "★ 200+ GIGS ★"));
+  wall.appendChild(el("span", "bb-name", "THE POSTER WALL"));
+  wall.appendChild(el("span", "bb-book", "SEE PAST GIGS"));
+  wall.addEventListener("click", function(){ mapTrack("billboard_past_gigs_click", {}); });
+  inner.appendChild(wall); dots.appendChild(document.createElement("span")); slides.push(wall);
+  function wallPic(){ wall.style.backgroundImage = "url(/past-gigs/billboard-wall.jpg)"; }
+  if(slides.length === 1) wallPic(); else addEventListener("load", function(){ setTimeout(wallPic, 1500); });   /* after the page itself */
   var i = 0, paused = false;
   function show(n){
     slides.forEach(function(sl, k){ sl.classList.toggle("on", k === n); sl.setAttribute("aria-hidden", k === n ? "false" : "true"); });
