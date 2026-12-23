@@ -7,6 +7,7 @@
    MAP_PAST        gigs from before /gigs.js existed, newest first.
                    Same fields as /gigs.js, without prices, plus:
                      watch      optional link to a video of the night
+                     places     only for a gig at two venues: [{name, area}, …], for search engines
                      more       optional link to a page on this site; moreLabel its button text
                    Pictures: /past-gigs/img/<id>.jpg (240×300, about 20 KB) for the wall
                    and /past-gigs/img/<id>-l.jpg (larger, under 90 KB) for the details.
@@ -29,6 +30,7 @@ window.MAP_PAST = [
    watch: "https://youtu.be/Yh-ktECKObs"},
   {id: "bombay-rock-xchange", name: "Bombay Rock Xchange", date: "2026-11-21", endDay: "2026-11-22", time: "",
    venue: "Saltamontes, Anjuna (Sat) and Domingos Gazebo, Varca (Sun)", area: "",
+   places: [{name: "Saltamontes", area: "Anjuna"}, {name: "Domingos Gazebo", area: "Varca"}],
    lineup: [{name: "Luke Kenny", role: "vocals"}, {name: "Ravi Iyer", role: "guitar"}, {name: "Saket Rao", role: "drums"}, {name: "Tejal Varadkar", role: "bass"},
             {name: "Kamikaze", role: "opening act"}, {name: "Cream π", role: "opening act"}],
    blurb: "Bombay came to Goa for two nights of rock, one up north and one down south.",
@@ -181,7 +183,7 @@ window.MAP_GIGS_PAST = function(){
     var a = dt(g.date), b = last ? dt(last) : null, dir = "/past-gigs/img/" + g.id;
     var pic = (own && !g.noPic) || x.pic ? dir + ".jpg" : (!own && g.images && g.images[0]) || "";
     out.push({
-      id: g.id, name: x.name || g.name, date: g.date, year: g.date.slice(0, 4),
+      id: g.id, name: x.name || g.name, date: g.date, time: g.time || "", last: last, places: g.places || [{name: g.venue, area: g.area}], year: g.date.slice(0, 4),
       short: a.getUTCDate() + (b ? "–" + b.getUTCDate() + (b.getUTCMonth() !== a.getUTCMonth() ? " " + M[b.getUTCMonth()] : "") : "") + " " + M[a.getUTCMonth()],
       when: D[a.getUTCDay()] + " " + a.getUTCDate() + " " + M[a.getUTCMonth()] + (b ? " – " + D[b.getUTCDay()] + " " + b.getUTCDate() + " " + M[b.getUTCMonth()] : "") + " " + g.date.slice(0, 4) +
         (g.time ? ", " + g.time.replace(/^(\d+):(\d\d)$/, function(m, h, mm){ h = +h; return (h % 12 || 12) + (mm === "00" ? "" : ":" + mm) + (h < 12 ? " AM" : " PM"); }) : ""),
