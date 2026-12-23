@@ -19,6 +19,43 @@ Upcoming MAP gigs (from the site's gig list, oldest first):
 - [Book tickets](https://movingartsprogram.com/gig-bookings/): the official MAP ticket page. Payment by card, UPI, net banking or wallet; tickets are QR codes, one per person.
 - [5th Rock Revival](https://movingartsprogram.com/rock-revival/): Sat 16 January 2027, Domingos Gazebo, Varca. Gig info and FAQ (tickets, parking, food, ages, refunds).
 
+## Past gigs
+
+A selection; MAP has put on many more nights than are listed here. Newest first:
+
+<!-- PAST:START (written by tools/prerender-gigs.js, do not edit by hand) -->
+- [Solos & Sundowners](https://movingartsprogram.com/past-gigs/#solos-and-sundowners): Tue 15 Dec 2026, 5:30 PM. People's Beach Shack, Benaulim, Goa. Elvis Lobo, Peter.
+- [Space Odyssey](https://movingartsprogram.com/past-gigs/#space-odyssey): Thu 3 Dec 2026, 8 PM. Saltamontes, Anjuna, Goa. Elvis Lobo, DJ Voyager, DJ Lorenz.
+- [The Feni Trail: 2nd edition](https://movingartsprogram.com/past-gigs/#the-feni-trail): Sun 29 Nov – Mon 30 Nov 2026. Dudhsagar Plantation, South Goa, Goa.
+- [Bikers Night 2026: Let There Be Guitar](https://movingartsprogram.com/past-gigs/#bikers-night): Fri 27 Nov 2026, 8 PM. Guru Bar, Anjuna, Goa. Elvis Lobo, Ravi Iyer, Darin, Cliffy.
+- [Bombay Rock Xchange](https://movingartsprogram.com/past-gigs/#bombay-rock-xchange): Sat 21 Nov – Sun 22 Nov 2026. Saltamontes, Anjuna (Sat) and Domingos Gazebo, Varca (Sun), Goa. Luke Kenny, Ravi Iyer, Saket Rao, Tejal Varadkar, Kamikaze, Cream π.
+- [Roll Heads](https://movingartsprogram.com/past-gigs/#roll-heads): Sun 1 Nov 2026. Guru Bar, Anjuna, Goa. Roll Heads.
+- [Six String Séance](https://movingartsprogram.com/past-gigs/#six-string-seance): Thu 29 Oct 2026. Saltamontes, Anjuna, Goa. Elvis Lobo, Bobby.
+- [The Feni Trail: 1st edition](https://movingartsprogram.com/past-gigs/#feni-trail-1): Sat 17 Oct – Sun 18 Oct 2026. Dudhsagar Plantation, South Goa, Goa. Elvis Lobo.
+- [Kuru Circus with Elvis Lobo](https://movingartsprogram.com/past-gigs/#kuru-circus): Fri 5 Jun 2026, 9 PM. Saltamontes, Anjuna, Goa. Ari Jayaprakash, Chintan Kalra, Shayne Ballantyne, Elvis Lobo.
+- [The Classics: Four Masters Jam](https://movingartsprogram.com/past-gigs/#the-classics-four-masters): Fri 29 May 2026, 8:30 PM. Saltamontes, Anjuna, Goa. Elvis Lobo, Alex Yurushkin, Tatyana Dichenko, Karim Ellaboudi, Cliffy.
+- [Unaccompanied: The Soloist Summit](https://movingartsprogram.com/past-gigs/#soloist-summit): Sat 2 May 2026, 6 PM. Saltamontes, Anjuna, Goa. Mirabel, Asifa Hawk, Kalyani, Blinston Fernandes, Valerie De Silva, Elvis Lobo, Sanchal Malhar, Anirban.
+- [The Classics: Elvis Lobo & Tatyana Dichenko](https://movingartsprogram.com/past-gigs/#the-classics-two-masters): Fri 17 Apr 2026, 8:30 PM. Saltamontes, Anjuna, Goa. Elvis Lobo, Tatyana Dichenko.
+- [Elvis Lobo Birthday Bash](https://movingartsprogram.com/past-gigs/#elvis-birthday-2026): Sun 12 Apr 2026. Guru Bar, Anjuna, Goa. Elvis Lobo, Martin, Tintin, Shayne, Ranjit, Kalyani, Joe Ferrao.
+- [Jazz Duet: Karim vs Tatiana](https://movingartsprogram.com/past-gigs/#karim-vs-tatiana): Fri 20 Mar 2026, 8 PM. Saltamontes, Anjuna, Goa. Karim Ellaboudi, Tatyana Dichenko.
+- [Grateful Dead Tribute Festival: 2nd edition](https://movingartsprogram.com/past-gigs/#grateful-dead-2): Sat 14 Feb 2026, 5 PM. Guru Bar, Anjuna, Goa. Dirty Class, Space & Co., Elvis Lobo.
+- [The Muddy Marmalade](https://movingartsprogram.com/past-gigs/#muddy-marmalade-guru-bar): Mon 2 Feb 2026. Guru Bar, Anjuna, Goa. Ajay, Akshay, Peter, Soham.
+- [4th Rock Revival: Let There Be Rock](https://movingartsprogram.com/past-gigs/#rock-revival-4): Fri 30 Jan 2026, 7 PM. Tiki Bab, Benaulim Beach, Goa. The Muddy Marmalade, Bleed The Freak.
+- [Moves & Grooves: Kathak meets Jazz](https://movingartsprogram.com/past-gigs/#moves-and-grooves): Mon 26 Jan 2026, 8 PM. Silva Heritage, Benaulim, Goa. Labonee Mohanta, Karim Ellaboudi, Mayank Bedekar.
+- [Onda Latina](https://movingartsprogram.com/past-gigs/#onda-latina): Sun 30 Nov 2025, 8 PM. Silva Heritage, Benaulim, Goa. Karim, Raul Sengupta, Alfonso Romeo.
+- [Ravi Iyer Fusion Quartet: Raga to Rush](https://movingartsprogram.com/past-gigs/#raga-to-rush): Sun 2 Nov 2025, 5:30 PM. Your Story Beach Shack, Benaulim, Goa. Ravi Iyer, Krishnan Narayanan, Rupak Dhamankar, Madhur Padwal.
+- [This Is Jazz!](https://movingartsprogram.com/past-gigs/#this-is-jazz): Sun 19 Oct 2025, 8 PM. Silva Heritage, Benaulim, Goa. Elvis Lobo, Darin D'gama, Raul Sengupta, Victor Nestov.
+- [Rock Revival: Let There Be Rock 2](https://movingartsprogram.com/past-gigs/#let-there-be-rock-2): Fri 17 Oct 2025, 7 PM. Your Story Beach Shack, Benaulim, Goa. Bleed The Freak, Rough Liips, R.A.M.
+- [This Is Blues](https://movingartsprogram.com/past-gigs/#this-is-blues): Sun 21 Sep 2025, 8 PM. Silva Heritage, Benaulim, Goa. Herman Abreo, Elvis Lobo.
+- [Rock Revival: Let There Be Rock 1](https://movingartsprogram.com/past-gigs/#let-there-be-rock-1): Sun 31 Aug 2025, 7:30 PM. Your Story Beach Shack, Benaulim, Goa. The Muddy Marmalade, Scene 6, Roar Engine.
+- [Synesthesia: Strings with Strokes](https://movingartsprogram.com/past-gigs/#synesthesia): Sun 17 Aug 2025, 8 PM. Silva Heritage, Benaulim, Goa. Elvis Lobo, Alyse Pascoe.
+- [Riff Apocalypse](https://movingartsprogram.com/past-gigs/#riff-apocalypse): Sat 16 Aug 2025, 6 PM. Velonia's Wheels, Benaulim, Goa. Thunders Cave, Pralay, Kodop.
+- [Indo Jazz Junction](https://movingartsprogram.com/past-gigs/#indo-jazz-junction): Wed 2 Jul 2025, 8 PM. Silva Heritage, Benaulim, Goa. Elvis Lobo, Sourabh Goho, Shouvik Mukherjee, Labonee Mohanta.
+- [The Classics: Joanne Fernandes x Elvis Lobo](https://movingartsprogram.com/past-gigs/#the-classics-joanne): Sun 25 May 2025, 8 PM. Silva Heritage, Benaulim, Goa. Joanne Fernandes, Elvis Lobo.
+- [Grateful Dead Tribute Festival: 1st edition](https://movingartsprogram.com/past-gigs/#grateful-dead-1): Sun 20 Apr 2025. Guru Bar, Anjuna, Goa.
+- [Elvis Lobo & Friends: The Lost Drives](https://movingartsprogram.com/past-gigs/#the-lost-drives): Sat 23 Mar 2024. Hungry Shark, Cavelossim, Goa. Elvis Lobo, Xavier Peree, Darin, Cliffy, Alyse.
+<!-- PAST:END -->
+
 ## Series and stories
 
 - [Grateful Dead Tribute Festival](https://movingartsprogram.com/grateful-dead/): history, editions, photos and FAQ. The 2027 dates are not announced yet.

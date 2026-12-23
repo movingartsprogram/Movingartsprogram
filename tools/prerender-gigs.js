@@ -43,13 +43,42 @@ const server = http.createServer((req, res) => {
     await page.goto(`http://127.0.0.1:${port}/past-gigs/`, {waitUntil: "load"});
     const past = await page.evaluate(() => {
       document.querySelectorAll("#past .tile").forEach(t => { t.className = "tile"; });
-      return {html: document.getElementById("past").innerHTML.trim(), n: document.querySelectorAll("#past .tile").length};
+      return {html: document.getElementById("past").innerHTML.trim(), n: document.querySelectorAll("#past .tile").length, gigs: window.MAP_GIGS_PAST()};
     });
     if (!past.n) throw new Error("the Past Gigs page came out empty");
     const PF = path.join(ROOT, "past-gigs/index.html"); let ps = fs.readFileSync(PF, "utf8");
     const pi = ps.indexOf("<!-- PAST:START -->"), pj = ps.indexOf("<!-- PAST:END -->");
     if (pi < 0 || pj < pi) throw new Error("marker missing: PAST");
-    fs.writeFileSync(PF, ps.slice(0, pi + 19) + "\n" + past.html + "\n" + ps.slice(pj));
+    ps = ps.slice(0, pi + 19) + "\n" + past.html + "\n" + ps.slice(pj);
+    /* event data for search engines and AI assistants: one MusicEvent per finished gig */
+    const SITE = "https://movingartsprogram.com", abs = u => u[0] === "/" ? SITE + u.replace(/\?.*$/, "") : u;
+    const events = past.gigs.map(g => {
+      const at = g.places.map(p => ({"@type": "Place", "name": p.name, "address": {"@type": "PostalAddress",
+        "addressLocality": p.area || undefined, "addressRegion": "Goa", "addressCountry": "IN"}}));
+      return {
+        "@type": "MusicEvent", "@id": SITE + "/past-gigs/#" + g.id, "name": g.name, "url": SITE + "/past-gigs/#" + g.id,
+        "startDate": g.date + (g.time ? "T" + g.time + ":00+05:30" : ""), "endDate": g.last || undefined,
+        "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "description": g.blurb || undefined, "image": g.large ? [abs(g.large)] : undefined,
+        "location": at.length > 1 ? at : at[0],
+        "performer": g.lineup.length ? g.lineup.map(m => ({"@type": "PerformingGroup", "name": m.name})) : undefined,
+        "organizer": {"@id": SITE + "/#organization", "@type": "Organization", "name": "Moving Arts Program", "url": SITE + "/"},
+        "subjectOf": g.watch ? {"@type": "CreativeWork", "name": "Video: " + g.name, "url": g.watch} : undefined
+      };
+    });
+    const ld = JSON.stringify({"@context": "https://schema.org", "@type": "ItemList", "@id": SITE + "/past-gigs/#list",
+      "name": "Past live music gigs in Goa by Moving Arts Program", "numberOfItems": events.length,
+      "itemListElement": events.map((e, k) => ({"@type": "ListItem", "position": k + 1, "item": e}))}).replace(/</g, "\\u003c");
+    const la = "<!-- PAST-LD:START (written by tools/prerender-gigs.js) -->", li = ps.indexOf(la), lj = ps.indexOf("<!-- PAST-LD:END -->");
+    if (li < 0 || lj < li) throw new Error("marker missing: PAST-LD");
+    fs.writeFileSync(PF, ps.slice(0, li + la.length) + '\n<script type="application/ld+json">' + ld + "</script>\n" + ps.slice(lj));
+    /* and a plain list in llms.txt, for AI assistants */
+    const LF = path.join(ROOT, "llms.txt"); let ls = fs.readFileSync(LF, "utf8");
+    const ma = "<!-- PAST:START (written by tools/prerender-gigs.js, do not edit by hand) -->", mi = ls.indexOf(ma), mj = ls.indexOf("<!-- PAST:END -->");
+    if (mi < 0 || mj < mi) throw new Error("marker missing in llms.txt: PAST");
+    fs.writeFileSync(LF, ls.slice(0, mi + ma.length) + "\n" + past.gigs.map(g =>
+      "- [" + g.name + "](" + SITE + "/past-gigs/#" + g.id + "): " + g.when + ". " + g.place + ", Goa." +
+      (g.lineup.length ? " " + g.lineup.map(m => m.name).join(", ") + "." : "")).join("\n") + "\n" + ls.slice(mj));
     console.log("past-gigs/index.html: wrote " + past.n + " past gig(s) as plain HTML.");
     console.log("gigs/index.html: wrote " + out.n + " upcoming gig(s) as plain HTML + event data.");
   } finally { await browser.close(); server.close(); }
