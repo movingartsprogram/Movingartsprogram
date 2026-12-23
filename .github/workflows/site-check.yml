@@ -1,15 +1,17 @@
 # Tests the live site like a visitor would: every page, the artist sign-up form, ticket bookings,
 # the Deadhead Wall and the gate scanner's table list (tools/site-check.js).
-# Runs at 9:20 AM and 9:20 PM India time, and a few minutes after every change to main.
-# If something is broken it opens an issue that names the owner, so GitHub emails him. It adds a
-# line to the same issue while the fault lasts, and closes it by itself once all is well.
+# Also opens every page in Android-type and iPhone-type browsers, taps the forms, and fills in and
+# sends the artist sign-up form (caught on its way out, so nothing reaches the Sheet).
+# Runs every night at about 9:20 PM India time, and a few minutes after every change to main.
+# All well: no email at all (owner, 23 Dec 2026). Something broken: it opens an issue that names the
+# owner, so GitHub emails him, and adds a line each night while it lasts. Close the issue once fixed.
 name: Site check
 
 on:
   push:
     branches: [main, 'claude/**']
   schedule:
-    - cron: '50 3,15 * * *'
+    - cron: '50 15 * * *'     # 9:20 PM India time
   workflow_dispatch:
     inputs:
       test_alarm:
@@ -36,6 +38,12 @@ jobs:
       - name: Give the site time to publish
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: sleep 240
+      - name: Get the test browsers
+        run: |
+          for i in 1 2 3; do
+            npm install --no-save --no-package-lock playwright@1 && npx playwright install --with-deps chromium webkit && break
+            sleep 20
+          done
       - name: Check the live site
         id: check
         run: |
@@ -43,7 +51,7 @@ jobs:
           cat site-check.md >> "$GITHUB_STEP_SUMMARY"
           if [ "${{ inputs.test_alarm }}" = "yes" ]; then code=1; fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
-      - name: Raise or clear the alarm
+      - name: Raise the alarm
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -57,9 +65,7 @@ jobs:
               cat site-check.md; echo; echo "Show this to Claude to get it fixed."; } > alarm.md
             if [ -n "$open" ]; then gh issue comment "$open" -R "$GITHUB_REPOSITORY" --body-file alarm.md
             else gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --body-file alarm.md; fi
-          elif [ -n "$open" ]; then
-            gh issue close "$open" -R "$GITHUB_REPOSITORY" --comment "All checks pass again."
           fi
       - name: Mark the run
-        if: steps.check.outputs.code == '1'
+        if: steps.check.outputs.code == '1' && github.ref != 'refs/heads/main'   # on main the issue is the one email
         run: exit 1
