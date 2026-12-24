@@ -213,27 +213,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   box-shadow:inset 0 2px 3px rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.5);}
 .btn.ghost{background:transparent;color:var(--phos);border-color:var(--phos-line);box-shadow:none;font-size:10px;}
 .btn:focus-visible{outline:2px solid var(--vu);outline-offset:3px;}
-/* the wall: small glowing thumbnails, bigger on hover, details on click */
+/* the wall: small glowing thumbnails, bigger on hover, details on click.
+   The page keeps the same length however many gigs join: the script (see fit) puts more,
+   smaller posters in a row. --c posters in a row, --gap the space between, --z size on hover. */
+#past{--c:6;--gap:7px;--z:2;}
+@media (min-width:700px){#past{--c:11;--gap:12px;}}
 .year{margin-top:22px;}
 .year h2{margin-bottom:12px;}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px;list-style:none;margin:0;padding:0;}
+.wall{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:var(--gap);list-style:none;margin:0;padding:0;}
 .wall li{margin:0;}
-.tile{--g:var(--phos);display:block;position:relative;aspect-ratio:4/5;border-radius:var(--r-sm);
+.tile{--g:var(--phos);display:block;position:relative;aspect-ratio:4/5;border-radius:min(12px,var(--gap));
   border:2px solid var(--g);background:var(--lcd-deep);text-decoration:none;
-  box-shadow:0 0 7px var(--g),0 0 16px -2px var(--g);transition:transform .22s ease,box-shadow .22s ease;}
+  box-shadow:0 0 min(7px,calc(var(--gap)*.5)) var(--g),0 0 min(16px,calc(var(--gap)*1.1)) -2px var(--g);transition:transform .22s ease,box-shadow .22s ease;}
 .wall li:nth-child(3n+2) .tile{--g:var(--mag);}
 .wall li:nth-child(3n) .tile{--g:var(--vu);}
-.tile img,.tile .card{position:absolute;inset:0;width:100%;height:100%;border-radius:9px;}
+.tile img,.tile .card{position:absolute;inset:0;width:100%;height:100%;border-radius:calc(min(12px,var(--gap)) - 2px);}
 .tile img{object-fit:cover;display:block;}
-.tile .card{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;
+.tile .card{display:flex;align-items:center;justify-content:center;text-align:center;padding:4%;overflow:hidden;container-type:inline-size;
   background:radial-gradient(120% 90% at 50% 20%,#1d3f1d,var(--lcd-deep));
-  font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;line-height:1.2;text-transform:uppercase;color:var(--phos);overflow-wrap:anywhere;}
+  font-family:'Oswald',sans-serif;font-weight:600;line-height:1.2;text-transform:uppercase;color:var(--phos);overflow-wrap:anywhere;}
+.tile .card b{font-weight:600;font-size:clamp(6px,13cqw,15px);}
 .tile:focus-visible{outline:3px solid #fff;outline-offset:3px;}
 @media (hover:hover) and (pointer:fine){
-  .tile:hover,.tile:focus-visible{transform:scale(1.55);z-index:5;box-shadow:0 0 14px var(--g),0 0 34px var(--g),0 16px 34px rgba(0,0,0,.7);}
+  .tile:hover,.tile:focus-visible{transform:scale(var(--z));z-index:5;box-shadow:0 0 14px var(--g),0 0 34px var(--g),0 16px 34px rgba(0,0,0,.7);}
   .tile.l{transform-origin:left center;} .tile.r{transform-origin:right center;}
 }
-@media (max-width:480px){.tile .card{font-size:12.5px;padding:5px;}.wall{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:13px;}}
 
 /* the details box */
 dialog{width:min(780px,calc(100vw - 20px));max-width:none;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:auto;overscroll-behavior:contain;
@@ -335,12 +339,27 @@ details li{overflow-wrap:anywhere;}
       var im = el("img"); im.width = 240; im.height = 300; im.alt = g.name + " poster: live music at " + g.place + ", Goa, " + g.short + " " + g.year;
       if(n++ > 11) im.loading = "lazy";
       im.decoding = "async"; im.src = g.pic; a.appendChild(im);
-    } else a.appendChild(el("span", "card", g.name));
+    } else a.appendChild(el("span", "card")).appendChild(el("b", "", g.name));
     li.appendChild(a); wall.appendChild(li);
   });
   var det = el("details"), ul = el("ul"); det.appendChild(el("summary", "", "See them as a list (" + gigs.length + ")"));
   gigs.forEach(function(g){ ul.appendChild(el("li", "", g.name + ". " + g.when + ". " + g.place + ", Goa." + (g.lineup.length ? " " + crew(g) + "." : "") + (g.blurb ? " " + g.blurb : ""))); });
   det.appendChild(ul); root.appendChild(det);
+
+  /* Keeps the page one length: adds posters to each row, so they get smaller, until the whole wall
+     fits WALL px (phone / computer). Posters never go under 30px wide: a finger still has to hit them. */
+  var WALL = {phone: 1500, computer: 1100}, MIN = 30;
+  function fit(){
+    var first = root.querySelector(".year"), all = root.querySelectorAll(".year"), last = all[all.length - 1];
+    var w = first.clientWidth, small = innerWidth < 700, max = small ? WALL.phone : WALL.computer, c = small ? 3 : 7;
+    for(;; c++){
+      var gap = Math.max(5, Math.min(18, Math.round(w / c * .135))), t = (w - gap * (c - 1)) / c;
+      root.style.setProperty("--c", c); root.style.setProperty("--gap", gap + "px");
+      root.style.setProperty("--z", Math.max(1.4, Math.min(4, 170 / t)).toFixed(2));
+      if(last.getBoundingClientRect().bottom - first.getBoundingClientRect().top <= max) break;
+      if((w - 5 * c) / (c + 1) < MIN) break;
+    }
+  }
 
   /* tiles at the left and right edge grow inwards, so nothing is cut off */
   function edges(){
@@ -352,7 +371,7 @@ details li{overflow-wrap:anywhere;}
       });
     });
   }
-  edges(); addEventListener("resize", edges);
+  fit(); edges(); addEventListener("resize", function(){ fit(); edges(); });
 
   /* details box: the address gets #gig-name, so a gig can be shared and the phone's Back button closes it */
   var box = document.getElementById("box"), d = document.getElementById("d"), cur = -1, pushed = false;
