@@ -226,7 +226,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media (max-width:699px){
   #past{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:var(--gap);margin-top:18px;}
   .year,.wall{display:contents;}
-  .year h2{grid-column:span 2;align-self:center;text-align:center;margin:0;font-size:15px;letter-spacing:0;}
+  .year h2{grid-column:span 2;align-self:center;justify-self:center;width:max-content;white-space:nowrap;margin:0;font-size:15px;line-height:1;letter-spacing:0;}
   #past details{grid-column:1/-1;}
 }
 .tile{--g:var(--phos);display:block;position:relative;aspect-ratio:4/5;border-radius:min(12px,var(--gap));
@@ -396,6 +396,14 @@ details li{overflow-wrap:anywhere;}
     }
   }
 
+  /* phone: the year always stays on one line. If the phone's own text size makes it too wide, shrink it to its two tiles */
+  function years(){
+    var small = innerWidth < 700, t = root.querySelector(".tile").parentNode.offsetWidth, room = (t * 2 + (parseFloat(getComputedStyle(root).columnGap) || 0)) * .94;
+    [].forEach.call(root.querySelectorAll(".year h2"), function(h){
+      h.style.transform = small && h.offsetWidth > room ? "scale(" + (room / h.offsetWidth).toFixed(3) + ")" : "";
+    });
+  }
+
   /* tiles at the left and right edge grow inwards, so nothing is cut off */
   function edges(){
     var r = root.getBoundingClientRect();
@@ -404,7 +412,8 @@ details li{overflow-wrap:anywhere;}
       t.classList.toggle("l", b.left - r.left < 4); t.classList.toggle("r", r.right - b.right < 4);
     });
   }
-  fit(); edges(); addEventListener("resize", function(){ fit(); edges(); });
+  fit(); years(); edges(); addEventListener("resize", function(){ fit(); years(); edges(); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(years);
 
   /* details box: the address gets #gig-name, so a gig can be shared and the phone's Back button closes it */
   var box = document.getElementById("box"), d = document.getElementById("d"), cur = -1, pushed = false;
