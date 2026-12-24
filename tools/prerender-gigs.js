@@ -72,6 +72,12 @@ const server = http.createServer((req, res) => {
     const la = "<!-- PAST-LD:START (written by tools/prerender-gigs.js) -->", li = ps.indexOf(la), lj = ps.indexOf("<!-- PAST-LD:END -->");
     if (li < 0 || lj < li) throw new Error("marker missing: PAST-LD");
     fs.writeFileSync(PF, ps.slice(0, li + la.length) + '\n<script type="application/ld+json">' + ld + "</script>\n" + ps.slice(lj));
+    /* the poster of every finished gig in sitemap.xml, for Google Images */
+    const SF = path.join(ROOT, "sitemap.xml"); let sx = fs.readFileSync(SF, "utf8");
+    const pics = [...new Set(past.gigs.filter(g => g.large).map(g => abs(g.large)))];
+    const xa = "<!-- PAST-IMG:START (written by tools/prerender-gigs.js) -->", xi = sx.indexOf(xa), xj = sx.indexOf("<!-- PAST-IMG:END -->");
+    if (xi < 0 || xj < xi) throw new Error("marker missing in sitemap.xml: PAST-IMG");
+    fs.writeFileSync(SF, sx.slice(0, xi + xa.length) + "\n" + pics.map(u => "    <image:image><image:loc>" + u + "</image:loc></image:image>").join("\n") + "\n    " + sx.slice(xj));
     /* and a plain list in llms.txt, for AI assistants */
     const LF = path.join(ROOT, "llms.txt"); let ls = fs.readFileSync(LF, "utf8");
     const ma = "<!-- PAST:START (written by tools/prerender-gigs.js, do not edit by hand) -->", mi = ls.indexOf(ma), mj = ls.indexOf("<!-- PAST:END -->");

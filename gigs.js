@@ -31,6 +31,8 @@
      star      true for the headline gig (glow + "GIG OF THE YEAR")
      images    1 or 2 pictures in /gigs/img/, 240×300 (4:5), about 15–25 KB each.
                Two pictures take turns. (They show small, so bigger files only slow phones.)
+               Name a new picture for Google Images: gig, artist, venue, area, goa, date,
+               e.g. "atmasphere-elvis-lobo-dgazebo-benaulim-goa-2026-12-23.jpg".
      info      optional link to a gig info / FAQ page
      infoLabel optional button text for that link (default "GIG INFO & FAQ")
      board     optional short place for the home billboard (default: venue)
