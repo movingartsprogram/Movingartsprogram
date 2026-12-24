@@ -42,7 +42,7 @@ const server = http.createServer((req, res) => {
     /* the same for the poster wall of finished gigs */
     await page.goto(`http://127.0.0.1:${port}/past-gigs/`, {waitUntil: "load"});
     const past = await page.evaluate(() => {
-      document.querySelectorAll("#past .tile").forEach(t => { t.className = "tile"; });
+      document.querySelectorAll("#past .tile").forEach(t => { t.classList.remove("l", "r"); });
       return {html: document.getElementById("past").innerHTML.trim(), n: document.querySelectorAll("#past .tile").length, gigs: window.MAP_GIGS_PAST()};
     });
     if (!past.n) throw new Error("the Past Gigs page came out empty");
