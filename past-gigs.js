@@ -408,7 +408,7 @@ window.MAP_PAST = [
    blurb: "A Sunday afternoon on the banks of the River Sal, one of the Limited Edition Gigs."},
   {id: "indigo-children-benaulim", photo: "indigo-children-psychedelic-rock-benaulim-goa-2023-09-03",
    name: "Indigo Children: Limited Edition", date: "2023-09-03", time: "20:00",
-   venue: "Benaulim", area: "",
+   venue: "A house in Benaulim", area: "Benaulim",
    lineup: [{name: "Sanchal Malhar", role: "vocals & guitar"}, {name: "Joe Ferrao", role: "bass"}, {name: "Matteo", role: "drums"}],
    blurb: "Psychedelic rock for only 20 people, where you paid what you felt like."},
   {id: "february-rockfest-2023", photo: "february-rockfest-rough-lips-rumion-cicadas-indigo-children-jack-rabbit-slims-benaulim-goa-2023-02-04",
