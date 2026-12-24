@@ -25,7 +25,7 @@ const server = http.createServer((req, res) => {
     await page.goto(`http://127.0.0.1:${port}/gigs/`, {waitUntil: "load"});
     const out = await page.evaluate(() => {
       const list = document.getElementById("gigList").cloneNode(true);
-      list.querySelectorAll(".cd").forEach(e => e.remove());          // "12 DAYS TO GO" goes stale: leave it out
+      list.querySelectorAll(".cd").forEach(e => { e.textContent = ""; });   // "12 DAYS TO GO" goes stale: leave the words out, keep the space
       const ld = document.getElementById("gigsLd");
       return {html: list.innerHTML.trim(), ld: ld ? ld.textContent : "", n: list.querySelectorAll("article").length};
     });

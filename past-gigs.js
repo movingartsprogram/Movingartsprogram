@@ -13,7 +13,9 @@
                               venue, area, goa, date, e.g.
                               "unapologetical-shayne-ballantyne-take-5-candolim-goa-2025-06-21".
                    Pictures: /past-gigs/img/<photo>.jpg (240×300, about 20 KB) for the wall
-                   and /past-gigs/img/<photo>-large.jpg (under 90 KB) for the details.
+                   and /past-gigs/img/<photo>-large.jpg (under 90 KB) for the details,
+                   and /past-gigs/img/<photo>-thumb.webp (120×150, about 4 KB), the light one
+                   phones load. Made from <photo>.jpg by:  python3 tools/past-thumbs.py
                    No picture? Add  noPic: true  and the page draws a small title card.
                    Never put phone numbers, prices or children's faces/ages in the pictures.
 
@@ -905,12 +907,12 @@ window.MAP_GIGS_PAST = function(){
       lineup: lineup,
       blurb: x.blurb || g.blurb || "", watch: x.watch || g.watch || "",
       more: x.more || g.more || g.info || "", moreLabel: x.moreLabel || g.moreLabel || g.infoLabel || "MORE ABOUT IT",
-      pic: pic, large: file && !x.small ? file + "-large.jpg" : pic
+      pic: pic, thumb: file ? file + "-thumb.webp" : "", large: file && !x.small ? file + "-large.jpg" : pic
     });
   }
   (window.MAP_GIGS || []).forEach(function(g){ add(g, X[g.id] || {}, false); });
   (window.MAP_PAST || []).forEach(function(g){ add(g, {}, true); });
   out.sort(function(a, b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
-  out.slice().reverse().forEach(function(g){ if(!g.pic) return; if(pics[g.pic]){ g.large = g.pic = ""; } else pics[g.pic] = 1; });
+  out.slice().reverse().forEach(function(g){ if(!g.pic) return; if(pics[g.pic]){ g.large = g.pic = g.thumb = ""; } else pics[g.pic] = 1; });
   return out;
 };
