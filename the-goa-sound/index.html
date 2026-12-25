@@ -10,15 +10,15 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Moving Arts Program">
-<meta property="og:title" content="The Goa Sound: help us make this film">
-<meta property="og:description" content="Got an old photo, tape, video or story of music in Goa? Share it, and your name goes with it.">
+<meta property="og:title" content="The Goa Sound: the music film Goa needs">
+<meta property="og:description" content="Funded by India Foundation for the Arts. Directed by Prashant Kumar. Powered by you. Got an old photo, tape or story? Send it in.">
 <meta property="og:url" content="https://movingartsprogram.com/the-goa-sound/">
-<meta property="og:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound.jpg">
+<meta property="og:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound-tape.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A cassette labelled The Goa Sound, with guitarist Elvis Lobo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound.jpg">
+<meta name="twitter:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound-tape.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -78,7 +78,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
     "url": "https://movingartsprogram.com/"
    },
    "url": "https://movingartsprogram.com/the-goa-sound/",
-   "primaryImageOfPage": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-poster.jpg",
+   "primaryImageOfPage": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-tape-poster.jpg",
    "about": {
     "@id": "https://movingartsprogram.com/the-goa-sound/#film"
    }
@@ -136,7 +136,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
      "sameAs": "https://en.wikipedia.org/wiki/India_Foundation_for_the_Arts"
     }
    ],
-   "image": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-poster.jpg",
+   "image": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-tape-poster.jpg",
    "inLanguage": [
     "en",
     "kok",
@@ -507,7 +507,7 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
   <div class="lcd">
 
     <div class="top">
-      <picture><source srcset="/the-goa-sound/the-goa-sound-poster-640.webp 640w, /the-goa-sound/the-goa-sound-poster.webp 1080w" sizes="300px" type="image/webp"><img src="/the-goa-sound/the-goa-sound-poster.jpg" width="1080" height="1350" fetchpriority="high" alt="Poster: a cassette labelled The Goa Sound in front of guitarist Elvis Lobo. A film by Prashant Kumar with Elvis Lobo."></picture>
+      <picture><source srcset="/the-goa-sound/the-goa-sound-tape-poster-640.webp 640w, /the-goa-sound/the-goa-sound-tape-poster.webp 1080w" sizes="300px" type="image/webp"><img src="/the-goa-sound/the-goa-sound-tape-poster.jpg" width="1080" height="1350" fetchpriority="high" alt="Poster: a cassette labelled The Goa Sound in front of guitarist Elvis Lobo. A film by Prashant Kumar with Elvis Lobo."></picture>
       <div>
         <h1>The Goa Sound</h1>
         <p class="lead">A film and archive on Goan music and Goa trance, made with your memories.</p>
@@ -810,10 +810,10 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
     location.href="mailto:movingartsp@gmail.com?subject="+encodeURIComponent("The Goa Sound: something to share")+"&body="+encodeURIComponent(m.text.replace(/\n/g,"\r\n"));
   });
   $("sh").addEventListener("click",function(){
-    var u="https://movingartsprogram.com/the-goa-sound/", t="Got an old photo, tape or story of music in Goa? Help make this film:";
+    var u="https://movingartsprogram.com/the-goa-sound/", t="*THE GOA SOUND*\nThe music film Goa needs.\n\nFunded by India Foundation for the Arts.\nDirected by Prashant Kumar.\nPowered by you.\n\nGot an old photo, tape or story of music in Goa? Send it in:";
     mapTrack("goa_sound_page_share");
     if(navigator.share) navigator.share({title:"The Goa Sound",text:t,url:u}).catch(function(){});
-    else window.open("https://wa.me/?text="+encodeURIComponent(t+" "+u),"_blank","noopener");
+    else window.open("https://wa.me/?text="+encodeURIComponent(t+"\n"+u),"_blank","noopener");
   });
   document.querySelectorAll(".shut").forEach(function(x){x.addEventListener("click",function(){ var d=x.closest("details"); d.open=false; d.scrollIntoView({block:"center",behavior:"instant"}); d.querySelector("summary").focus({preventScroll:true}); });});
   document.querySelectorAll(".ch").forEach(function(d){d.addEventListener("toggle",function(){ if(d.open) mapTrack("goa_sound_chapter",{chapter:d.querySelector("summary").textContent}); });});
