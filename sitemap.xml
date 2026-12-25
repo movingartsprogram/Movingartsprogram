@@ -269,6 +269,14 @@
   </url>
 
   <url>
+    <loc>https://movingartsprogram.com/the-goa-sound/</loc>
+    <image:image><image:loc>https://movingartsprogram.com/the-goa-sound/the-goa-sound-poster.jpg</image:loc></image:image>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://movingartsprogram.com/policies/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>

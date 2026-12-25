@@ -99,7 +99,7 @@ const checks = [
 
 /* ---------- the same visit in real browsers ---------- */
 let pw = null; try { pw = require("playwright"); } catch (e) {}
-const PAGES = ["/", "/gig-bookings/", "/gigs/", "/past-gigs/", "/private-gigs/", "/artists/", "/artists/join/", "/rock-revival/", "/grateful-dead/", "/the-feni-trail/", "/the-feni-trail/1/", "/the-feni-trail/2/", "/elvis-lobo/", "/policies/", "/scan/"];
+const PAGES = ["/", "/gig-bookings/", "/gigs/", "/past-gigs/", "/private-gigs/", "/artists/", "/artists/join/", "/rock-revival/", "/grateful-dead/", "/the-feni-trail/", "/the-feni-trail/1/", "/the-feni-trail/2/", "/elvis-lobo/", "/the-goa-sound/", "/policies/", "/scan/"];
 async function visit(kind, device, fn) {
   const b = await pw[kind].launch();
   try {
