@@ -13,12 +13,12 @@
 <meta property="og:title" content="The Goa Sound: the music film Goa needs">
 <meta property="og:description" content="Funded by India Foundation for the Arts. Directed by Prashant Kumar. Powered by you. Got an old photo, tape or story? Send it in.">
 <meta property="og:url" content="https://movingartsprogram.com/the-goa-sound/">
-<meta property="og:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound-tape.jpg">
+<meta property="og:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound-film.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A cassette labelled The Goa Sound, with guitarist Elvis Lobo">
+<meta property="og:image:alt" content="Cassette tape: The Goa Sound, a film by Prashant Kumar. Collaborator and interlocutor Elvis Lobo.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound-tape.jpg">
+<meta name="twitter:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound-film.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -78,7 +78,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
     "url": "https://movingartsprogram.com/"
    },
    "url": "https://movingartsprogram.com/the-goa-sound/",
-   "primaryImageOfPage": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-tape-poster.jpg",
+   "primaryImageOfPage": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-film.jpg",
    "about": {
     "@id": "https://movingartsprogram.com/the-goa-sound/#film"
    }
@@ -136,7 +136,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
      "sameAs": "https://en.wikipedia.org/wiki/India_Foundation_for_the_Arts"
     }
    ],
-   "image": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-tape-poster.jpg",
+   "image": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-film.jpg",
    "inLanguage": [
     "en",
     "kok",
@@ -420,7 +420,10 @@ section{padding-top:26px;}
 section:first-of-type{padding-top:26px;}
 section > h2{margin-bottom:10px;}
 .top{display:grid;gap:14px;}
-.top picture img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:var(--r-md);box-shadow:0 12px 26px rgba(0,0,0,.6);}
+.tape{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55));}
+.reel{animation:reel 7s linear infinite;} @keyframes reel{to{transform:rotate(-360deg);}}
+@media (prefers-reduced-motion:reduce){.reel{animation:none;}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 h1{font-size:clamp(34px,10vw,46px);line-height:1;color:var(--cream);text-shadow:none;margin-bottom:8px;}
 section > h2{font-size:clamp(13px,3.6vw,15px);line-height:1.5;}
 .tb-home{display:inline-flex;align-items:center;min-height:40px;padding:2px 16px;}
@@ -495,7 +498,7 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
 .paper p{margin:0 0 13px;} .paper b{font-weight:700;} .paper li::marker{color:#c22a5f;}
 .paper dt{font-weight:700;color:#a81f4e;margin-top:6px;} .paper dd{margin:0 0 10px;}
 .foot,.foot p{color:#8fc98f;}
-@media (min-width:620px){.top{grid-template-columns:300px 1fr;gap:20px;align-items:center;}.two{grid-template-columns:1fr 1fr;}.want{grid-template-columns:repeat(3,minmax(0,1fr));}.paper{padding:24px 34px 14px;}}
+@media (min-width:620px){.top > div{max-width:600px;margin:0 auto;}.two{grid-template-columns:1fr 1fr;}.want{grid-template-columns:repeat(3,minmax(0,1fr));}.paper{padding:24px 34px 14px;}}
 </style>
 </head>
 <body>
@@ -507,9 +510,22 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
   <div class="lcd">
 
     <div class="top">
-      <picture><source srcset="/the-goa-sound/the-goa-sound-tape-poster-640.webp 640w, /the-goa-sound/the-goa-sound-tape-poster.webp 1080w" sizes="300px" type="image/webp"><img src="/the-goa-sound/the-goa-sound-tape-poster.jpg" width="1080" height="1350" fetchpriority="high" alt="Poster: a cassette labelled The Goa Sound in front of guitarist Elvis Lobo. A film by Prashant Kumar with Elvis Lobo."></picture>
+      <svg class="tape" viewBox="0 0 1000 672" role="img" aria-label="Cassette label: The Goa Sound. A film by Prashant Kumar. Collaborator and interlocutor: Elvis Lobo."><g font-family="Oswald,'Arial Narrow',Arial,sans-serif">
+<rect width="1000" height="672" rx="46" fill="#f2a02c"/>
+<g fill="#1c0e22"><circle cx="30" cy="30" r="9"/><circle cx="970" cy="30" r="9"/><circle cx="30" cy="642" r="9"/><circle cx="970" cy="642" r="9"/></g>
+<rect x="54" y="48" width="892" height="466" rx="22" fill="#fff0d6"/>
+<text x="500" y="190" text-anchor="middle" font-size="138" font-weight="600" fill="#1c0e22" textLength="800" lengthAdjust="spacingAndGlyphs">THE GOA SOUND</text>
+<rect x="54" y="216" width="892" height="112" fill="#e8502f"/>
+<text x="500" y="300" text-anchor="middle" font-size="80" font-weight="600" fill="#fff0d6" textLength="800" lengthAdjust="spacingAndGlyphs">A FILM BY PRASHANT KUMAR</text>
+<clipPath id="w"><rect x="250" y="346" width="500" height="136" rx="68"/></clipPath>
+<rect x="250" y="346" width="500" height="136" rx="68" fill="#1c0e22"/>
+<g clip-path="url(#w)"><circle cx="352" cy="414" r="92" fill="#4a2a3a"/><g transform="translate(352 414)"><g class="reel"><circle r="42" fill="#fff0d6"/><circle r="22" fill="#1c0e22"/><g fill="#1c0e22"><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(0)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(60)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(120)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(180)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(240)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(300)"/></g><circle r="9" fill="#e8502f"/></g></g><circle cx="648" cy="414" r="62" fill="#4a2a3a"/><g transform="translate(648 414)"><g class="reel"><circle r="42" fill="#fff0d6"/><circle r="22" fill="#1c0e22"/><g fill="#1c0e22"><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(0)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(60)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(120)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(180)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(240)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(300)"/></g><circle r="9" fill="#e8502f"/></g></g></g>
+<path d="M176 672l30-132h588l30 132z" fill="#3d1f33"/>
+<text x="500" y="586" text-anchor="middle" font-size="28" font-weight="400" fill="#f2a02c" letter-spacing="1.5">COLLABORATOR AND INTERLOCUTOR</text>
+<text x="500" y="640" text-anchor="middle" font-size="46" font-weight="600" fill="#fff0d6" letter-spacing="1">ELVIS LOBO</text>
+</g></svg>
       <div>
-        <h1>The Goa Sound</h1>
+        <h1 class="sr">The Goa Sound</h1>
         <p class="lead">A film and archive on Goan music and Goa trance, made with your memories.</p>
         <a class="btn" href="#share" onclick="mapTrack('goa_sound_cta',{from:'hero'})">SHARE WHAT YOU HAVE</a>
         <p class="after">Got an old photo, a cassette, a video, a story, or the number of someone who was there? Share it with us. <strong>You will be credited in the project, and compensated if you want to.</strong></p>
