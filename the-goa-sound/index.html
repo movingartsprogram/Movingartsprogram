@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d0d12">
 <title>The Goa Sound: Help Us Make the Film | MAP</title>
-<meta name="description" content="A film and open archive about Goan music and Goa trance. Got old photos, tapes, videos, stories or contacts? Share them and get full credit. No money, only memories.">
+<meta name="description" content="A film and open archive about Goan music and Goa trance. Got old photos, tapes, videos, stories or contacts? Share them and be credited in the project. Only memories and archives.">
 <link rel="canonical" href="https://movingartsprogram.com/the-goa-sound/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -97,14 +97,6 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Can I give money instead?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. We are not raising money. We are looking for memories: photos, tapes, videos, papers, stories and people."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "Is my old photo or tape good enough?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -125,6 +117,14 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "The way you ask: your name, your family's name or your band's name. It goes on this page, and with your material wherever we use it: the film, the photo essay or the archive. You can also stay anonymous."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will I be compensated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If you want to be, yes. Tick the box in the form, and we will agree it with you before anything is used."
      }
     },
     {
@@ -394,7 +394,19 @@ form{margin-top:12px;}
 .chips span{display:block;padding:9px 14px;border-radius:99px;border:1px solid #3d7a3d;color:#cfe9cf;font-size:19px;line-height:1.2;}
 .chips input:checked + span{background:var(--phos);color:#0a1f0a;border-color:var(--phos);}
 .chips input:focus-visible + span{outline:2px solid var(--vu);outline-offset:2px;}
-button.btn{width:100%;cursor:pointer;}
+button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:default;}
+.f input[type=url],.f input[type=tel],.f input[type=email]{width:100%;font:20px/1.3 'VT323',monospace;color:#eaffea;background:#030803;border:1px solid #3d7a3d;border-radius:var(--r-sm);padding:11px 12px;}
+.lb{display:block;font-size:19px;line-height:1.2;color:var(--vu);margin:0 0 6px;}
+.f .pick{position:relative;display:block;margin:0;} .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;}
+.pick span{display:block;text-align:center;border:2px dashed var(--sun);border-radius:var(--r-sm);padding:16px 10px;color:var(--sun);font-size:19px;line-height:1.2;}
+.pick input:focus-visible + span{outline:2px solid var(--vu);outline-offset:2px;}
+.files{list-style:none;padding:0;margin:0;} .files li{display:flex;gap:10px;align-items:center;margin:6px 0 0;font-size:18px;line-height:1.2;}
+.files .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .files .st{color:var(--sun);white-space:nowrap;} .files .bad{color:#ffb3a0;white-space:normal;}
+.files button{font:18px 'VT323',monospace;color:#cfe9cf;background:none;border:1px solid #3d7a3d;border-radius:99px;min-height:36px;padding:4px 12px;cursor:pointer;}
+.tick{display:flex;gap:11px;align-items:flex-start;margin:0 0 14px;font-size:19px;line-height:1.25;cursor:pointer;} .tick input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--phos);}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;}
+[hidden],.nosc .up,.sc .wa-only{display:none!important;} .sc #wa{background:transparent;color:var(--phos);border-color:var(--phos-line);box-shadow:none;font-size:10px;}
+#done .big{font-family:Oswald,sans-serif;font-weight:600;font-size:26px;line-height:1.15;color:var(--cream);} #done:focus{outline:none;}
 .small{font-size:17px;color:#a8cba8;margin:9px 0 0;}
 .err{color:#ffb3a0;font-size:19px;margin:0 0 8px;} .err:empty{display:none;}
 .steps{list-style:none;padding:0;margin:0;counter-reset:s;}
@@ -431,8 +443,8 @@ button.btn{width:100%;cursor:pointer;}
       <div>
         <h1>The Goa Sound</h1>
         <p class="lead">Two musics. One coast. A film Goa helps to make.</p>
-        <p>Got an old photo, a cassette, a video, a story, or the number of someone who was there? Share it, and your name goes with it.</p>
-        <p><strong>No money. Only memories.</strong></p>
+        <p>Got an old photo, a cassette, a video, a story, or the number of someone who was there? Share it with us. <strong>You will be credited in the project, and compensated if you want to.</strong></p>
+        <p style="color:var(--sun)">Only memories and archives.</p>
         <a class="btn" href="#share" onclick="mapTrack('goa_sound_cta',{from:'hero'})">SHARE WHAT YOU HAVE</a>
         <a class="btn ghost" href="#proposal" onclick="mapTrack('goa_sound_cta',{from:'hero_proposal'})">READ THE FULL PROPOSAL</a>
       </div>
@@ -483,22 +495,35 @@ button.btn{width:100%;cursor:pointer;}
       </div>
     </section>
 
-    <section id="share">
+    <section id="share" class="nosc">
       <h2>SHARE WHAT YOU HAVE</h2>
       <div class="ab-box">
-        <p>Fill this in and WhatsApp opens with your message ready. <strong>Add your photos, videos or a voice note there</strong>, then send.</p>
+        <p class="up">Upload it here and it goes <strong>straight to our private folder</strong>. Nobody else sees it.</p>
+        <p class="wa-only">Fill this in and WhatsApp opens with your message ready. <strong>Add your photos, videos or a voice note there</strong>, then send.</p>
         <form id="sf" novalidate>
           <fieldset class="f"><legend>What do you have?</legend><div class="chips">
             <label><input type="checkbox" name="k" value="Photos"><span>Photos</span></label><label><input type="checkbox" name="k" value="Tapes or records"><span>Tapes or records</span></label><label><input type="checkbox" name="k" value="Video"><span>Video</span></label><label><input type="checkbox" name="k" value="Papers"><span>Papers</span></label><label><input type="checkbox" name="k" value="A story"><span>A story</span></label><label><input type="checkbox" name="k" value="A contact"><span>A contact</span></label>
           </div></fieldset>
-          <div class="f"><label for="t">Tell us about it</label><textarea id="t" rows="4" maxlength="1200" placeholder="Who, where, roughly when"></textarea></div>
-          <div class="f"><label for="n">Your name</label><input id="n" type="text" maxlength="80" autocomplete="name"></div>
-          <div class="f"><label for="c">How should we credit you? (optional)</label><input id="c" type="text" maxlength="120" placeholder="Name, band, or anonymous"></div>
+          <div class="f"><label for="about">Tell us about it</label><textarea id="about" rows="4" maxlength="3000" placeholder="Who, where, roughly when"></textarea></div>
+          <div class="f up"><span class="lb" id="fl">Add files</span>
+            <label class="pick"><input type="file" id="files" multiple aria-labelledby="fl" accept="image/*,audio/*,video/*,.pdf,.doc,.docx,.odt,.rtf,.txt,.heic,.heif"><span>+ CHOOSE PHOTOS, VIDEOS, AUDIO OR PAPERS</span></label>
+            <ul id="list" class="files"></ul>
+            <p class="small">Up to 12 files, 20 MB each. Send photos in their original size if you can.</p></div>
+          <div class="f up"><label for="link">Bigger file? Paste a link (optional)</label><input id="link" type="url" maxlength="500" placeholder="Drive, WeTransfer, YouTube"></div>
+          <div class="f"><label for="name">Your name</label><input id="name" type="text" maxlength="80" autocomplete="name"></div>
+          <div class="f up"><label for="phone">Phone or WhatsApp number</label><input id="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="+91"></div>
+          <div class="f up"><label for="email">Email (optional)</label><input id="email" type="email" maxlength="200" autocomplete="email"></div>
+          <div class="f"><label for="credit">How should we credit you? (optional)</label><input id="credit" type="text" maxlength="120" placeholder="Name, band, or anonymous"></div>
+          <label class="tick"><input type="checkbox" id="pay"><span>I would like to be compensated. Talk to me about it.</span></label>
+          <label class="tick up"><input type="checkbox" id="consent"><span>This is mine, or I have permission to share it. You can keep it and contact me about it. You will ask me before using it in the film.</span></label>
+          <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="err" id="e" role="alert"></p>
-          <button class="btn" type="submit">&#128172; SEND ON WHATSAPP</button>
-          <button class="btn ghost" type="button" id="em">SEND BY EMAIL INSTEAD</button>
+          <button class="btn up" type="submit" id="go">SEND TO THE FILM</button>
+          <button class="btn" type="button" id="wa">&#128172; SEND ON WHATSAPP</button>
+          <button class="btn ghost wa-only" type="button" id="em">SEND BY EMAIL INSTEAD</button>
         </form>
-        <p class="small">This page stores nothing: your message goes only to us. Sharing a contact? Please ask them first. Please don't post originals: we will arrange copying with you.</p>
+        <div id="done" tabindex="-1" hidden><p class="big" id="dT"></p><p id="dP"></p><button class="btn ghost" type="button" id="more">SHARE SOMETHING ELSE</button></div>
+        <p class="small">Sharing a contact? Please ask them first. Please don't post originals: we will arrange copying with you.</p>
       </div>
     </section>
 
@@ -506,6 +531,7 @@ button.btn{width:100%;cursor:pointer;}
       <h2>YOUR NAME STAYS ON IT</h2>
       <div class="two">
         <div class="ab-box"><p class="ab-tag y">FULL CREDIT</p><p>Everyone who helps is named on this page. If we use your material in the film, photo essay or archive, <strong>your credit goes with it</strong>.</p></div>
+        <div class="ab-box"><p class="ab-tag y">COMPENSATED IF YOU WANT TO</p><p>Tick the box in the form. We <strong>agree it with you first</strong>, before anything is used.</p></div>
         <div class="ab-box"><p class="ab-tag y">STILL YOURS</p><p>Originals stay with you. We work from copies, and copies of what we record or digitise <strong>come back to you</strong>.</p></div>
         <div class="ab-box"><p class="ab-tag y">ONLY WITH YOUR YES</p><p>Nothing is used without your <strong>written permission</strong>. You can withdraw what you gave.</p></div>
         <div class="ab-box"><p class="ab-tag y">ANONYMOUS IS FINE</p><p>Tell us, and your name stays off. The story still counts.</p></div>
@@ -529,10 +555,10 @@ button.btn{width:100%;cursor:pointer;}
     <section id="proposal">
       <h2>THE FULL PROPOSAL</h2>
       <p><strong>The Goa Sound: an enquiry into how Goan music is carried, altered and lost, from the parish school to the trance party.</strong> By Prashant Kumar, for the Arts Research programme, India Foundation for the Arts. Tap a chapter to read it.</p>
-      <details class="ch"><summary><span class="n">01</span>The proposition</summary><div class="paper"><p>In November 2018 the Goa label Jazz Goa released a six-track album called <i>Elvis Lobo and friends</i>. Its own sleeve note explains what it is: material the guitarist Elvis Lobo recorded in the studio with whoever happened to be around, shelved for one reason or another, and left on a forgotten drive. It also says, without embarrassment, that he can no longer remember who the singers or the composers were.</p>
+      <details class="ch"><summary><span class="n">01</span>The proposition</summary><div class="paper"><p>In November 2018 the Goa label Jazz Goa released a six-track album called <i>Elvis Lobo and friends</i>. Its own sleeve note explains what it is: material the guitarist Elvis Lobo recorded in the studio with whoever happened to be around, shelved for one reason or another, and left on a forgotten drive. It also says that the names of the singers and the composers are no longer known.</p>
 <p>Not the performers only. The writers. Somebody made those tunes, and the record of who has gone.</p>
-<p>Four years earlier the same musician had released <i>The Goa Sound</i>, an album with more than twenty-five players, all named. The distance between those two records is not a story about one careless studio. It is how Goan music disappears, caught in the act, four years apart, with everyone involved still alive and reachable.</p>
-<p>Ask him about it and he is untroubled. He owes nothing to anyone, he says. The music feeds him now. His legacy is not his concern.</p>
+<p>Four years earlier the same musician had released <i>The Goa Sound</i>, an album with more than twenty-five players, all named. The distance between those two records is not a story about one musician or one studio. It is how Goan music disappears, caught in the act, four years apart, with everyone involved still alive and reachable.</p>
+<p>Ask him about it and he is at ease. It is the music that sustains him, he says, not the thought of a legacy.</p>
 <p>That anonymity is old, and it is not his alone. Goan players played, arranged and led on a great deal of twentieth-century Indian popular music, mostly without their names on it. Anthony Gonsalves, a choirmaster's son from Majorda, became one of the film industry's first music arrangers; Sebastian D'Souza's arrangements shaped an era of Hindi film songs; Chic Chocolate (Antonio Xavier Vaz of Aldona) was called the Louis Armstrong of India; Chris Perry and Frank Fernand carried the same training into Konkani music and jazz. In the industry's own phrase, they were behind the curtain.</p>
 <p>They came out of a strong, built-in system. Parish and church schools in Portuguese Goa taught children to read Western staff notation and to play band and orchestral instruments. The church choir, the feast-day band and the village brass band gave many of them a working repertoire before they were grown. The tiatr stage carried Konkani song between Goa and Mumbai, and drew singers and players from both. From there the route ran into the hotel and dance bands, and into Mumbai's recording studios, where the ability to read a chart made Goan musicians indispensable to composers who worked by ear. The route never closed. Goan musicians are still hired out of Mumbai, but the work has changed shape, and the players have never been recorded as a lineage.</p>
 <p>On the same coast, in the same decades, another music arrived. Accounts differ on dates, but the outline is consistent. From the late 1960s Goa was a stop on the hippie trail. In the 1970s the travellers' parties at Anjuna had live bands, with tapes played between sets. Through the 1980s DJs took over. Records warped in the heat, sand and damp, so they played cassettes, cut and re-edited tracks into long continuous sets, and copied the tapes from hand to hand, with no labels and no record industry behind them. By the early 1990s the music had a name, Goa trance, and it travelled far beyond Goa. Goa is now widely named as the birthplace of Goa trance and of the psychedelic trance that grew out of it. Search for "the Goa sound" today and that is what the world gives you. The Goan musicians who were playing before it, beside it and after it are not in that record.</p>
@@ -551,7 +577,7 @@ button.btn{width:100%;cursor:pointer;}
 <p>If the Goan practice was largely never written down, what kept it? Memory, apprenticeship, the choir loft, the tiatr song, repertoire, instruments, rooms, posters and gig listings. Practitioners describe a specific mechanism: a player hears something, tries to reproduce it, misses part of it, improvises across the gap, and passes on the altered version, which is heard and changed again. On that account the tradition survives by the same process that keeps changing it. Trance moved differently, on tape: copied, cut, re-edited and copied again, often without names. Two kinds of passing on, side by side on one coast. What did each keep? What did each lose? Is the changing part of how each one survives?</p>
 <p><i>How it is tested.</i> Transmission sessions: a piece is passed by ear from an older player to a younger one on camera, without notation, and both performances are recorded and compared, so the drift is heard rather than described. Where a single tune survives in several memories, the versions are recorded back to back. Tape sessions: where party-era cassettes survive, they are compared and played back to the people who made, carried or danced to them. Alongside, the surviving record of both musics is surveyed for what it does and does not carry, including recordings such as the 2018 release whose performers and composers are no longer known. Whether such material can have its names put back is part of the finding.</p>
 <p><b>d. Who is documentation for?</b></p>
-<p>Asked what he was leaving behind as a recorded legacy, Elvis Lobo answered that he owes nothing to anyone, that the music sustains him now, and that he sees no reason to be concerned with what survives him. He is not opposed to recording; he has made records and built a platform for other musicians to make them. What he is indifferent to is posterity. If documentation serves a society rather than an individual practitioner, then the interest served is the archive's, the institution's and the researcher's, not necessarily the musician's. The visitors' music has its place in the world's encyclopedias; the Goan players who carried the older lineage are, for the most part, unnamed there. A project premised on rescuing a tradition has to be able to say who is being rescued, and by whom.</p>
+<p>Asked what he was leaving behind as a recorded legacy, Elvis Lobo answered that the music is what sustains him, and that legacy is not why he plays. He is not opposed to recording; he has made records and built a platform for other musicians to make them. Posterity is simply not his reason for making music. If documentation serves a society rather than an individual practitioner, then the interest served is the archive's, the institution's and the researcher's, not necessarily the musician's. The visitors' music has its place in the world's encyclopedias; the Goan players who carried the older lineage are, for the most part, unnamed there. A project premised on rescuing a tradition has to be able to say who is being rescued, and by whom.</p>
 <p><i>How it is tested.</i> By putting the question to every participant on camera (when you are gone, what should be left, and who is it for?) and by keeping the disagreement in the work rather than resolving it. The answers are not expected to agree, and the film does not adjudicate between them.</p></div></details>
 <details class="ch"><summary><span class="n">03</span>What exists already</summary><div class="paper"><p>The Mumbai end of the Goan story has been told, from the destination: Naresh Fernandes's <i>Taj Mahal Foxtrot: The Story of Bombay's Jazz Age</i> (2012) and Gregory D. Booth's <i>Behind the Curtain: Making Music in Mumbai's Film Studios</i> (Oxford University Press, 2008). The tiatr is documented by André Rafael Fernandes (<i>When the curtains rise…</i>, 2010), and Susana Sardo of the University of Aveiro has studied Goan music since 1987. Goa trance has its own literature, written from the visitors' side: Arun Saldanha's <i>Psychedelic White</i> (2007), Anthony D'Andrea's <i>Global Nomads</i> (2007), Graham St John's <i>Global Tribe</i> (2012) and Dave Mothersole on the cassette DJs (<i>Dancecult</i>, 2012).</p>
 <p>What is missing is the layer in between: the Goan players who moved between the parish, the tiatr, Mumbai and the season, and who are still working. Desk searches in August and December 2026 found no study of what trance meant for Goan musicians, no catalogue of parish music holdings, and no survey of the tapes that survive from the party years. An absence that has been searched for is a finding, and this project reports only that kind.</p></div></details>
@@ -577,20 +603,20 @@ button.btn{width:100%;cursor:pointer;}
 <p><b>Community.</b> The Goan listening public, reached through the Moving Arts Program's audience and through the public screening and baithak in Section 3; and the global trance audience, which knows the name Goa but not the Goans.</p></div></details>
 <details class="ch"><summary><span class="n">06</span>Position and critical distance</summary><div class="paper"><p>My access to this material runs through the Moving Arts Program, a pro-bono live music platform I founded in Goa in 2021 and continue to run. Elvis Lobo is a recurring artist with MAP and was a founding inspiration for it. MAP is not a co-applicant, a beneficiary or a partner in this project; the applicant is an individual. But the access is real, and it is declared.</p>
 <p>I state the sharper version too: I have an interest in the answer, not merely a route to the subject. A study that confirms this musician's significance also vindicates my own programming. Naming that is not containing it. The following are built into the method, and none of them depends on my good intentions.</p>
-<p><b>Reflexive interviewing.</b> I do not speak Konkani and did not grow up inside either music; what I hold is largely second-hand. I came to this subject with an assumption I have already had to abandon: that a guitarist working out of Goa would not meet the standard of the musicians I had worked with over twenty years in film. That version of things is put to practitioners on camera, and their corrections stay in the film.</p>
+<p><b>Reflexive interviewing.</b> I do not speak Konkani and did not grow up inside either music; what I hold is largely second-hand. I came to this subject with an outsider's assumptions, some of which I have already had to abandon. Those assumptions are put to practitioners on camera, and their corrections stay in the film.</p>
 <p><b>Triangulation.</b> Every claim about lineage, influence or transmission made by Elvis Lobo is tested against at least two other practitioners. Where accounts diverge, the divergence is kept rather than resolved in his favour.</p>
 <p><b>Sampling against access.</b> At least a third of participants are drawn from outside the MAP network, and the roster deliberately includes practitioners who dispute the account of the lineage. The final roster is reported by route of access.</p>
 <p><b>No subject approval over the cut.</b> Elvis Lobo holds no editorial control over the film. Participants hold a right of withdrawal over their own testimony, which is not the same as approval of the whole. This is stated to every participant at the point of consent, and has been stated to him.</p>
 <p><b>Declared stake, not only declared access.</b> The relationship above is stated in the work itself, not only in this application.</p>
 <p><b>External interrogation.</b> The advisor, drawn from outside the Goan working music scene, reads the material twice, after the first sessions in month 5 and before the edit in months 10–11, against a brief fixed in advance: to test whether the account is drifting toward tribute, or toward nostalgia for either the parish years or the party years, and to report that judgement in writing.</p>
 <p><b>Neither system romanticised.</b> The parish system is not presented as a golden age, and trance is neither celebrated nor blamed by default. The research records what Goans say each gave and what each cost, and keeps both.</p>
-<p><b>Falsifiability, and the premise held open.</b> The continuity of the pathway is a proposition. If the material contradicts it, the outcomes follow the material. The central participant's indifference to his own posterity stays in the film, uncorrected. A tribute cannot accommodate its subject saying that the thing being preserved does not matter to him.</p></div></details>
+<p><b>Falsifiability, and the premise held open.</b> The continuity of the pathway is a proposition. If the material contradicts it, the outcomes follow the material. The central participant's own view of legacy stays in the film, uncorrected, even where it questions the reason for making a record at all.</p></div></details>
 <details class="ch"><summary><span class="n">07</span>Ethics</summary><div class="paper"><p>Written informed consent from every participant, in their preferred language, covering research, film and archival use. Right of withdrawal for specific testimony. All recordings returned in copy to the people who gave them. Sensitive material used only by separate explicit permission. Particular care with elderly participants: consent revisited rather than assumed across fifteen months, and arranged with family present where capacity is in any doubt. Where sessions are recorded in private houses, parish spaces or venues, permission is obtained from the owners and the place is left as found.</p>
 <p>Any participant may speak anonymously, and no one is identified with anything they have not agreed to. Tapes and recordings belonging to others are used only with the holder's permission, and rights in commercial recordings are respected; where a track cannot be cleared for the film, it is described in the film or kept in the archive only.</p></div></details>
 <details class="ch"><summary><span class="n">08</span>Motivation</summary><div class="paper"><p>I am not Goan. I arrived in 2019 on a sabbatical from twenty years of filmmaking, intending to stay a season, and stayed for the cross-cultural traffic running through the place: the chance to meet people from all over the world doing serious work, and to exchange something with them. In 2021 I founded the Moving Arts Program, a pro-bono live music platform which now runs six recurring concert series across the state.</p>
 <p>In my experience, most people who come to Goa from outside know one thing about its music: trance. Behind that word is a much older story, of parish schools, choirs, the tiatr and the Mumbai studios, that almost nobody outside Goa has heard.</p>
-<p>I had heard about Elvis Lobo for a long time before I heard him play, and I avoided him on purpose. I had spent two decades working with established music directors and I did not expect a guitarist working out of Goa to meet that standard. I first booked him for one of my own events, largely out of obligation. What I heard took the ground out from under that assumption: improvisations that in several cases were better than the songs they came from, and a player who has never in my hearing performed the same piece the same way twice. I also saw the regard the Goans in that room had for him, of a kind I had not encountered before.</p>
-<p>So I went looking for the record of it. I found that the world's record of music in Goa was trance, and Goa's record of its own players was close to nothing. Even his own catalogue has holes in it: a released album whose singers and composers the man who made it cannot name. When I asked him what he was leaving behind, he told me he owes nothing to anyone, that the music feeds him, and that his legacy is not his concern.</p>
+<p>I had heard about Elvis Lobo for a long time before I heard him play. I had spent two decades working with established music directors, and I came with an outsider's assumptions. I first booked him for one of my own events. What I heard changed my mind: improvisations that in several cases were better than the songs they came from, and a player who has never in my hearing performed the same piece the same way twice. I also saw the regard the Goans in that room had for him, of a kind I had not encountered before.</p>
+<p>So I went looking for the record of it. I found that the world's record of music in Goa was trance, and Goa's record of its own players was close to nothing. Even his own catalogue has gaps: a released album whose singers and composers are no longer known. When I asked him what he was leaving behind, he told me that the music is what sustains him, and that legacy is not why he plays.</p>
 <p>I came to him as a sceptic and was converted by the playing; that is a different position from advocacy, and I intend to keep testing it rather than defending it. I do not speak Konkani and did not grow up inside this music; what I hold is largely hearsay. That is a working condition of the research rather than a disclaimer about it. And the comparison I brought with me is doing real work: I spent two decades in Telugu cinema, where music is a job people do, and arrived somewhere it is something people are. I noticed the question because I came from outside it.</p>
 <p>I am a filmmaker rather than a scholar, proposing to do a researcher's work with a filmmaker's instruments. What I want to make is a film about how music is passed on and what changes in the passing, on one coast where it happened two ways at once: not a lecture with music underneath, but a set of rooms in which musicians are asked to show what they cannot say, and the camera stays long enough to find out whether they can. I am not anxious about what it will turn up. It is a finding journey, and its outcome has to be accepted whatever it is. The case for doing it now is not only that people age and tapes rot. It is that a record made four years ago has already lost the names of the people on it.</p></div></details>
 <details class="ch"><summary><span class="n">09</span>Speculated outcomes</summary><div class="paper"><p>Each outcome is designed to reach a different kind of public: a festival and online audience for the film, a research and archival readership for the collection and the survey, and the Goan listening community for the screening and baithak.</p>
@@ -608,7 +634,7 @@ button.btn{width:100%;cursor:pointer;}
 
     <section id="faq">
       <h2>QUESTIONS</h2>
-      <details><summary>Can I give money instead?</summary><p>No. We are not raising money. We are looking for memories: photos, tapes, videos, papers, stories and people.</p></details><details><summary>Is my old photo or tape good enough?</summary><p>Send it. Blurry photos, unlabelled cassettes and half-remembered names are exactly what gets lost. Tell us what you know, even if it isn't much.</p></details><details><summary>Do I have to give you the original?</summary><p>No. The original stays yours. Tapes and papers are copied where they sit whenever possible, and you get a copy of what we record or copy from you.</p></details><details><summary>How will I be credited?</summary><p>The way you ask: your name, your family's name or your band's name. It goes on this page, and with your material wherever we use it: the film, the photo essay or the archive. You can also stay anonymous.</p></details><details><summary>Will everything be used in the film?</summary><p>No. The film is 25 minutes. Material that doesn't fit can still go into the archive if you agree, with your name attached.</p></details><details><summary>Can I change my mind?</summary><p>Yes. Nothing is used without your written permission, and you can withdraw what you gave.</p></details><details><summary>Do I have to be Goan?</summary><p>No. If you played, danced, recorded, taught or lived around music in Goa, we want to hear from you, wherever you are now.</p></details>
+      <details><summary>Is my old photo or tape good enough?</summary><p>Send it. Blurry photos, unlabelled cassettes and half-remembered names are exactly what gets lost. Tell us what you know, even if it isn't much.</p></details><details><summary>Do I have to give you the original?</summary><p>No. The original stays yours. Tapes and papers are copied where they sit whenever possible, and you get a copy of what we record or copy from you.</p></details><details><summary>How will I be credited?</summary><p>The way you ask: your name, your family's name or your band's name. It goes on this page, and with your material wherever we use it: the film, the photo essay or the archive. You can also stay anonymous.</p></details><details><summary>Will I be compensated?</summary><p>If you want to be, yes. Tick the box in the form, and we will agree it with you before anything is used.</p></details><details><summary>Will everything be used in the film?</summary><p>No. The film is 25 minutes. Material that doesn't fit can still go into the archive if you agree, with your name attached.</p></details><details><summary>Can I change my mind?</summary><p>Yes. Nothing is used without your written permission, and you can withdraw what you gave.</p></details><details><summary>Do I have to be Goan?</summary><p>No. If you played, danced, recorded, taught or lived around music in Goa, we want to hear from you, wherever you are now.</p></details>
       <a class="btn" style="margin-top:14px" href="#share" onclick="mapTrack('goa_sound_cta',{from:'faq'})">SHARE WHAT YOU HAVE</a>
       <button class="btn ghost" type="button" id="sh">SEND THIS PAGE TO SOMEONE</button>
     </section>
@@ -621,19 +647,94 @@ button.btn{width:100%;cursor:pointer;}
 </div>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i);}, f=$("sf");
-  function msg(){
-    var k=[].map.call(f.querySelectorAll("input[name=k]:checked"),function(x){return x.value;}), t=$("t").value.trim(), n=$("n").value.trim(), c=$("c").value.trim();
-    if(!k.length && !t){ $("e").textContent="Pick what you have, or tell us about it."; $("t").focus(); return null; }
-    if(!n){ $("e").textContent="Please add your name."; $("n").focus(); return null; }
-    $("e").textContent="";
-    return {k:k, text:"Hi! This is for the film THE GOA SOUND.\n\nI have: "+(k.join(", ")||"a story")+(t?"\nAbout it: "+t:"")+"\nMy name: "+n+(c?"\nCredit me as: "+c:"")};
+  var SCRIPT_URL = "";   /* the web app link (ends in /exec). While it is empty the form uses WhatsApp and email. */
+  var $=function(i){return document.getElementById(i);}, f=$("sf"), MAX=20*1024*1024, MAXN=12, picked=[], sid=newId(), saved=false, sending=false;
+  var EXT=/\.(jpe?g|png|webp|gif|heic|heif|tiff?|bmp|mp3|m4a|aac|wav|ogg|oga|opus|flac|amr|aiff?|mp4|mov|m4v|3gp|webm|avi|mkv|mpe?g|pdf|docx?|odt|rtf|txt)$/i;
+  if(SCRIPT_URL) $("share").className="sc";
+  function newId(){ var a=new Uint8Array(12); crypto.getRandomValues(a); return [].map.call(a,function(x){return ("0"+x.toString(16)).slice(-2);}).join(""); }
+  function v(i){ return $(i).value.trim(); }
+  function kinds(){ return [].map.call(f.querySelectorAll("input[name=k]:checked"),function(x){return x.value;}); }
+  function say(t,at){ $("e").textContent=t; if(at) $(at).focus(); return null; }
+  function mb(n){ return n<1048576 ? Math.max(1,Math.round(n/1024))+" KB" : (n/1048576).toFixed(1)+" MB"; }
+
+  /* ---------- files ---------- */
+  function draw(){
+    var ul=$("list"); ul.textContent="";
+    picked.forEach(function(p,i){
+      var li=document.createElement("li"), a=document.createElement("span"), b=document.createElement("span"); a.className="nm"; a.textContent=p.file.name; b.className="st"+(p.bad?" bad":""); b.textContent=p.bad||p.st||mb(p.file.size); li.appendChild(a); li.appendChild(b);
+      if(!sending && !p.ok && !saved){ var x=document.createElement("button"); x.type="button"; x.textContent="Remove"; x.setAttribute("aria-label","Remove "+p.file.name); x.onclick=function(){ picked.splice(i,1); draw(); }; li.appendChild(x); }
+      ul.appendChild(li);
+    });
   }
+  $("files").addEventListener("change",function(){
+    var no=[]; [].forEach.call(this.files,function(x){
+      if(picked.some(function(p){return p.file.name===x.name && p.file.size===x.size && p.file.lastModified===x.lastModified;})) return;
+      if(picked.length>=MAXN) no.push(x.name+": 12 files is the most at one time. Send the rest after this.");
+      else if(!EXT.test(x.name)) no.push(x.name+": this kind of file can't be sent here.");
+      else if(x.size>MAX) no.push(x.name+": over 20 MB. Paste a link to it below, or send it on WhatsApp.");
+      else if(!x.size) no.push(x.name+": this file is empty.");
+      else picked.push({file:x});
+    });
+    this.value=""; say(no.join(" ")); draw();
+  });
+  function b64(file){ return new Promise(function(yes,no){ var r=new FileReader(); r.onload=function(){ yes(String(r.result).replace(/^data:[^,]*,/,"")); }; r.onerror=no; r.readAsDataURL(file); }); }
+  function post(o,ms){
+    var c=window.AbortController?new AbortController():null, t=c&&setTimeout(function(){c.abort();},ms), body=JSON.stringify(o);
+    return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body,signal:c?c.signal:undefined}).then(function(r){return r.text();}).then(function(x){clearTimeout(t);return JSON.parse(x);},function(e){clearTimeout(t);throw e;});
+  }
+  /* The same ID goes along each time, so trying again never saves anything twice. */
+  function send(o,ms){ return post(o,ms).catch(function(){ return new Promise(function(y){setTimeout(y,2500);}).then(function(){return post(o,ms);}); }); }
+  window.addEventListener("beforeunload",function(e){ if(sending){ e.preventDefault(); e.returnValue=""; } });
+
   f.addEventListener("submit",function(ev){
-    ev.preventDefault(); var m=msg(); if(!m) return;
+    ev.preventDefault(); if(sending) return; if(!SCRIPT_URL) return whatsapp();
+    var k=kinds();
+    if(!k.length && !v("about") && !picked.length && !v("link")) return say("Pick what you have, add a file, or tell us about it.","about");
+    if(v("link") && !/^https?:\/\/[^\s"'<>]{4,}$/.test(v("link"))) return say("The link should start with https://","link");
+    if(!v("name")) return say("Please add your name.","name");
+    if(v("phone").replace(/\D/g,"").length<7) return say("Please add a phone number we can reach you on.","phone");
+    if(v("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return say("This email doesn't look right.","email");
+    if(!$("consent").checked) return say("Please tick the permission box.","consent");
+    say(""); sending=true; $("go").disabled=true; $("go").textContent="SENDING… KEEP THIS PAGE OPEN"; draw();
+    mapTrack("goa_sound_share",{method:"form",kinds:k.join(","),files:picked.length});
+    var up=true;
+    (saved ? Promise.resolve({ok:true}) : send({step:"share",sid:sid,kinds:k,about:v("about"),link:v("link"),name:v("name"),phone:v("phone"),email:v("email"),credit:v("credit"),pay:$("pay").checked,consent:true,website:$("website").value,files:picked.length},60000))
+    .then(function(r){
+      if(!r.ok) throw r; saved=true; if(r.canUpload===false) up=false;
+      return picked.reduce(function(q,p,i){ return q.then(function(){
+        if(p.ok) return; if(!up){ p.bad="Not sent"; return; }
+        p.bad=""; p.st="Sending…"; draw();
+        return b64(p.file).then(function(x){ return send({step:"file",sid:sid,i:i+1,name:p.file.name,type:p.file.type,data:x},300000); })
+          .then(function(r){ if(r.ok){ p.ok=true; p.st="Sent ✓"; } else p.bad=r.error||"Not sent"; },function(){ p.bad="Not sent"; }).then(draw);
+      }); },Promise.resolve());
+    }).then(function(){
+      stop(); var left=picked.filter(function(p){return !p.ok;}).length;
+      if(left){ mapTrack("goa_sound_share_partial",{left:left}); say("We have your details, but "+left+(left===1?" file":" files")+" didn't go through. Press the button to try again, or send "+(left===1?"it":"them")+" on WhatsApp."); return; }
+      mapTrack("goa_sound_share_done"); f.hidden=true; $("done").hidden=false;
+      $("dT").textContent="Thank you, "+v("name")+". We have it."; $("dP").textContent=(picked.length?picked.length+(picked.length===1?" file is":" files are")+" safe in our private folder. ":"")+"We will contact you on "+v("phone")+" before using anything.";
+      $("done").scrollIntoView({block:"center"}); $("done").focus({preventScroll:true});
+    }).catch(function(r){
+      stop(); if(r && r.field && $(r.field)) return say(r.error,r.field);
+      mapTrack("goa_sound_share_failed"); say((r && r.code==="busy" ? "We've had a lot of messages today. " : "We couldn't reach our desk. ")+"Your answers are still here: press the button again, or tap SEND ON WHATSAPP.");
+    });
+  });
+  function stop(){ sending=false; $("go").disabled=false; $("go").textContent="SEND TO THE FILM"; draw(); }
+  $("more").addEventListener("click",function(){ picked=[]; sid=newId(); saved=false; [].forEach.call(f.querySelectorAll("input[name=k]"),function(x){x.checked=false;}); $("about").value=$("link").value=""; draw(); $("done").hidden=true; f.hidden=false; $("share").scrollIntoView(); });
+
+  /* ---------- WhatsApp or email ---------- */
+  function msg(){
+    var k=kinds();
+    if(!k.length && !v("about")) return say("Pick what you have, or tell us about it.","about");
+    if(!v("name")) return say("Please add your name.","name");
+    say("");
+    return {k:k,text:"Hi! This is for the film THE GOA SOUND.\n\nI have: "+(k.join(", ")||"a story")+(v("about")?"\nAbout it: "+v("about"):"")+(v("link")?"\nLink: "+v("link"):"")+"\nMy name: "+v("name")+(v("credit")?"\nCredit me as: "+v("credit"):"")+($("pay").checked?"\nI would like to be compensated.":"")};
+  }
+  function whatsapp(){
+    var m=msg(); if(!m) return;
     mapTrack("goa_sound_share",{method:"whatsapp",kinds:m.k.join(",")});
     var u="https://wa.me/919849690077?text="+encodeURIComponent(m.text), w=window.open(u,"_blank"); if(w) w.opener=null; else location.href=u;
-  });
+  }
+  $("wa").addEventListener("click",whatsapp);
   $("em").addEventListener("click",function(){
     var m=msg(); if(!m) return;
     mapTrack("goa_sound_share",{method:"email",kinds:m.k.join(",")});
