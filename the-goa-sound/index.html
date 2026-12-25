@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d0d12">
-<title>The Goa Sound: Help Us Make the Film | MAP</title>
-<meta name="description" content="A film and open archive about Goan music and Goa trance. Got old photos, tapes, videos, stories or contacts? Share them and be credited in the project. Only memories and archives.">
+<title>The Goa Sound: Film &amp; Archive of Goan Music and Goa Trance</title>
+<meta name="description" content="A documentary and open archive on Goan music and Goa trance. Share old photos, tapes, videos or stories from Goa and be credited in the project.">
 <link rel="canonical" href="https://movingartsprogram.com/the-goa-sound/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -68,7 +68,15 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
   {
    "@type": "WebPage",
    "@id": "https://movingartsprogram.com/the-goa-sound/",
-   "name": "The Goa Sound: help us make the film",
+   "name": "The Goa Sound: film and archive of Goan music and Goa trance",
+   "datePublished": "2026-12-25",
+   "dateModified": "2026-12-25",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "Moving Arts Program",
+    "url": "https://movingartsprogram.com/"
+   },
    "url": "https://movingartsprogram.com/the-goa-sound/",
    "primaryImageOfPage": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-poster.jpg",
    "about": {
@@ -76,15 +84,58 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
    }
   },
   {
-   "@type": "CreativeWork",
+   "@type": "Movie",
    "@id": "https://movingartsprogram.com/the-goa-sound/#film",
    "name": "The Goa Sound",
    "description": "A 25-minute documentary and open archive, in the making, about two musics on one coast: the Goan lineage of parish school, choir, tiatr and Mumbai studio, and Goa trance.",
    "creativeWorkStatus": "In production from January 2027",
-   "creator": {
-    "@type": "Person",
-    "name": "Prashant Kumar"
+   "disambiguatingDescription": "A documentary film and archive project (2027-28), not the 2014 album of the same name by Elvis Lobo.",
+   "duration": "PT25M",
+   "genre": "Documentary",
+   "countryOfOrigin": {
+    "@type": "Country",
+    "name": "India"
    },
+   "locationCreated": {
+    "@type": "Place",
+    "name": "Goa, India"
+   },
+   "director": {
+    "@type": "Person",
+    "name": "Prashant Kumar",
+    "jobTitle": "Filmmaker",
+    "url": "https://movingartsprogram.com/"
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Music of Goa",
+     "sameAs": "https://en.wikipedia.org/wiki/Music_of_Goa"
+    },
+    {
+     "@type": "Thing",
+     "name": "Goa trance",
+     "sameAs": "https://en.wikipedia.org/wiki/Goa_trance"
+    },
+    {
+     "@type": "Thing",
+     "name": "Tiatr",
+     "sameAs": "https://en.wikipedia.org/wiki/Tiatr"
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "Person",
+     "name": "Elvis Lobo",
+     "url": "https://movingartsprogram.com/elvis-lobo/"
+    },
+    {
+     "@type": "Organization",
+     "name": "India Foundation for the Arts",
+     "url": "https://indiaifa.org/",
+     "sameAs": "https://en.wikipedia.org/wiki/India_Foundation_for_the_Arts"
+    }
+   ],
    "image": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-poster.jpg",
    "inLanguage": [
     "en",
@@ -149,6 +200,14 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "No. If you played, danced, recorded, taught or lived around music in Goa, we want to hear from you, wherever you are now."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this the same as Elvis Lobo's album?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The Goa Sound (2014) is an album by Elvis Lobo. This is a documentary film and archive with the same name, and whose sound that name belongs to is one of the questions it asks."
      }
     }
    ]
@@ -361,8 +420,15 @@ section{padding-top:26px;}
 section:first-of-type{padding-top:26px;}
 section > h2{margin-bottom:10px;}
 .top{display:grid;gap:14px;}
-.top picture img{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:var(--r-md);box-shadow:0 12px 26px rgba(0,0,0,.6);}
+.top picture img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:var(--r-md);box-shadow:0 12px 26px rgba(0,0,0,.6);}
 h1{font-size:clamp(34px,10vw,46px);line-height:1;color:var(--cream);text-shadow:none;margin-bottom:8px;}
+section > h2{font-size:clamp(13px,3.6vw,15px);line-height:1.5;}
+.tb-home{display:inline-flex;align-items:center;min-height:40px;padding:2px 16px;}
+.top .after{margin-top:14px;} .top .btn:first-of-type{margin-top:4px;}
+.jump{margin-top:14px;gap:7px;} .jump a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:18px;}
+.ch h3,summary h3{display:inline;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit;margin:0;}
+.shut{display:block;margin:4px auto 12px;min-height:44px;padding:8px 20px;border-radius:99px;border:1px solid #a81f4e;background:none;color:#a81f4e;font:bold 12px Tahoma,Arial,sans-serif;letter-spacing:1px;cursor:pointer;}
+.btn.ghost{font-size:11px;} .foot > a{display:inline-block;padding:11px 0;}
 .lead{font-size:22px;line-height:1.25;color:var(--sun);margin:0 0 8px;}
 .btn{font-size:12px;}
 .stripe{height:9px;border-radius:9px;margin:16px 0 0;background:linear-gradient(180deg,var(--sun) 0 33.3%,var(--coral) 33.3% 66.6%,#c22a5f 66.6%);}
@@ -403,7 +469,9 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
 .files{list-style:none;padding:0;margin:0;} .files li{display:flex;gap:10px;align-items:center;margin:6px 0 0;font-size:18px;line-height:1.2;}
 .files .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .files .st{color:var(--sun);white-space:nowrap;} .files .bad{color:#ffb3a0;white-space:normal;}
 .files button{font:18px 'VT323',monospace;color:#cfe9cf;background:none;border:1px solid #3d7a3d;border-radius:99px;min-height:36px;padding:4px 12px;cursor:pointer;}
-.tick{display:flex;gap:11px;align-items:flex-start;margin:0 0 14px;font-size:19px;line-height:1.25;cursor:pointer;} .tick input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--phos);}
+.tick{display:flex;gap:11px;align-items:flex-start;margin:0 0 14px;font-size:19px;line-height:1.25;cursor:pointer;} .tick input{-webkit-appearance:none;appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid #5aa05a;border-radius:7px;background:#030803;cursor:pointer;}
+.tick input:checked{border-color:var(--phos);background:var(--phos) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%230a1f0a' stroke-width='2.6'/%3E%3C/svg%3E") center/20px no-repeat;}
+.tick input:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;}
 [hidden],.nosc .up,.sc .wa-only{display:none!important;} .sc #wa{background:transparent;color:var(--phos);border-color:var(--phos-line);box-shadow:none;font-size:10px;}
 #done .big{font-family:Oswald,sans-serif;font-weight:600;font-size:26px;line-height:1.15;color:var(--cream);} #done:focus{outline:none;}
@@ -439,16 +507,17 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
   <div class="lcd">
 
     <div class="top">
-      <picture><source srcset="/the-goa-sound/the-goa-sound-poster.webp" type="image/webp"><img src="/the-goa-sound/the-goa-sound-poster.jpg" width="1080" height="1350" fetchpriority="high" alt="Poster: a cassette labelled The Goa Sound in front of guitarist Elvis Lobo. A film by Prashant Kumar with Elvis Lobo."></picture>
+      <picture><source srcset="/the-goa-sound/the-goa-sound-poster-640.webp 640w, /the-goa-sound/the-goa-sound-poster.webp 1080w" sizes="300px" type="image/webp"><img src="/the-goa-sound/the-goa-sound-poster.jpg" width="1080" height="1350" fetchpriority="high" alt="Poster: a cassette labelled The Goa Sound in front of guitarist Elvis Lobo. A film by Prashant Kumar with Elvis Lobo."></picture>
       <div>
         <h1>The Goa Sound</h1>
-        <p class="lead">Two musics. One coast. A film Goa helps to make.</p>
-        <p>Got an old photo, a cassette, a video, a story, or the number of someone who was there? Share it with us. <strong>You will be credited in the project, and compensated if you want to.</strong></p>
-        <p style="color:var(--sun)">Only memories and archives.</p>
+        <p class="lead">A film and archive on Goan music and Goa trance, made with your memories.</p>
         <a class="btn" href="#share" onclick="mapTrack('goa_sound_cta',{from:'hero'})">SHARE WHAT YOU HAVE</a>
+        <p class="after">Got an old photo, a cassette, a video, a story, or the number of someone who was there? Share it with us. <strong>You will be credited in the project, and compensated if you want to.</strong></p>
+        <p style="color:var(--sun)">Only memories and archives.</p>
         <a class="btn ghost" href="#proposal" onclick="mapTrack('goa_sound_cta',{from:'hero_proposal'})">READ THE FULL PROPOSAL</a>
       </div>
     </div>
+    <nav class="jump" aria-label="On this page"><a href="#film">The film</a><a href="#looking">What we need</a><a href="#credit">Your credit</a><a href="#ifa">Who is behind it</a><a href="#timeline">Timeline</a><a href="#faq">Questions</a></nav>
     <div class="stripe" aria-hidden="true"></div>
     <div class="ab-stats">
       <div class="ab-stat"><b>25</b><span>minute film</span></div>
@@ -458,13 +527,14 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
 
     <section id="film">
       <h2>WHAT IS THE FILM?</h2>
+      <p><strong>The Goa Sound is a 25-minute documentary and an open archive by Prashant Kumar</strong>, made in Goa from January 2027 to March 2028, about two kinds of music: the Goan tradition and Goa trance.</p>
       <p>One coast held two ways of passing music on. Both left much of who made what unrecorded.</p>
       <div class="two">
         <div class="ab-box"><p class="ab-tag o">SIDE A: THE PARISH SCHOOL</p><p>Children learned to read music in parish and church schools. They played in choirs, feast bands and tiatrs, then in hotels and Mumbai's film studios. Much of that work <strong>never carried their names</strong>.</p></div>
         <div class="ab-box"><p class="ab-tag m">SIDE B: THE TRANCE PARTY</p><p>Travellers brought bands, then DJs with cassettes, copied from hand to hand with no labels. By the early 1990s it had a name the world knows: <strong>Goa trance</strong>.</p></div>
       </div>
       <p style="margin-top:12px">So whose is "the Goa Sound"? We don't know yet. The film asks musicians to <strong>play the answer</strong> instead of explaining it.</p>
-      <p>Guitarist <a href="/elvis-lobo/" onclick="mapTrack('goa_sound_link',{to:'elvis'})">Elvis Lobo</a>, from Saligao, stands where the two meet. He is the door into the story, not the whole of it. The film is directed by Prashant Kumar.</p>
+      <p>Guitarist <a href="/elvis-lobo/" onclick="mapTrack('goa_sound_link',{to:'elvis'})">Elvis Lobo</a>, from Saligao, stands where the two meet. He is the door into the story, not the whole of it.</p>
     </section>
 
     <section id="why">
@@ -498,13 +568,13 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
     <section id="share" class="nosc">
       <h2>SHARE WHAT YOU HAVE</h2>
       <div class="ab-box">
-        <p class="up">Upload it here and it goes <strong>straight to our private folder</strong>. Nobody else sees it.</p>
+        <p class="up">Upload it here and it goes <strong>straight to our private folder</strong>. Only the film team sees it.</p>
         <p class="wa-only">Fill this in and WhatsApp opens with your message ready. <strong>Add your photos, videos or a voice note there</strong>, then send.</p>
         <form id="sf" novalidate>
           <fieldset class="f"><legend>What do you have?</legend><div class="chips">
             <label><input type="checkbox" name="k" value="Photos"><span>Photos</span></label><label><input type="checkbox" name="k" value="Tapes or records"><span>Tapes or records</span></label><label><input type="checkbox" name="k" value="Video"><span>Video</span></label><label><input type="checkbox" name="k" value="Papers"><span>Papers</span></label><label><input type="checkbox" name="k" value="A story"><span>A story</span></label><label><input type="checkbox" name="k" value="A contact"><span>A contact</span></label>
           </div></fieldset>
-          <div class="f"><label for="about">Tell us about it</label><textarea id="about" rows="4" maxlength="3000" placeholder="Who, where, roughly when"></textarea></div>
+          <div class="f"><label for="about">Tell us about it</label><textarea id="about" rows="3" maxlength="3000" placeholder="Who, where, roughly when"></textarea></div>
           <div class="f up"><span class="lb" id="fl">Add files</span>
             <label class="pick"><input type="file" id="files" multiple aria-labelledby="fl" accept="image/*,audio/*,video/*,.pdf,.doc,.docx,.odt,.rtf,.txt,.heic,.heif"><span>+ CHOOSE PHOTOS, VIDEOS, AUDIO OR PAPERS</span></label>
             <ul id="list" class="files"></ul>
@@ -530,11 +600,10 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
     <section id="credit">
       <h2>YOUR NAME STAYS ON IT</h2>
       <div class="two">
-        <div class="ab-box"><p class="ab-tag y">FULL CREDIT</p><p>Everyone who helps is named on this page. If we use your material in the film, photo essay or archive, <strong>your credit goes with it</strong>.</p></div>
+        <div class="ab-box"><p class="ab-tag y">FULL CREDIT, OR ANONYMOUS</p><p>Everyone who helps is named on this page. If we use your material in the film, photo essay or archive, <strong>your credit goes with it</strong>. Prefer no name? Just say so.</p></div>
         <div class="ab-box"><p class="ab-tag y">COMPENSATED IF YOU WANT TO</p><p>Tick the box in the form. We <strong>agree it with you first</strong>, before anything is used.</p></div>
         <div class="ab-box"><p class="ab-tag y">STILL YOURS</p><p>Originals stay with you. We work from copies, and copies of what we record or digitise <strong>come back to you</strong>.</p></div>
         <div class="ab-box"><p class="ab-tag y">ONLY WITH YOUR YES</p><p>Nothing is used without your <strong>written permission</strong>. You can withdraw what you gave.</p></div>
-        <div class="ab-box"><p class="ab-tag y">ANONYMOUS IS FINE</p><p>Tell us, and your name stays off. The story still counts.</p></div>
       </div>
     </section>
 
@@ -555,7 +624,7 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
     <section id="proposal">
       <h2>THE FULL PROPOSAL</h2>
       <p><strong>The Goa Sound: an enquiry into how Goan music is carried, altered and lost, from the parish school to the trance party.</strong> By Prashant Kumar, for the Arts Research programme, India Foundation for the Arts. Tap a chapter to read it.</p>
-      <details class="ch"><summary><span class="n">01</span>The proposition</summary><div class="paper"><p>In November 2018 the Goa label Jazz Goa released a six-track album called <i>Elvis Lobo and friends</i>. Its own sleeve note explains what it is: material the guitarist Elvis Lobo recorded in the studio with whoever happened to be around, shelved for one reason or another, and left on a forgotten drive. It also says that the names of the singers and the composers are no longer known.</p>
+      <details class="ch"><summary><span class="n">01</span><h3>The proposition</h3></summary><div class="paper"><p>In November 2018 the Goa label Jazz Goa released a six-track album called <i>Elvis Lobo and friends</i>. Its own sleeve note explains what it is: material the guitarist Elvis Lobo recorded in the studio with whoever happened to be around, shelved for one reason or another, and left on a forgotten drive. It also says that the names of the singers and the composers are no longer known.</p>
 <p>Not the performers only. The writers. Somebody made those tunes, and the record of who has gone.</p>
 <p>Four years earlier the same musician had released <i>The Goa Sound</i>, an album with more than twenty-five players, all named. The distance between those two records is not a story about one musician or one studio. It is how Goan music disappears, caught in the act, four years apart, with everyone involved still alive and reachable.</p>
 <p>Ask him about it and he is at ease. It is the music that sustains him, he says, not the thought of a legacy.</p>
@@ -565,8 +634,8 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
 <p>So one coast held two ways of passing music on. One was built in: the parish school, the choir, the tiatr, the circuit to Mumbai, music passed from teacher to student and from ear to ear. The other was portable: the cassette, copied and re-cut by visitors. Both changed every time they were passed on. Both left much of who made what unrecorded. And one name, "the Goa Sound", now has three claims on it: an older Goan lineage that never had a name, Elvis Lobo's sessions and his 2014 album, and a world music made largely by visitors.</p>
 <p>The research proposed here does not set out to settle whose sound it is by assertion. It sets out to find out, in rooms with instruments and tape decks running, how this music is passed on, what changes in the passing, whether the two systems touched at all and, if they did, what each did to the other, and how a tradition that wrote almost nothing down kept anything at all.</p>
 <p>Elvis Lobo is the spine of the enquiry: subject, collaborator and interlocutor. He comes from Saligao, started in a Goan rock band and credits Goa's old beat shows; his group, the Goatika Creative Lab, has played psytrance festivals abroad such as Ozora in Hungary and Antaris in Germany. He stands where the two systems meet. His playing, network, memory and archive are how the wider lineage is reached, and he has consented to that role. He is the door, not the boundary.</p>
-<p>I hold the continuity of the pathway as a proposition to be tested, not a finding to be illustrated. It may turn out that what this generation plays has little to do with what the arrangers and club players carried, that the two systems barely touched, or that "the Goa Sound" joins things that do not belong together. Each of those outcomes is a result, and each of them is a film.</p></div></details>
-<details class="ch"><summary><span class="n">02</span>Research questions</summary><div class="paper"><p>Four questions. Each is written so that the answer can come out more than one way, and it matters which way it comes out. Each is attached to a procedure carried out on camera with instruments or tapes present, because these are questions about playing and listening, and they cannot be settled by asking people to describe what they do.</p>
+<p>I hold the continuity of the pathway as a proposition to be tested, not a finding to be illustrated. It may turn out that what this generation plays has little to do with what the arrangers and club players carried, that the two systems barely touched, or that "the Goa Sound" joins things that do not belong together. Each of those outcomes is a result, and each of them is a film.</p><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
+<details class="ch"><summary><span class="n">02</span><h3>Research questions</h3></summary><div class="paper"><p>Four questions. Each is written so that the answer can come out more than one way, and it matters which way it comes out. Each is attached to a procedure carried out on camera with instruments or tapes present, because these are questions about playing and listening, and they cannot be settled by asking people to describe what they do.</p>
 <p><b>a. Whose "Goa Sound"?</b></p>
 <p>Practitioners disagree about the phrase in this project's own title. Elvis Lobo uses it for his sessions and his 2014 album. Others hold that the music he was naming existed long before the name. And the wider world already uses the phrase for trance. Is there a shared way of playing, harmonic, rhythmic or instrumental, that you can hear running from the parish-school and tiatr players through the hotel and club generation to the musicians working now? Or does the term group people who shared a training route and a labour market rather than a style? And what happened to a local name when a global music took it first? Does trance carry anything Goan in it, or only the place name?</p>
 <p><i>How it is tested.</i> Play-don't-explain sessions. Practitioners are asked to play the thing rather than define it, individually, on camera, without conferring, and the recordings are then played back to the players together. If a shared practice exists it will be audible in what they reach for unprompted. If it does not, the differences will be just as audible. Alongside, in the listening sessions described in §1.4, practitioners are asked whether they ever heard trance at all. If many older Goan musicians did not, a music named after Goa that much of Goa never heard is itself a finding about whose label this is. An enquiry prepared to take apart its own title is not advocacy.</p>
@@ -578,10 +647,10 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
 <p><i>How it is tested.</i> Transmission sessions: a piece is passed by ear from an older player to a younger one on camera, without notation, and both performances are recorded and compared, so the drift is heard rather than described. Where a single tune survives in several memories, the versions are recorded back to back. Tape sessions: where party-era cassettes survive, they are compared and played back to the people who made, carried or danced to them. Alongside, the surviving record of both musics is surveyed for what it does and does not carry, including recordings such as the 2018 release whose performers and composers are no longer known. Whether such material can have its names put back is part of the finding.</p>
 <p><b>d. Who is documentation for?</b></p>
 <p>Asked what he was leaving behind as a recorded legacy, Elvis Lobo answered that the music is what sustains him, and that legacy is not why he plays. He is not opposed to recording; he has made records and built a platform for other musicians to make them. Posterity is simply not his reason for making music. If documentation serves a society rather than an individual practitioner, then the interest served is the archive's, the institution's and the researcher's, not necessarily the musician's. The visitors' music has its place in the world's encyclopedias; the Goan players who carried the older lineage are, for the most part, unnamed there. A project premised on rescuing a tradition has to be able to say who is being rescued, and by whom.</p>
-<p><i>How it is tested.</i> By putting the question to every participant on camera (when you are gone, what should be left, and who is it for?) and by keeping the disagreement in the work rather than resolving it. The answers are not expected to agree, and the film does not adjudicate between them.</p></div></details>
-<details class="ch"><summary><span class="n">03</span>What exists already</summary><div class="paper"><p>The Mumbai end of the Goan story has been told, from the destination: Naresh Fernandes's <i>Taj Mahal Foxtrot: The Story of Bombay's Jazz Age</i> (2012) and Gregory D. Booth's <i>Behind the Curtain: Making Music in Mumbai's Film Studios</i> (Oxford University Press, 2008). The tiatr is documented by André Rafael Fernandes (<i>When the curtains rise…</i>, 2010), and Susana Sardo of the University of Aveiro has studied Goan music since 1987. Goa trance has its own literature, written from the visitors' side: Arun Saldanha's <i>Psychedelic White</i> (2007), Anthony D'Andrea's <i>Global Nomads</i> (2007), Graham St John's <i>Global Tribe</i> (2012) and Dave Mothersole on the cassette DJs (<i>Dancecult</i>, 2012).</p>
-<p>What is missing is the layer in between: the Goan players who moved between the parish, the tiatr, Mumbai and the season, and who are still working. Desk searches in August and December 2026 found no study of what trance meant for Goan musicians, no catalogue of parish music holdings, and no survey of the tapes that survive from the party years. An absence that has been searched for is a finding, and this project reports only that kind.</p></div></details>
-<details class="ch"><summary><span class="n">04</span>How the research will be done</summary><div class="paper"><p>The method is the shoot. Nothing below is preparation for filming; the filming is how the questions get answered. The research is conducted entirely within Goa, over fifteen months of continuous fieldwork rather than a small number of visits.</p>
+<p><i>How it is tested.</i> By putting the question to every participant on camera (when you are gone, what should be left, and who is it for?) and by keeping the disagreement in the work rather than resolving it. The answers are not expected to agree, and the film does not adjudicate between them.</p><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
+<details class="ch"><summary><span class="n">03</span><h3>What exists already</h3></summary><div class="paper"><p>The Mumbai end of the Goan story has been told, from the destination: Naresh Fernandes's <i>Taj Mahal Foxtrot: The Story of Bombay's Jazz Age</i> (2012) and Gregory D. Booth's <i>Behind the Curtain: Making Music in Mumbai's Film Studios</i> (Oxford University Press, 2008). The tiatr is documented by André Rafael Fernandes (<i>When the curtains rise…</i>, 2010), and Susana Sardo of the University of Aveiro has studied Goan music since 1987. Goa trance has its own literature, written from the visitors' side: Arun Saldanha's <i>Psychedelic White</i> (2007), Anthony D'Andrea's <i>Global Nomads</i> (2007), Graham St John's <i>Global Tribe</i> (2012) and Dave Mothersole on the cassette DJs (<i>Dancecult</i>, 2012).</p>
+<p>What is missing is the layer in between: the Goan players who moved between the parish, the tiatr, Mumbai and the season, and who are still working. Desk searches in August and December 2026 found no study of what trance meant for Goan musicians, no catalogue of parish music holdings, and no survey of the tapes that survive from the party years. An absence that has been searched for is a finding, and this project reports only that kind.</p><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
+<details class="ch"><summary><span class="n">04</span><h3>How the research will be done</h3></summary><div class="paper"><p>The method is the shoot. Nothing below is preparation for filming; the filming is how the questions get answered. The research is conducted entirely within Goa, over fifteen months of continuous fieldwork rather than a small number of visits.</p>
 <p><b>Play-don't-explain sessions.</b> Practitioners are asked to play "the Goa Sound" rather than describe it, individually and without conferring, then brought together to hear each other and respond. Recorded multitrack with separate stems retained. This tests question (a) and is the film's central musical sequence.</p>
 <p><b>Listening sessions.</b> Each set of recordings goes to the people who lived with it. Old Goan recordings (choir, tiatr, band and film-studio material) are played back to the older musicians who made or grew up with that music. Party-era tapes are played to those who were around the parties: Goans who worked the season in shacks, sound crews and tourist venues, younger Goan players who came up through the trance circuit, and people from the party years still living in Goa. What do they recognise? Who do they name? What did it change for them? The older musicians are also asked whether they heard trance at all; if most did not, that is recorded as a finding, not assumed. This serves questions (a), (b) and (c).</p>
 <p><b>Transmission and tape sessions.</b> A piece is passed by ear from an older player to a younger one on camera, without notation; both performances are recorded and compared. Where a tune survives in several memories, the versions are recorded back to back. Alongside, where party-era tapes survive, they are compared and played back to the people who made or carried them. This tests question (c).</p>
@@ -592,16 +661,16 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
 <p><b>Private archival recovery.</b> Photographs, cassettes, reels, choir and band books, tiatr song sheets, party flyers, session paperwork and correspondence held by practitioners, families and collectors, deteriorating in domestic storage. Elvis Lobo's own holdings are the first site. Digitised where they sit; copies returned to owners. Uncredited recordings, including the shelved material released in 2018 and unlabelled party tapes, are played back to people who may be able to identify who is on them. Any names recovered are attached to the sound and deposited with it.</p>
 <p><b>Institutional and archival survey.</b> In the opening months, an approach to the main holdings a desk search cannot reach: Goa University, the Xavier Centre of Historical Research, the Thomas Stephens Konknni Kendr, the Tiatr Academy of Goa, parish records where access is given, and private collectors. The aim is a first map of what exists of both musics, where and in what condition, not a full catalogue. A negative result is reportable.</p>
 <p><b>Participant observation.</b> Sustained presence at church choirs and feast music, tiatr rehearsals, gigs, sessions and parties across the state: well over a hundred fieldwork journeys across North and South Goa over the project period. Running the Moving Arts Program since 2021 makes this continuous rather than episodic; I am already in these rooms, from Benaulim to Anjuna. The same fact requires the safeguards in §1.6.</p>
-<p><b>A note on why a filmmaker.</b> A camera in a rehearsal room surfaces material an interview does not. Twenty years of field documentary have taught me that people will play a thing they will not explain, and that the explanation offered afterwards is often wrong in an informative way. This project treats that gap as evidence, which is only possible if the research instrument is a camera and a multitrack recorder rather than a questionnaire.</p></div></details>
-<details class="ch"><summary><span class="n">05</span>Stakeholders</summary><div class="paper"><p><b>Central collaborator.</b> Elvis Lobo, guitarist, Goa. Performing since 1995; founder of the Elvis Lobo Project (2000); <i>The Goa Sound</i> (2014); his Goatika Creative Lab has played psytrance festivals abroad. Subject, collaborator and interlocutor: his playing, network, memory and personal archive are primary research sites, and the phrase under examination is his own. He has consented to be named in this application and to that role.</p>
+<p><b>A note on why a filmmaker.</b> A camera in a rehearsal room surfaces material an interview does not. Twenty years of field documentary have taught me that people will play a thing they will not explain, and that the explanation offered afterwards is often wrong in an informative way. This project treats that gap as evidence, which is only possible if the research instrument is a camera and a multitrack recorder rather than a questionnaire.</p><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
+<details class="ch"><summary><span class="n">05</span><h3>Stakeholders</h3></summary><div class="paper"><p><b>Central collaborator.</b> Elvis Lobo, guitarist, Goa. Performing since 1995; founder of the Elvis Lobo Project (2000); <i>The Goa Sound</i> (2014); his Goatika Creative Lab has played psytrance festivals abroad. Subject, collaborator and interlocutor: his playing, network, memory and personal archive are primary research sites, and the phrase under examination is his own. He has consented to be named in this application and to that role.</p>
 <p><b>Practitioners to be identified.</b> Other participants are not named because they have not yet been asked, and an application is the wrong place for a name obtained without consent. Their identification is the first task of the research, on a stated protocol:</p>
 <ul><li>Months 1–2: a roster assembled from three independent directions: practitioners reached through Elvis Lobo's network; practitioners reached through the institutional survey and the documentary record, including parish, choir and tiatr networks; and practitioners reached through the working scene, including the tourist and party circuit, with no connection to either.</li><li>The oldest and least well are approached first. Availability, not articulacy, sets the order.</li><li>Consent, in the participant's preferred language, precedes any recording.</li><li>The roster, including those who declined and those who could not be traced, is reported in the final report. Who could not be reached is itself a finding.</li></ul>
 <p>Target: eight to twelve practitioners across two working generations, drawn from both the parish, tiatr and Mumbai route and the tourist and party years, of whom at least a third have no relationship to the Moving Arts Program.</p>
 <p><b>Institutional.</b> Goa University's Shenoi Goembab School of Languages and Literature; the Xavier Centre of Historical Research, Alto Porvorim; the Thomas Stephens Konknni Kendr; the Tiatr Academy of Goa; parish and diocesan record-holders; Goan music organisations.</p>
 <p><b>Advisory.</b> A scholar of popular music or oral history, appointed in the first month, with the written brief set out in §1.6. Familiarity with Goan or electronic dance music, from outside the working scene, is an advantage. The first approach is to Goa University's Shenoi Goembab School of Languages and Literature; failing an appointment there, to independent scholars of Indian popular music and oral history. No advisor is named because none has yet been approached, and the appointment is made on the brief rather than the brief on the appointee.</p>
 <p><b>Archival.</b> The Archives and Research Centre for Ethnomusicology (ARCE), American Institute of Indian Studies, Gurugram, as proposed repository for the audio and oral-history collection.</p>
-<p><b>Community.</b> The Goan listening public, reached through the Moving Arts Program's audience and through the public screening and baithak in Section 3; and the global trance audience, which knows the name Goa but not the Goans.</p></div></details>
-<details class="ch"><summary><span class="n">06</span>Position and critical distance</summary><div class="paper"><p>My access to this material runs through the Moving Arts Program, a pro-bono live music platform I founded in Goa in 2021 and continue to run. Elvis Lobo is a recurring artist with MAP and was a founding inspiration for it. MAP is not a co-applicant, a beneficiary or a partner in this project; the applicant is an individual. But the access is real, and it is declared.</p>
+<p><b>Community.</b> The Goan listening public, reached through the Moving Arts Program's audience and through the public screening and baithak in Section 3; and the global trance audience, which knows the name Goa but not the Goans.</p><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
+<details class="ch"><summary><span class="n">06</span><h3>Position and critical distance</h3></summary><div class="paper"><p>My access to this material runs through the Moving Arts Program, a pro-bono live music platform I founded in Goa in 2021 and continue to run. Elvis Lobo is a recurring artist with MAP and was a founding inspiration for it. MAP is not a co-applicant, a beneficiary or a partner in this project; the applicant is an individual. But the access is real, and it is declared.</p>
 <p>I state the sharper version too: I have an interest in the answer, not merely a route to the subject. A study that confirms this musician's significance also vindicates my own programming. Naming that is not containing it. The following are built into the method, and none of them depends on my good intentions.</p>
 <p><b>Reflexive interviewing.</b> I do not speak Konkani and did not grow up inside either music; what I hold is largely second-hand. I came to this subject with an outsider's assumptions, some of which I have already had to abandon. Those assumptions are put to practitioners on camera, and their corrections stay in the film.</p>
 <p><b>Triangulation.</b> Every claim about lineage, influence or transmission made by Elvis Lobo is tested against at least two other practitioners. Where accounts diverge, the divergence is kept rather than resolved in his favour.</p>
@@ -610,16 +679,16 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
 <p><b>Declared stake, not only declared access.</b> The relationship above is stated in the work itself, not only in this application.</p>
 <p><b>External interrogation.</b> The advisor, drawn from outside the Goan working music scene, reads the material twice, after the first sessions in month 5 and before the edit in months 10–11, against a brief fixed in advance: to test whether the account is drifting toward tribute, or toward nostalgia for either the parish years or the party years, and to report that judgement in writing.</p>
 <p><b>Neither system romanticised.</b> The parish system is not presented as a golden age, and trance is neither celebrated nor blamed by default. The research records what Goans say each gave and what each cost, and keeps both.</p>
-<p><b>Falsifiability, and the premise held open.</b> The continuity of the pathway is a proposition. If the material contradicts it, the outcomes follow the material. The central participant's own view of legacy stays in the film, uncorrected, even where it questions the reason for making a record at all.</p></div></details>
-<details class="ch"><summary><span class="n">07</span>Ethics</summary><div class="paper"><p>Written informed consent from every participant, in their preferred language, covering research, film and archival use. Right of withdrawal for specific testimony. All recordings returned in copy to the people who gave them. Sensitive material used only by separate explicit permission. Particular care with elderly participants: consent revisited rather than assumed across fifteen months, and arranged with family present where capacity is in any doubt. Where sessions are recorded in private houses, parish spaces or venues, permission is obtained from the owners and the place is left as found.</p>
-<p>Any participant may speak anonymously, and no one is identified with anything they have not agreed to. Tapes and recordings belonging to others are used only with the holder's permission, and rights in commercial recordings are respected; where a track cannot be cleared for the film, it is described in the film or kept in the archive only.</p></div></details>
-<details class="ch"><summary><span class="n">08</span>Motivation</summary><div class="paper"><p>I am not Goan. I arrived in 2019 on a sabbatical from twenty years of filmmaking, intending to stay a season, and stayed for the cross-cultural traffic running through the place: the chance to meet people from all over the world doing serious work, and to exchange something with them. In 2021 I founded the Moving Arts Program, a pro-bono live music platform which now runs six recurring concert series across the state.</p>
+<p><b>Falsifiability, and the premise held open.</b> The continuity of the pathway is a proposition. If the material contradicts it, the outcomes follow the material. The central participant's own view of legacy stays in the film, uncorrected, even where it questions the reason for making a record at all.</p><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
+<details class="ch"><summary><span class="n">07</span><h3>Ethics</h3></summary><div class="paper"><p>Written informed consent from every participant, in their preferred language, covering research, film and archival use. Right of withdrawal for specific testimony. All recordings returned in copy to the people who gave them. Sensitive material used only by separate explicit permission. Particular care with elderly participants: consent revisited rather than assumed across fifteen months, and arranged with family present where capacity is in any doubt. Where sessions are recorded in private houses, parish spaces or venues, permission is obtained from the owners and the place is left as found.</p>
+<p>Any participant may speak anonymously, and no one is identified with anything they have not agreed to. Tapes and recordings belonging to others are used only with the holder's permission, and rights in commercial recordings are respected; where a track cannot be cleared for the film, it is described in the film or kept in the archive only.</p><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
+<details class="ch"><summary><span class="n">08</span><h3>Motivation</h3></summary><div class="paper"><p>I am not Goan. I arrived in 2019 on a sabbatical from twenty years of filmmaking, intending to stay a season, and stayed for the cross-cultural traffic running through the place: the chance to meet people from all over the world doing serious work, and to exchange something with them. In 2021 I founded the Moving Arts Program, a pro-bono live music platform which now runs six recurring concert series across the state.</p>
 <p>In my experience, most people who come to Goa from outside know one thing about its music: trance. Behind that word is a much older story, of parish schools, choirs, the tiatr and the Mumbai studios, that almost nobody outside Goa has heard.</p>
 <p>I had heard about Elvis Lobo for a long time before I heard him play. I had spent two decades working with established music directors, and I came with an outsider's assumptions. I first booked him for one of my own events. What I heard changed my mind: improvisations that in several cases were better than the songs they came from, and a player who has never in my hearing performed the same piece the same way twice. I also saw the regard the Goans in that room had for him, of a kind I had not encountered before.</p>
 <p>So I went looking for the record of it. I found that the world's record of music in Goa was trance, and Goa's record of its own players was close to nothing. Even his own catalogue has gaps: a released album whose singers and composers are no longer known. When I asked him what he was leaving behind, he told me that the music is what sustains him, and that legacy is not why he plays.</p>
 <p>I came to him as a sceptic and was converted by the playing; that is a different position from advocacy, and I intend to keep testing it rather than defending it. I do not speak Konkani and did not grow up inside this music; what I hold is largely hearsay. That is a working condition of the research rather than a disclaimer about it. And the comparison I brought with me is doing real work: I spent two decades in Telugu cinema, where music is a job people do, and arrived somewhere it is something people are. I noticed the question because I came from outside it.</p>
-<p>I am a filmmaker rather than a scholar, proposing to do a researcher's work with a filmmaker's instruments. What I want to make is a film about how music is passed on and what changes in the passing, on one coast where it happened two ways at once: not a lecture with music underneath, but a set of rooms in which musicians are asked to show what they cannot say, and the camera stays long enough to find out whether they can. I am not anxious about what it will turn up. It is a finding journey, and its outcome has to be accepted whatever it is. The case for doing it now is not only that people age and tapes rot. It is that a record made four years ago has already lost the names of the people on it.</p></div></details>
-<details class="ch"><summary><span class="n">09</span>Speculated outcomes</summary><div class="paper"><p>Each outcome is designed to reach a different kind of public: a festival and online audience for the film, a research and archival readership for the collection and the survey, and the Goan listening community for the screening and baithak.</p>
+<p>I am a filmmaker rather than a scholar, proposing to do a researcher's work with a filmmaker's instruments. What I want to make is a film about how music is passed on and what changes in the passing, on one coast where it happened two ways at once: not a lecture with music underneath, but a set of rooms in which musicians are asked to show what they cannot say, and the camera stays long enough to find out whether they can. I am not anxious about what it will turn up. It is a finding journey, and its outcome has to be accepted whatever it is. The case for doing it now is not only that people age and tapes rot. It is that a record made four years ago has already lost the names of the people on it.</p><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
+<details class="ch"><summary><span class="n">09</span><h3>Speculated outcomes</h3></summary><div class="paper"><p>Each outcome is designed to reach a different kind of public: a festival and online audience for the film, a research and archival readership for the collection and the survey, and the Goan listening community for the screening and baithak.</p>
 <p><b>Documentary film, 25 minutes.</b> The principal outcome, built around the play-don't-explain, listening and transmission sessions rather than around interview and narration. Subtitled in English, with Konkani subtitles for the Goa screening. Festival submission, a public Goa screening, and free online release after the festival cycle.</p>
 <p><b>Audio and oral-history archive.</b> Interviews, demonstrations, sessions and recovered material, including digitised Goan recordings and party-era tapes, multitracked and catalogued with the translator's working notes. Deposit proposed to the Archives and Research Centre for Ethnomusicology (ARCE) of the American Institute of Indian Studies, Gurugram, which holds over 270 voluntarily deposited field collections of Indian music and oral traditions; failing that, Goa University. Open licence where participants and rights allow, with copies returned to every participant.</p>
 <p><b>Re-catalogued recordings.</b> Wherever uncredited material is examined and performers or composers are identified, those attributions are recorded, published with the archive, and returned to whoever holds the recording. The gaps that remain are marked as gaps.</p>
@@ -627,14 +696,14 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
 <p><b>Public screening and baithak.</b> One event in Goa combining the premiere, the photo essay and a live baithak with participating musicians, returning the material to the community that produced it.</p>
 <p><b>A first map of surviving holdings.</b> A short published account of what documentation of both musics exists, where and in what condition, including what could not be found and who could not be reached. A starting point for anyone working on Goan music after this project.</p>
 <p><b>A note on speculation.</b> The questions in Section 1.2 are written so that a negative answer (no shared practice audible, no traceable drift, two musics that never touched, a term that dissolves under examination) is still a result, and still a film.</p>
-<p><b>Deliverables to IFA:</b> edited film; audio and oral-history archive; re-catalogued recordings; photo essay; interview transcripts and translation notes; map of surviving holdings; documentation of the public event; final report.</p></div></details>
-<details class="ch"><summary><span class="n">10</span>Timeline</summary><div class="paper"><p>Fifteen months from January 2027.</p>
-<dl class="pt"><dt>Months 1–2</dt><dd>Groundwork: consent protocols; advisor appointed and briefed; institutional and archival survey opened; roster assembled from three independent routes, across the parish, tiatr and Mumbai route and the tourist and party years; oldest participants identified and consented; recording locations and permissions</dd><dt>Months 3–5</dt><dd>Priority oral history and demonstration sessions with the eldest practitioners; private archival recovery and digitisation of recordings, tapes and papers, beginning with Elvis Lobo's holdings; advisor's first reading (month 5)</dd><dt>Months 6–9</dt><dd>Principal filming across ten shoot days: play-don't-explain, listening, transmission and tape sessions, and the crossing session; continuous participant observation</dd><dt>Months 10–11</dt><dd>Remaining interviews; transcription, translation and analysis; advisor's reading before the edit; observation as the tourist season reopens</dd><dt>Months 12–14</dt><dd>Edit (five weeks offline, one week online), sound, colour, subtitling; photo essay; archive cataloguing</dd><dt>Month 15</dt><dd>Public screening and baithak; archive and map of holdings published; deliverables and final report</dd></dl></div></details>
+<p><b>Deliverables to IFA:</b> edited film; audio and oral-history archive; re-catalogued recordings; photo essay; interview transcripts and translation notes; map of surviving holdings; documentation of the public event; final report.</p><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
+<details class="ch"><summary><span class="n">10</span><h3>Timeline</h3></summary><div class="paper"><p>Fifteen months from January 2027.</p>
+<dl class="pt"><dt>Months 1–2</dt><dd>Groundwork: consent protocols; advisor appointed and briefed; institutional and archival survey opened; roster assembled from three independent routes, across the parish, tiatr and Mumbai route and the tourist and party years; oldest participants identified and consented; recording locations and permissions</dd><dt>Months 3–5</dt><dd>Priority oral history and demonstration sessions with the eldest practitioners; private archival recovery and digitisation of recordings, tapes and papers, beginning with Elvis Lobo's holdings; advisor's first reading (month 5)</dd><dt>Months 6–9</dt><dd>Principal filming across ten shoot days: play-don't-explain, listening, transmission and tape sessions, and the crossing session; continuous participant observation</dd><dt>Months 10–11</dt><dd>Remaining interviews; transcription, translation and analysis; advisor's reading before the edit; observation as the tourist season reopens</dd><dt>Months 12–14</dt><dd>Edit (five weeks offline, one week online), sound, colour, subtitling; photo essay; archive cataloguing</dd><dt>Month 15</dt><dd>Public screening and baithak; archive and map of holdings published; deliverables and final report</dd></dl><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
     </section>
 
     <section id="faq">
       <h2>QUESTIONS</h2>
-      <details><summary>Is my old photo or tape good enough?</summary><p>Send it. Blurry photos, unlabelled cassettes and half-remembered names are exactly what gets lost. Tell us what you know, even if it isn't much.</p></details><details><summary>Do I have to give you the original?</summary><p>No. The original stays yours. Tapes and papers are copied where they sit whenever possible, and you get a copy of what we record or copy from you.</p></details><details><summary>How will I be credited?</summary><p>The way you ask: your name, your family's name or your band's name. It goes on this page, and with your material wherever we use it: the film, the photo essay or the archive. You can also stay anonymous.</p></details><details><summary>Will I be compensated?</summary><p>If you want to be, yes. Tick the box in the form, and we will agree it with you before anything is used.</p></details><details><summary>Will everything be used in the film?</summary><p>No. The film is 25 minutes. Material that doesn't fit can still go into the archive if you agree, with your name attached.</p></details><details><summary>Can I change my mind?</summary><p>Yes. Nothing is used without your written permission, and you can withdraw what you gave.</p></details><details><summary>Do I have to be Goan?</summary><p>No. If you played, danced, recorded, taught or lived around music in Goa, we want to hear from you, wherever you are now.</p></details>
+      <details><summary><h3>Is my old photo or tape good enough?</h3></summary><p>Send it. Blurry photos, unlabelled cassettes and half-remembered names are exactly what gets lost. Tell us what you know, even if it isn't much.</p></details><details><summary><h3>Do I have to give you the original?</h3></summary><p>No. The original stays yours. Tapes and papers are copied where they sit whenever possible, and you get a copy of what we record or copy from you.</p></details><details><summary><h3>How will I be credited?</h3></summary><p>The way you ask: your name, your family's name or your band's name. It goes on this page, and with your material wherever we use it: the film, the photo essay or the archive. You can also stay anonymous.</p></details><details><summary><h3>Will I be compensated?</h3></summary><p>If you want to be, yes. Tick the box in the form, and we will agree it with you before anything is used.</p></details><details><summary><h3>Will everything be used in the film?</h3></summary><p>No. The film is 25 minutes. Material that doesn't fit can still go into the archive if you agree, with your name attached.</p></details><details><summary><h3>Can I change my mind?</h3></summary><p>Yes. Nothing is used without your written permission, and you can withdraw what you gave.</p></details><details><summary><h3>Do I have to be Goan?</h3></summary><p>No. If you played, danced, recorded, taught or lived around music in Goa, we want to hear from you, wherever you are now.</p></details><details><summary><h3>Is this the same as Elvis Lobo's album?</h3></summary><p>No. The Goa Sound (2014) is an album by Elvis Lobo. This is a documentary film and archive with the same name, and whose sound that name belongs to is one of the questions it asks.</p></details>
       <a class="btn" style="margin-top:14px" href="#share" onclick="mapTrack('goa_sound_cta',{from:'faq'})">SHARE WHAT YOU HAVE</a>
       <button class="btn ghost" type="button" id="sh">SEND THIS PAGE TO SOMEONE</button>
     </section>
@@ -746,6 +815,7 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
     if(navigator.share) navigator.share({title:"The Goa Sound",text:t,url:u}).catch(function(){});
     else window.open("https://wa.me/?text="+encodeURIComponent(t+" "+u),"_blank","noopener");
   });
+  document.querySelectorAll(".shut").forEach(function(x){x.addEventListener("click",function(){ var d=x.closest("details"); d.open=false; d.scrollIntoView({block:"center",behavior:"instant"}); d.querySelector("summary").focus({preventScroll:true}); });});
   document.querySelectorAll(".ch").forEach(function(d){d.addEventListener("toggle",function(){ if(d.open) mapTrack("goa_sound_chapter",{chapter:d.querySelector("summary").textContent}); });});
 })();
 </script>
