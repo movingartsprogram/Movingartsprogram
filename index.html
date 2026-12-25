@@ -489,6 +489,29 @@ input[type=range].wa-vol::-moz-range-thumb{
     box-shadow:0 5px 9px rgba(0,0,0,.42), var(--clay-face-sm), 0 0 5px rgba(224,40,79,.3);}
 }
 @media (max-width:350px){.wa-duo-row .feni-name{font-size:12.5px;letter-spacing:.8px;}.wa-duo-row .feni-top,.wa-duo-row .feni-sub{font-size:7.5px;letter-spacing:1px;}}
+/* very narrow screens: small phones, or a phone browser zoomed in. Keep every row on one line. */
+@media (max-width:340px){
+  .wa-toggle.wa-artists-btn,.wa-toggle.wa-tape-btn{font-size:min(11px,3.2vw);letter-spacing:0;white-space:nowrap;padding:10px 6px;}
+  .wa-artists-btn .ac-zoom{margin:0 2px;}
+}
+@media (max-width:319px){
+  .wa-transport{flex-wrap:nowrap;gap:5px;}
+  .wa-transport .wa-btn{flex:1 1 0;min-width:0;max-width:46px;}
+  .wa-sliders{flex-wrap:nowrap;gap:4px;}
+  .wa-sliders .wa-toggle{padding:7px 6px;font-size:10px;white-space:nowrap;}
+  .wa-sliders input[type=range].wa-vol{width:42px;}
+  .wa-support-row .wa-toggle,.wa-support-row .wa-toggle.wa-book-btn{padding:6px 4px;font-size:10px;}
+  .wa-titlebar h1{font-size:8px;letter-spacing:0;}
+  .wa-top-row{gap:5px;}
+  .wa-side-col{flex-basis:30%;}
+  .wa-chip{padding:5px 7px;font-size:9.5px;letter-spacing:0;}
+  .wa-meta{flex-wrap:nowrap;gap:3px;}
+  .wa-meta span{padding-left:5px;padding-right:5px;font-size:8.5px;white-space:nowrap;}
+  .bb-pic{height:58%;}
+  .bb-name{font-size:6px;}
+  .bb-line,.bb-tag{font-size:12px;}
+  .bb-book,.bb-wall .bb-book{font-size:7px;letter-spacing:0;padding:2px 5px;white-space:nowrap;}
+}
 @keyframes wa-white-glow{
   0%,100%{text-shadow:0 0 10px rgba(255,255,255,.95);
     box-shadow:0 5px 9px rgba(0,0,0,.42), var(--clay-face-sm), 0 0 14px rgba(255,255,255,.75), 0 0 32px rgba(255,255,255,.35);}
