@@ -13,12 +13,12 @@
 <meta property="og:title" content="The Goa Sound: the music film Goa needs">
 <meta property="og:description" content="Funded by India Foundation for the Arts. Directed by Prashant Kumar. Powered by you. Got an old photo, tape or story? Send it in.">
 <meta property="og:url" content="https://movingartsprogram.com/the-goa-sound/">
-<meta property="og:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound-film.jpg">
+<meta property="og:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound-tape.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cassette tape: The Goa Sound, a film by Prashant Kumar. Collaborator and interlocutor Elvis Lobo.">
+<meta property="og:image:alt" content="Clear orange cassette tape. Funded by India Foundation for the Arts. The Goa Sound, a film by Prashant Kumar. Collaborator and interlocutor Elvis Lobo.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound-film.jpg">
+<meta name="twitter:image" content="https://movingartsprogram.com/the-goa-sound/og-the-goa-sound-tape.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -78,7 +78,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
     "url": "https://movingartsprogram.com/"
    },
    "url": "https://movingartsprogram.com/the-goa-sound/",
-   "primaryImageOfPage": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-film.jpg",
+   "primaryImageOfPage": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-tape.jpg",
    "about": {
     "@id": "https://movingartsprogram.com/the-goa-sound/#film"
    }
@@ -136,7 +136,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
      "sameAs": "https://en.wikipedia.org/wiki/India_Foundation_for_the_Arts"
     }
    ],
-   "image": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-film.jpg",
+   "image": "https://movingartsprogram.com/the-goa-sound/the-goa-sound-tape.jpg",
    "inLanguage": [
     "en",
     "kok",
@@ -414,6 +414,7 @@ details p{margin:0 0 10px;}
 @media (min-width:620px){.hero{grid-template-columns:300px 1fr;}}
 
 /* the goa sound */
+p,li{text-wrap:pretty;} h2,.btn,.big,.ab-tag,.pick span,summary h3{text-wrap:balance;}
 :root{--sun:#f7a531;--coral:#ee5a36;--plum:#1a0c20;--cream:#fdf0d5;}
 p,li{font-size:19px;line-height:1.35;}
 section{padding-top:26px;}
@@ -428,7 +429,7 @@ section > h2{margin-bottom:10px;}
 @media (min-width:620px){.pk{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:center;}.pk-s{margin:0;}}
 form[hidden],.ab-box:has(> #done:not([hidden])) > p.up{display:none!important;}
 .tape{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55));}
-.reel{animation:reel 7s linear infinite;} @keyframes reel{to{transform:rotate(-360deg);}}
+.tape{aspect-ratio:1764/1140;} .reel{transform-box:fill-box;transform-origin:center;animation:reel 7s linear infinite;} @keyframes reel{to{transform:rotate(-360deg);}}
 @media (prefers-reduced-motion:reduce){.reel{animation:none;}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 h1{font-size:clamp(34px,10vw,46px);line-height:1;color:var(--cream);text-shadow:none;margin-bottom:8px;}
@@ -456,8 +457,14 @@ section > h2{font-size:clamp(13px,3.6vw,15px);line-height:1.5;}
 .first{background:linear-gradient(180deg,#3a2140,var(--plum));box-shadow:0 8px 14px rgba(0,0,0,.45),inset 0 0 0 1px #6d4470;}
 .first p{color:var(--cream);} .first .big{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(24px,7vw,34px);line-height:1.12;margin:0 0 8px;color:var(--cream);}
 .two,.want{display:grid;gap:10px;} .two .ab-box,.want .ab-box{margin:0;}
-.want{grid-template-columns:repeat(2,minmax(0,1fr));}
-.want .ab-box{padding:12px;} .want .i{font-size:26px;line-height:1;margin:0 0 7px;} .want p{font-size:18px;line-height:1.2;}
+.fold{border:0;padding:0 14px!important;} .fold > summary{display:flex;align-items:center;min-height:48px;padding:9px 24px 9px 0;margin:0!important;} .fold > summary::after{top:50%;transform:translateY(-50%);font:22px/1 'VT323',monospace;} .fold > p:last-child{padding-bottom:13px;} .fold[open] > summary{padding-bottom:6px;}
+.want{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:8px;} .want .fold[open]{grid-column:1/-1;} .want .fold{padding:0 11px!important;} .want summary{gap:8px;padding-right:15px;min-height:54px;} .want .i{font-size:22px;line-height:1;}
+.in,.opt{margin:0;} .opt{margin:0 0 15px;} .opt .f:last-child{margin-bottom:12px;} .opt summary{color:var(--vu);line-height:1.25;}
+.time details{border:0;background:none;padding:0;margin:0;} .time summary{padding:0 24px 0 0;} .time summary::after{top:9px;color:var(--sun);} .time h3{display:block!important;font-family:Oswald,sans-serif!important;font-weight:600!important;font-size:20px!important;line-height:1.2!important;color:var(--cream)!important;} .time details p{margin:3px 0 0;}
+#chs > .ch{margin:0 -6px 7px;} #chs > .ch:last-child{margin-bottom:12px;}
+@media (max-width:340px){.want .ab-tag{letter-spacing:.3px;font-size:11px!important;} .want .i{font-size:19px;} .want summary{gap:7px;padding-right:0;} .want .fold > summary::after{display:none;}}
+@media (max-width:480px){.f .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));} .f .chips span{text-align:center;padding:9px 2px;letter-spacing:-.2px;white-space:nowrap;}}
+@media (max-width:340px){.f .chips span{font-size:15px!important;letter-spacing:-.4px!important;} p,li{font-size:18px;line-height:1.28;} .lead{font-size:20px;} section > h2{font-size:12px;} .btn{font-size:10px;padding-left:8px;padding-right:8px;} .btn.ghost{font-size:9px;} .jump a{font-size:16px;padding-left:4px;padding-right:4px;} .chips span,.tick,.f label,.f legend,.lb{font-size:18px;} .ab-box{padding-left:13px;padding-right:13px;}}
 form{margin-top:12px;}
 .f label,.f legend{display:block;font-size:19px;line-height:1.2;color:var(--vu);margin:0 0 6px;padding:0;}
 .f{border:0;padding:0;margin:0 0 15px;min-width:0;}
@@ -517,20 +524,7 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
   <div class="lcd">
 
     <div class="top">
-      <svg class="tape" viewBox="0 0 1000 672" role="img" aria-label="Cassette label: The Goa Sound. A film by Prashant Kumar. Collaborator and interlocutor: Elvis Lobo."><g font-family="Oswald,'Arial Narrow',Arial,sans-serif">
-<rect width="1000" height="672" rx="46" fill="#f2a02c"/>
-<g fill="#1c0e22"><circle cx="30" cy="30" r="9"/><circle cx="970" cy="30" r="9"/><circle cx="30" cy="642" r="9"/><circle cx="970" cy="642" r="9"/></g>
-<rect x="54" y="48" width="892" height="466" rx="22" fill="#fff0d6"/>
-<text x="500" y="190" text-anchor="middle" font-size="138" font-weight="600" fill="#1c0e22" textLength="800" lengthAdjust="spacingAndGlyphs">THE GOA SOUND</text>
-<rect x="54" y="216" width="892" height="112" fill="#e8502f"/>
-<text x="500" y="300" text-anchor="middle" font-size="80" font-weight="600" fill="#fff0d6" textLength="800" lengthAdjust="spacingAndGlyphs">A FILM BY PRASHANT KUMAR</text>
-<clipPath id="w"><rect x="250" y="346" width="500" height="136" rx="68"/></clipPath>
-<rect x="250" y="346" width="500" height="136" rx="68" fill="#1c0e22"/>
-<g clip-path="url(#w)"><circle cx="352" cy="414" r="92" fill="#4a2a3a"/><g transform="translate(352 414)"><g class="reel"><circle r="42" fill="#fff0d6"/><circle r="22" fill="#1c0e22"/><g fill="#1c0e22"><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(0)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(60)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(120)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(180)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(240)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(300)"/></g><circle r="9" fill="#e8502f"/></g></g><circle cx="648" cy="414" r="62" fill="#4a2a3a"/><g transform="translate(648 414)"><g class="reel"><circle r="42" fill="#fff0d6"/><circle r="22" fill="#1c0e22"/><g fill="#1c0e22"><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(0)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(60)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(120)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(180)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(240)"/><rect x="-6" y="-38" width="12" height="17" rx="3" transform="rotate(300)"/></g><circle r="9" fill="#e8502f"/></g></g></g>
-<path d="M176 672l30-132h588l30 132z" fill="#3d1f33"/>
-<text x="500" y="586" text-anchor="middle" font-size="28" font-weight="400" fill="#f2a02c" letter-spacing="1.5">COLLABORATOR AND INTERLOCUTOR</text>
-<text x="500" y="640" text-anchor="middle" font-size="46" font-weight="600" fill="#fff0d6" letter-spacing="1">ELVIS LOBO</text>
-</g></svg>
+      <svg class="tape" viewBox="0 0 1764 1140" role="img" aria-label="Clear cassette tape. Funded by India Foundation for the Arts. The Goa Sound, a film by Prashant Kumar. Collaborator and interlocutor: Elvis Lobo."><image href="/the-goa-sound/tape-clear.webp" width="1764" height="1140"/><image class="reel" href="/the-goa-sound/tape-hub.webp" x="390" y="545" width="180" height="180"/><image class="reel" href="/the-goa-sound/tape-hub.webp" x="1200" y="545" width="180" height="180"/><g font-family="Oswald,'Arial Narrow',Arial,sans-serif"><text x="882" y="179" text-anchor="middle" font-size="50" font-weight="600" fill="#1b0d02" textLength="1010">FUNDED BY INDIA FOUNDATION FOR THE ARTS</text><path d="M160 246H330M160 382H330M1434 246H1604M1434 382H1604" stroke="#1d242b" stroke-width="4"/><text lengthAdjust="spacingAndGlyphs" x="882" y="317" text-anchor="middle" font-size="130" font-weight="600" fill="#14181d" textLength="1010">THE GOA SOUND</text><text x="882" y="417" text-anchor="middle" font-size="92" font-weight="600" fill="#d3121c" textLength="1010">A FILM BY PRASHANT KUMAR</text><text x="882" y="957" text-anchor="middle" font-size="46" font-weight="400" fill="#ffb04a" textLength="690">COLLABORATOR AND INTERLOCUTOR</text><text x="882" y="1036" text-anchor="middle" font-size="78" font-weight="600" fill="#fff" textLength="330">ELVIS LOBO</text></g></svg>
       <div>
         <h1 class="sr">The Goa Sound</h1>
         <p class="lead">A film and archive on Goan music and Goa trance, made with your memories.</p>
@@ -540,7 +534,7 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
         <a class="btn ghost" href="#proposal" onclick="mapTrack('goa_sound_cta',{from:'hero_proposal'})">READ THE FULL PROPOSAL</a>
       </div>
     </div>
-    <nav class="jump" aria-label="On this page"><a href="#film">The film</a><a href="#looking">What we need</a><a href="#your-credit">Your credit</a><a href="#ifa">Who is behind it</a><a href="#timeline">Timeline</a><a href="#faq">Questions</a></nav>
+    <nav class="jump" aria-label="On this page"><a href="#film">The film</a><a href="#looking">What we need</a><a href="#your-credit">Your credit</a><a href="#ifa">Who's behind it</a><a href="#timeline">Timeline</a><a href="#faq">Questions</a></nav>
     <div class="stripe" aria-hidden="true"></div>
     <div class="ab-stats">
       <div class="ab-stat"><b>25</b><span>minute film</span></div>
@@ -553,8 +547,8 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
       <p><strong>The Goa Sound is a 25-minute documentary and an open archive by Prashant Kumar</strong>, made in Goa from January 2027 to March 2028, about two kinds of music: the Goan tradition and Goa trance.</p>
       <p>One coast held two ways of passing music on. Both left much of who made what unrecorded.</p>
       <div class="two">
-        <div class="ab-box"><p class="ab-tag o">SIDE A: THE PARISH SCHOOL</p><p>Children learned to read music in parish and church schools. They played in choirs, feast bands and tiatrs, then in hotels and Mumbai's film studios. Much of that work <strong>never carried their names</strong>.</p></div>
-        <div class="ab-box"><p class="ab-tag m">SIDE B: THE TRANCE PARTY</p><p>Travellers brought bands, then DJs with cassettes, copied from hand to hand with no labels. By the early 1990s it had a name the world knows: <strong>Goa trance</strong>.</p></div>
+        <details class="ab-box fold"><summary class="ab-tag o"><h3>SIDE A: THE PARISH SCHOOL</h3></summary><p>Children learned to read music in parish and church schools. They played in choirs, feast bands and tiatrs, then in hotels and Mumbai's film studios. Much of that work <strong>never carried their names</strong>.</p></details>
+        <details class="ab-box fold"><summary class="ab-tag m"><h3>SIDE B: THE TRANCE PARTY</h3></summary><p>Travellers brought bands, then DJs with cassettes, copied from hand to hand with no labels. By the early 1990s it had a name the world knows: <strong>Goa trance</strong>.</p></details>
       </div>
       <p style="margin-top:12px">So whose is "the Goa Sound"? We don't know yet. The film asks musicians to <strong>play the answer</strong> instead of explaining it.</p>
       <p>Guitarist <a href="/elvis-lobo/" onclick="mapTrack('goa_sound_link',{to:'elvis'})">Elvis Lobo</a>, from Saligao, stands where the two meet. He is the door into the story, not the whole of it.</p>
@@ -567,24 +561,24 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
         <p class="big">Goan music and Goa trance, in one film and one archive.</p>
         <p>As far as our searches have found, nobody has put the two side by side before, asked Goan musicians what trance meant to them, or surveyed the tapes that survive from the party years.</p>
       </div>
-      <div class="ab-box"><p class="ab-tag y">IT IS DISAPPEARING NOW</p><p>Cassettes rot. Photographs fade in monsoon damp. The oldest players won't be here for ever. One Goan album from 2018 has <strong>already lost the names</strong> of its singers and composers.</p></div>
-      <div class="ab-box"><p class="ab-tag">WHAT GOA GETS TO KEEP</p><p>An <strong>open archive</strong> of recordings and spoken memories, names put back on uncredited music wherever we can find them, a <strong>first map</strong> of what survives and where, a photo essay, and a public screening and baithak in Goa.</p></div>
+      <details class="ab-box fold"><summary class="ab-tag y"><h3>IT IS DISAPPEARING NOW</h3></summary><p>Cassettes rot. Photographs fade in monsoon damp. The oldest players won't be here for ever. One Goan album from 2018 has <strong>already lost the names</strong> of its singers and composers.</p></details>
+      <details class="ab-box fold"><summary class="ab-tag "><h3>WHAT GOA GETS TO KEEP</h3></summary><p>An <strong>open archive</strong> of recordings and spoken memories, names put back on uncredited music wherever we can find them, a <strong>first map</strong> of what survives and where, a photo essay, and a public screening and baithak in Goa.</p></details>
     </section>
 
     <section id="ifa">
       <h2>WHO IS BEHIND IT?</h2>
       <div class="ab-box"><p class="ab-tag o">INDIA FOUNDATION FOR THE ARTS (IFA)</p>
         <p>The project was selected in December 2026 under IFA's <strong>Arts Research programme</strong>, after review by an outside panel.</p>
-        <p>IFA is an independent, not-for-profit foundation in Bangalore. It was set up as a public charitable trust in 1993 and has supported work in the arts across India since 1995: research, practice, education, archives and museums.</p>
-        <p><a href="https://indiaifa.org/" target="_blank" rel="noopener noreferrer" onclick="mapTrack('goa_sound_link',{to:'ifa'})">Visit indiaifa.org &rarr;</a></p></div>
+        <details class="in"><summary><h3>More about IFA</h3></summary><p>IFA is an independent, not-for-profit foundation in Bangalore. It was set up as a public charitable trust in 1993 and has supported work in the arts across India since 1995: research, practice, education, archives and museums.</p>
+        <p><a href="https://indiaifa.org/" target="_blank" rel="noopener noreferrer" onclick="mapTrack('goa_sound_link',{to:'ifa'})">Visit indiaifa.org &rarr;</a></p></details></div>
       <div class="ab-box pk"><div class="pk-s"><div class="pk-r" id="pkr" tabindex="0" role="region" aria-label="Photos of Prashant Kumar"><img src="/the-goa-sound/prashant-kumar-filmmaker-1.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Prashant Kumar smiling on a film shoot, in a red visor"><img src="/the-goa-sound/prashant-kumar-filmmaker-2.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Prashant Kumar laughing with crew members on an outdoor film shoot"><img src="/the-goa-sound/prashant-kumar-filmmaker-3.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Prashant Kumar looking through magnifying glasses"><img src="/the-goa-sound/prashant-kumar-filmmaker-4.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Prashant Kumar speaking at a studio microphone"></div><button type="button" class="pk-b" id="pkb" aria-label="Pause photos">&#10073;&#10073;</button></div><div><p class="ab-tag">PRASHANT KUMAR, FILMMAKER</p><p>A trained filmmaker with a Master's in Mass Communication from <strong>Manipal Institute of Communication</strong>, specialised in television production.</p><p>In more than 20 years he has directed <strong>some 200 documentaries</strong> and <strong>about 50 ad films</strong>. He wrote and directed the Telugu feature <strong>Mithai</strong> (2019), released in 24 countries.</p><p>In Goa since 2019, he founded Moving Arts Program in 2021.</p></div></div>
     </section>
 
     <section id="looking">
       <h2>WHAT WE ARE LOOKING FOR</h2>
-      <p>Anything about music in Goa, or Goan musicians anywhere. Any year, any condition.</p>
+      <p>Anything about music in Goa, or Goan musicians anywhere. Any year, any condition. Tap one to see what we mean.</p>
       <div class="want">
-        <div class="ab-box"><p class="i" aria-hidden="true">📷</p><p class="ab-tag y">PHOTOS</p><p>Bands, choirs, feasts, weddings, tiatrs, hotels, beach parties</p></div><div class="ab-box"><p class="i" aria-hidden="true">📼</p><p class="ab-tag y">TAPES &amp; RECORDS</p><p>Cassettes, reels, vinyl, CDs, even with no label</p></div><div class="ab-box"><p class="i" aria-hidden="true">🎥</p><p class="ab-tag y">VIDEO</p><p>Home video, party footage, old TV clips</p></div><div class="ab-box"><p class="i" aria-hidden="true">📰</p><p class="ab-tag y">PAPERS</p><p>Flyers, posters, song sheets, band books, letters, contracts</p></div><div class="ab-box"><p class="i" aria-hidden="true">💬</p><p class="ab-tag y">STORIES</p><p>Who played, who taught them, who was in the room</p></div><div class="ab-box"><p class="i" aria-hidden="true">📞</p><p class="ab-tag y">CONTACTS</p><p>An old player, a teacher, a DJ, a family with a trunk of tapes</p></div>
+        <details class="ab-box fold" name="want"><summary class="ab-tag y"><span class="i" aria-hidden="true">📷</span><h3>PHOTOS</h3></summary><p>Bands, choirs, feasts, weddings, tiatrs, hotels, beach parties</p></details><details class="ab-box fold" name="want"><summary class="ab-tag y"><span class="i" aria-hidden="true">📼</span><h3>TAPES &amp; RECORDS</h3></summary><p>Cassettes, reels, vinyl, CDs, even with no label</p></details><details class="ab-box fold" name="want"><summary class="ab-tag y"><span class="i" aria-hidden="true">🎥</span><h3>VIDEO</h3></summary><p>Home video, party footage, old TV clips</p></details><details class="ab-box fold" name="want"><summary class="ab-tag y"><span class="i" aria-hidden="true">📰</span><h3>PAPERS</h3></summary><p>Flyers, posters, song sheets, band books, letters, contracts</p></details><details class="ab-box fold" name="want"><summary class="ab-tag y"><span class="i" aria-hidden="true">💬</span><h3>STORIES</h3></summary><p>Who played, who taught them, who was in the room</p></details><details class="ab-box fold" name="want"><summary class="ab-tag y"><span class="i" aria-hidden="true">📞</span><h3>CONTACTS</h3></summary><p>An old player, a teacher, a DJ, a family with a trunk of tapes</p></details>
       </div>
     </section>
 
@@ -602,11 +596,13 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
             <label class="pick"><input type="file" id="files" multiple aria-labelledby="fl" accept="image/*,audio/*,video/*,.pdf,.doc,.docx,.odt,.rtf,.txt,.heic,.heif"><span>+ CHOOSE PHOTOS, VIDEOS, AUDIO OR PAPERS</span></label>
             <ul id="list" class="files"></ul>
             <p class="small">Up to 12 files, 20 MB each. Send photos in their original size if you can.</p></div>
-          <div class="f up"><label for="link">Bigger file? Paste a link (optional)</label><input id="link" type="url" maxlength="500" placeholder="Drive, WeTransfer, YouTube"></div>
           <div class="f"><label for="name">Your name</label><input id="name" type="text" maxlength="80" autocomplete="name"></div>
           <div class="f up"><label for="phone">Phone or WhatsApp number</label><input id="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="+91"></div>
-          <div class="f up"><label for="email">Email (optional)</label><input id="email" type="email" maxlength="200" autocomplete="email"></div>
-          <div class="f"><label for="credit">How should we credit you? (optional)</label><input id="credit" type="text" maxlength="120" placeholder="Name, band, or anonymous"></div>
+          <details class="opt"><summary><h3>Optional: credit name, email, big file link</h3></summary>
+          <div class="f"><label for="credit">How should we credit you?</label><input id="credit" type="text" maxlength="120" placeholder="Name or band"></div>
+          <div class="f up"><label for="email">Email</label><input id="email" type="email" maxlength="200" autocomplete="email"></div>
+          <div class="f up"><label for="link">Bigger file? Paste a link</label><input id="link" type="url" maxlength="500" placeholder="Paste it here"></div>
+          </details>
           <label class="tick"><input type="checkbox" id="pay"><span>I would like to be compensated. Talk to me about it.</span></label>
           <label class="tick up"><input type="checkbox" id="consent"><span>This is mine, or I have permission to share it. You can keep it and contact me about it. You will ask me before using it in the film.</span></label>
           <input type="text" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -623,10 +619,10 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
     <section id="your-credit">
       <h2>YOUR NAME STAYS ON IT</h2>
       <div class="two">
-        <div class="ab-box"><p class="ab-tag y">FULL CREDIT, OR ANONYMOUS</p><p>Everyone who helps is named on this page. If we use your material in the film, photo essay or archive, <strong>your credit goes with it</strong>. Prefer no name? Just say so.</p></div>
-        <div class="ab-box"><p class="ab-tag y">COMPENSATED IF YOU WANT TO</p><p>Tick the box in the form. We <strong>agree it with you first</strong>, before anything is used.</p></div>
-        <div class="ab-box"><p class="ab-tag y">STILL YOURS</p><p>Originals stay with you. We work from copies, and copies of what we record or digitise <strong>come back to you</strong>.</p></div>
-        <div class="ab-box"><p class="ab-tag y">ONLY WITH YOUR YES</p><p>Nothing is used without your <strong>written permission</strong>. You can withdraw what you gave.</p></div>
+        <details class="ab-box fold"><summary class="ab-tag y"><h3>FULL CREDIT, OR ANONYMOUS</h3></summary><p>Everyone who helps is named on this page. If we use your material in the film, photo essay or archive, <strong>your credit goes with it</strong>. Prefer no name? Just say so.</p></details>
+        <details class="ab-box fold"><summary class="ab-tag y"><h3>COMPENSATED IF YOU WANT TO</h3></summary><p>Tick the box in the form. We <strong>agree it with you first</strong>, before anything is used.</p></details>
+        <details class="ab-box fold"><summary class="ab-tag y"><h3>STILL YOURS</h3></summary><p>Originals stay with you. We work from copies, and copies of what we record or digitise <strong>come back to you</strong>.</p></details>
+        <details class="ab-box fold"><summary class="ab-tag y"><h3>ONLY WITH YOUR YES</h3></summary><p>Nothing is used without your <strong>written permission</strong>. You can withdraw what you gave.</p></details>
       </div>
     </section>
 
@@ -639,15 +635,15 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
     <section id="timeline">
       <h2>TIMELINE</h2>
       <ol class="time">
-        <li><small>JAN–FEB 2027</small><b>Groundwork</b>Finding the oldest players first. Letters, permissions, and your material starts coming in.</li><li><small>MAR–MAY 2027</small><b>First recordings</b>Eldest players on record. Old tapes, photos and papers digitised.</li><li><small>JUN–SEP 2027</small><b>Main filming</b>Ten shoot days. Musicians play, listen back, and pass tunes on by ear.</li><li><small>OCT–NOV 2027</small><b>The season returns</b>Last interviews as the parties start again. Transcripts and Konkani translation.</li><li><small>DEC 2027–FEB 2028</small><b>Edit and archive</b>The 25-minute film is cut. The archive and photo essay come together.</li><li><small>MAR 2028</small><b>Back to Goa</b>Public screening and baithak, where the material returns to the people it came from.</li>
+        <li><details><summary><small>JAN–FEB 2027</small><h3>Groundwork</h3></summary><p>Finding the oldest players first. Letters, permissions, and your material starts coming in.</p></details></li><li><details><summary><small>MAR–MAY 2027</small><h3>First recordings</h3></summary><p>Eldest players on record. Old tapes, photos and papers digitised.</p></details></li><li><details><summary><small>JUN–SEP 2027</small><h3>Main filming</h3></summary><p>Ten shoot days. Musicians play, listen back, and pass tunes on by ear.</p></details></li><li><details><summary><small>OCT–NOV 2027</small><h3>The season returns</h3></summary><p>Last interviews as the parties start again. Transcripts and Konkani translation.</p></details></li><li><details><summary><small>DEC 2027–FEB 2028</small><h3>Edit and archive</h3></summary><p>The 25-minute film is cut. The archive and photo essay come together.</p></details></li><li><details><summary><small>MAR 2028</small><h3>Back to Goa</h3></summary><p>Public screening and baithak, where the material returns to the people it came from.</p></details></li>
       </ol>
       <p>Material is most useful <strong>before the end of November 2027</strong>, while we can still film around it.</p>
     </section>
 
     <section id="proposal">
       <h2>THE FULL PROPOSAL</h2>
-      <p><strong>The Goa Sound: an enquiry into how Goan music is carried, altered and lost, from the parish school to the trance party.</strong> By Prashant Kumar, for the Arts Research programme, India Foundation for the Arts. Tap a chapter to read it.</p>
-      <details class="ch"><summary><span class="n">01</span><h3>The proposition</h3></summary><div class="paper"><p>In November 2018 the Goa label Jazz Goa released a six-track album called <i>Elvis Lobo and friends</i>. Its own sleeve note explains what it is: material the guitarist Elvis Lobo recorded in the studio with whoever happened to be around, shelved for one reason or another, and left on a forgotten drive. It also says that the names of the singers and the composers are no longer known.</p>
+      <p><strong>The Goa Sound: an enquiry into how Goan music is carried, altered and lost, from the parish school to the trance party.</strong> By Prashant Kumar, for the Arts Research programme, India Foundation for the Arts. </p>
+      <details class="ab-box fold" id="chs"><summary class="ab-tag o"><h3>READ IT CHAPTER BY CHAPTER</h3></summary><details class="ch"><summary><span class="n">01</span><h3>The proposition</h3></summary><div class="paper"><p>In November 2018 the Goa label Jazz Goa released a six-track album called <i>Elvis Lobo and friends</i>. Its own sleeve note explains what it is: material the guitarist Elvis Lobo recorded in the studio with whoever happened to be around, shelved for one reason or another, and left on a forgotten drive. It also says that the names of the singers and the composers are no longer known.</p>
 <p>Not the performers only. The writers. Somebody made those tunes, and the record of who has gone.</p>
 <p>Four years earlier the same musician had released <i>The Goa Sound</i>, an album with more than twenty-five players, all named. The distance between those two records is not a story about one musician or one studio. It is how Goan music disappears, caught in the act, four years apart, with everyone involved still alive and reachable.</p>
 <p>Ask him about it and he is at ease. It is the music that sustains him, he says, not the thought of a legacy.</p>
@@ -721,7 +717,7 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
 <p><b>A note on speculation.</b> The questions in Section 1.2 are written so that a negative answer (no shared practice audible, no traceable drift, two musics that never touched, a term that dissolves under examination) is still a result, and still a film.</p>
 <p><b>Deliverables to IFA:</b> edited film; audio and oral-history archive; re-catalogued recordings; photo essay; interview transcripts and translation notes; map of surviving holdings; documentation of the public event; final report.</p><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
 <details class="ch"><summary><span class="n">10</span><h3>Timeline</h3></summary><div class="paper"><p>Fifteen months from January 2027.</p>
-<dl class="pt"><dt>Months 1–2</dt><dd>Groundwork: consent protocols; advisor appointed and briefed; institutional and archival survey opened; roster assembled from three independent routes, across the parish, tiatr and Mumbai route and the tourist and party years; oldest participants identified and consented; recording locations and permissions</dd><dt>Months 3–5</dt><dd>Priority oral history and demonstration sessions with the eldest practitioners; private archival recovery and digitisation of recordings, tapes and papers, beginning with Elvis Lobo's holdings; advisor's first reading (month 5)</dd><dt>Months 6–9</dt><dd>Principal filming across ten shoot days: play-don't-explain, listening, transmission and tape sessions, and the crossing session; continuous participant observation</dd><dt>Months 10–11</dt><dd>Remaining interviews; transcription, translation and analysis; advisor's reading before the edit; observation as the tourist season reopens</dd><dt>Months 12–14</dt><dd>Edit (five weeks offline, one week online), sound, colour, subtitling; photo essay; archive cataloguing</dd><dt>Month 15</dt><dd>Public screening and baithak; archive and map of holdings published; deliverables and final report</dd></dl><button type="button" class="shut">CLOSE CHAPTER</button></div></details>
+<dl class="pt"><dt>Months 1–2</dt><dd>Groundwork: consent protocols; advisor appointed and briefed; institutional and archival survey opened; roster assembled from three independent routes, across the parish, tiatr and Mumbai route and the tourist and party years; oldest participants identified and consented; recording locations and permissions</dd><dt>Months 3–5</dt><dd>Priority oral history and demonstration sessions with the eldest practitioners; private archival recovery and digitisation of recordings, tapes and papers, beginning with Elvis Lobo's holdings; advisor's first reading (month 5)</dd><dt>Months 6–9</dt><dd>Principal filming across ten shoot days: play-don't-explain, listening, transmission and tape sessions, and the crossing session; continuous participant observation</dd><dt>Months 10–11</dt><dd>Remaining interviews; transcription, translation and analysis; advisor's reading before the edit; observation as the tourist season reopens</dd><dt>Months 12–14</dt><dd>Edit (five weeks offline, one week online), sound, colour, subtitling; photo essay; archive cataloguing</dd><dt>Month 15</dt><dd>Public screening and baithak; archive and map of holdings published; deliverables and final report</dd></dl><button type="button" class="shut">CLOSE CHAPTER</button></div></details></details>
     </section>
 
     <section id="faq">
@@ -746,7 +742,7 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
   function newId(){ var a=new Uint8Array(12); crypto.getRandomValues(a); return [].map.call(a,function(x){return ("0"+x.toString(16)).slice(-2);}).join(""); }
   function v(i){ return $(i).value.trim(); }
   function kinds(){ return [].map.call(f.querySelectorAll("input[name=k]:checked"),function(x){return x.value;}); }
-  function say(t,at){ $("e").textContent=t; if(at) $(at).focus(); return null; }
+  function say(t,at){ $("e").textContent=t; if(at){ var o=$(at).closest("details"); if(o) o.open=true; $(at).focus(); } return null; }
   function mb(n){ return n<1048576 ? Math.max(1,Math.round(n/1024))+" KB" : (n/1048576).toFixed(1)+" MB"; }
 
   /* ---------- files ---------- */
@@ -848,6 +844,8 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
     if(navigator.share) navigator.share({title:"The Goa Sound",text:t,url:u}).catch(function(){});
     else window.open("https://wa.me/?text="+encodeURIComponent(t+"\n"+u),"_blank","noopener");
   });
+  function openP(){ if(location.hash==="#proposal") $("chs").open=true; } openP(); addEventListener("hashchange",openP);
+  document.querySelectorAll('a[href="#proposal"]').forEach(function(x){ x.addEventListener("click",function(){ $("chs").open=true; }); });
   document.querySelectorAll(".shut").forEach(function(x){x.addEventListener("click",function(){ var d=x.closest("details"); d.open=false; d.scrollIntoView({block:"center",behavior:"instant"}); d.querySelector("summary").focus({preventScroll:true}); });});
   document.querySelectorAll(".ch").forEach(function(d){d.addEventListener("toggle",function(){ if(d.open) mapTrack("goa_sound_chapter",{chapter:d.querySelector("summary").textContent}); });});
 })();
