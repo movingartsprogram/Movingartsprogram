@@ -862,7 +862,7 @@ window.MAP_PAST = [
 ];
 
 window.MAP_PAST_EXTRA = {
-  "atmasphere": {photo: "atmasphere-elvis-lobo-dgazebo-benaulim-goa-2026-12-23", small: true},
+  "atmasphere": {photo: "atmasphere-elvis-lobo-dgazebo-benaulim-goa-2026-12-23", small: true, watch: "https://youtu.be/BORjUri_DxU"},
   "six-string-seance": {photo: "six-string-seance-elvis-lobo-saltamontes-anjuna-goa-2026-10-29", watch: "https://www.instagram.com/reel/DeeA61utaNw/",
     blurb: "A modern-day baithak over music, vinyls, magic and stories, all of us sitting in one big circle: a pulp horror party on Halloween eve."},
   "roll-heads": {photo: "roll-heads-guru-bar-anjuna-goa-2026-11-01"},
