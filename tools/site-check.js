@@ -33,6 +33,10 @@ const checks = [
       body: JSON.stringify({ band: "Site check", city: "Goa", genres: ["Rock"], contact: "Site check", phone: "+919876543210", email: "check@example.com", consent: true, photo: "data:image/jpeg;base64,aGVsbG8=", videos: [] }) }));
     must(a.ok === false && a.field === "photo", "unexpected answer: " + (a.error || "none"));
   }],
+  ["The Goa Sound upload form: can save to the Sheet, save files and send email", async () => {
+    const h = json(await text(await address("/the-goa-sound/", "SCRIPT_URL")));
+    must(h.ok && h.sheet && h.drive && h.mail, "not working: " + (["sheet", "drive", "mail"].filter(k => !h[k]).join(", ") || "unknown"));
+  }],
   ["Artists Corner list", async () => {
     const a = json(await text(await address("/artists/", "SCRIPT_URL") + "?action=list"));
     must(a.ok && a.artists && a.artists.length, "no artists in the list");

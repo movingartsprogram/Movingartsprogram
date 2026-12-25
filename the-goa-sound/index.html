@@ -426,6 +426,7 @@ section > h2{margin-bottom:10px;}
 .pk-b{position:absolute;right:4px;bottom:4px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:12px;cursor:pointer;display:grid;place-items:center;}
 .pk-b::before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(0,0,0,.6);z-index:-1;} .pk-b{isolation:isolate;}
 @media (min-width:620px){.pk{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:center;}.pk-s{margin:0;}}
+form[hidden],.ab-box:has(> #done:not([hidden])) > p.up{display:none!important;}
 .tape{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55));}
 .reel{animation:reel 7s linear infinite;} @keyframes reel{to{transform:rotate(-360deg);}}
 @media (prefers-reduced-motion:reduce){.reel{animation:none;}}
@@ -738,7 +739,7 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
 </div>
 <script>
 (function(){
-  var SCRIPT_URL = "";   /* the web app link (ends in /exec). While it is empty the form uses WhatsApp and email. */
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtRou9eg0CNROBN73L9SJJ5RkGvQAhMD9mTlM-qE88_tBgi_RygOn8VshATKafDg7Zjw/exec";   /* the web app link (ends in /exec). While it is empty the form uses WhatsApp and email. */
   var $=function(i){return document.getElementById(i);}, f=$("sf"), MAX=20*1024*1024, MAXN=12, picked=[], sid=newId(), saved=false, sending=false;
   var EXT=/\.(jpe?g|png|webp|gif|heic|heif|tiff?|bmp|mp3|m4a|aac|wav|ogg|oga|opus|flac|amr|aiff?|mp4|mov|m4v|3gp|webm|avi|mkv|mpe?g|pdf|docx?|odt|rtf|txt)$/i;
   if(SCRIPT_URL) $("share").className="sc";
