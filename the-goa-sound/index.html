@@ -420,6 +420,12 @@ section{padding-top:26px;}
 section:first-of-type{padding-top:26px;}
 section > h2{margin-bottom:10px;}
 .top{display:grid;gap:14px;}
+.pk-s{position:relative;margin-bottom:12px;}
+.pk-r{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r-md);scrollbar-width:none;} .pk-r::-webkit-scrollbar{display:none;}
+.pk-r img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;display:block;}
+.pk-b{position:absolute;right:4px;bottom:4px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:12px;cursor:pointer;display:grid;place-items:center;}
+.pk-b::before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(0,0,0,.6);z-index:-1;} .pk-b{isolation:isolate;}
+@media (min-width:620px){.pk{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:center;}.pk-s{margin:0;}}
 .tape{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55));}
 .reel{animation:reel 7s linear infinite;} @keyframes reel{to{transform:rotate(-360deg);}}
 @media (prefers-reduced-motion:reduce){.reel{animation:none;}}
@@ -570,7 +576,7 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
         <p>The project was selected in December 2026 under IFA's <strong>Arts Research programme</strong>, after review by an outside panel.</p>
         <p>IFA is an independent, not-for-profit foundation in Bangalore. It was set up as a public charitable trust in 1993 and has supported work in the arts across India since 1995: research, practice, education, archives and museums.</p>
         <p><a href="https://indiaifa.org/" target="_blank" rel="noopener noreferrer" onclick="mapTrack('goa_sound_link',{to:'ifa'})">Visit indiaifa.org &rarr;</a></p></div>
-      <div class="ab-box"><p class="ab-tag">PRASHANT KUMAR</p><p>Filmmaker for more than 20 years, writer and director of the Telugu feature <strong>Mithai</strong> (2019). In Goa since 2019, he founded Moving Arts Program in 2021.</p></div>
+      <div class="ab-box pk"><div class="pk-s"><div class="pk-r" id="pkr" tabindex="0" role="region" aria-label="Photos of Prashant Kumar"><img src="/the-goa-sound/prashant-kumar-filmmaker-1.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Prashant Kumar smiling on a film shoot, in a red visor"><img src="/the-goa-sound/prashant-kumar-filmmaker-2.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Prashant Kumar laughing with crew members on an outdoor film shoot"><img src="/the-goa-sound/prashant-kumar-filmmaker-3.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Prashant Kumar looking through magnifying glasses"><img src="/the-goa-sound/prashant-kumar-filmmaker-4.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Prashant Kumar speaking at a studio microphone"></div><button type="button" class="pk-b" id="pkb" aria-label="Pause photos">&#10073;&#10073;</button></div><div><p class="ab-tag">PRASHANT KUMAR, FILMMAKER</p><p>Filmmaker for more than 20 years, writer and director of the Telugu feature <strong>Mithai</strong> (2019). In Goa since 2019, he founded Moving Arts Program in 2021.</p></div></div>
     </section>
 
     <section id="looking">
@@ -825,6 +831,16 @@ button.btn{width:100%;cursor:pointer;} button.btn:disabled{opacity:.75;cursor:de
     mapTrack("goa_sound_share",{method:"email",kinds:m.k.join(",")});
     location.href="mailto:movingartsp@gmail.com?subject="+encodeURIComponent("The Goa Sound: something to share")+"&body="+encodeURIComponent(m.text.replace(/\n/g,"\r\n"));
   });
+  (function(){
+    var r=$("pkr"),b=$("pkb"),on=!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches),seen=false;
+    function set(v){ on=v; b.innerHTML=v?"&#10073;&#10073;":"&#9654;"; b.setAttribute("aria-label",v?"Pause photos":"Play photos"); }
+    function next(){ var w=r.clientWidth,i=Math.round(r.scrollLeft/w)+1; r.scrollTo({left:i>=r.children.length?0:i*w,behavior:"smooth"}); }
+    set(on);
+    b.addEventListener("click",function(){ set(!on); if(on) next(); });
+    r.addEventListener("pointerdown",function(){ set(false); });
+    if("IntersectionObserver" in window) new IntersectionObserver(function(e){ seen=e[0].isIntersecting; },{threshold:.4}).observe(r); else seen=true;
+    setInterval(function(){ if(on&&seen&&!document.hidden) next(); },3500);
+  })();
   $("sh").addEventListener("click",function(){
     var u="https://movingartsprogram.com/the-goa-sound/", t="*THE GOA SOUND*\nThe music film Goa needs.\n\nFunded by India Foundation for the Arts.\nDirected by Prashant Kumar.\nPowered by you.\n\nGot an old photo, tape or story of music in Goa? Send it in:";
     mapTrack("goa_sound_page_share");
