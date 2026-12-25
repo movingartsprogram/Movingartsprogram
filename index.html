@@ -691,6 +691,31 @@ a.blink-pink:hover,a.blink-green:hover{opacity:1;animation:none;text-shadow:0 0 
 }
 .poster figcaption{font-family:Tahoma,Arial,sans-serif;font-size:7px;color:var(--phos-dim);text-align:center;letter-spacing:1px;margin-top:3px;}
 
+/* ---------- about page: boxes ---------- */
+.ab-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0;}
+.ab-box,.ab-stat{
+  background:linear-gradient(180deg,#101c10 0%, #070d07 100%);border-radius:var(--r-md);
+  box-shadow:0 8px 14px rgba(0,0,0,.45),
+             inset 0 2px 3px rgba(124,252,0,.14), inset 0 -5px 8px rgba(0,0,0,.6);
+}
+.ab-stat{display:block;padding:13px 5px 11px;text-align:center;text-decoration:none;}
+.ab-stat b{display:block;font-family:'Press Start 2P',monospace;font-weight:400;font-size:15px;line-height:1.2;color:var(--phos);text-shadow:0 0 6px rgba(124,252,0,.4);}
+.ab-stat:nth-child(2) b{color:var(--vu);text-shadow:0 0 6px rgba(255,225,53,.4);}
+.ab-stat:nth-child(3) b{color:var(--mag);text-shadow:0 0 6px rgba(255,47,176,.4);}
+.ab-stat span{display:block;margin-top:7px;font-family:'VT323',monospace;font-size:calc(15px * var(--ts,1));line-height:1.15;color:#d8e8d8;}
+.ab-stat .ab-go{margin-top:3px;color:var(--phos);text-decoration:underline;text-underline-offset:3px;}
+.ab-box{padding:13px 14px 12px;margin:0 0 10px;}
+.page .ab-box p:last-child{margin-bottom:0;}
+.ab-box .ab-tag{font-family:Tahoma,Arial,sans-serif;font-weight:bold;font-size:calc(10px * var(--ts,1));line-height:1.3;letter-spacing:1px;color:var(--phos);margin:0 0 6px;}
+.ab-box .ab-tag.y{color:var(--vu);}
+.ab-box .ab-tag.m{color:#ff6cc7;}
+.ab-box strong{font-weight:400;color:var(--vu);}
+.ab-elvis{display:flex;gap:12px;align-items:center;}
+.ab-elvis img{flex:0 0 auto;width:92px;height:112px;object-fit:cover;border-radius:12px;box-shadow:0 0 0 2px rgba(255,47,176,.65), 0 6px 12px rgba(0,0,0,.5);}
+.ab-elvis div{min-width:0;overflow-wrap:anywhere;}
+.page .ab-end{text-align:center;color:var(--vu);font-size:calc(18px * var(--ts,1));line-height:1.2;margin:14px auto 4px;}
+.ab-ctas{text-align:center;}
+
 /* ---------- support page ---------- */
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:8px;}
 .card{
@@ -1196,12 +1221,35 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
         <h2 class="page-title">ABOUT US</h2>
         <p class="page-kicker">We do it to keep the scene alive and thriving.</p>
         <p>Moving Arts Program is a pro-bono music platform founded by filmmaker Prashant Kumar alongside a small network of dedicated, like-minded individuals.</p>
-        <p>We take immense pride in curating, promoting, and organizing live music that breaks the mold—focusing on unique, non-commercial, and original sounds that standard venues often overlook. Since our inception, we have hosted over 100 gigs across both North and South Goa, bringing together incredible independent artists from all corners of the globe. While our stage welcomes international talent, our most frequent and definitive collaborator remains Goa's own guitar god, Elvis Lobo.</p>
-        <p>We do it entirely to keep the independent music scene alive and thriving.</p>
+        <div class="ab-stats">
+          <a class="ab-stat" href="/past-gigs/" onclick="mapTrack('about_link_click',{to:'past_gigs_stat'})"><b>200+</b><span>gigs, North &amp; South Goa</span><span class="ab-go">See some</span></a>
+          <div class="ab-stat"><b>2021</b><span>founded in Goa</span></div>
+          <div class="ab-stat"><b>100%</b><span>pro bono. Artists get paid</span></div>
+        </div>
+        <div class="ab-box">
+          <p class="ab-tag">WHAT WE DO</p>
+          <p>We take immense pride in curating, promoting, and organizing live music that breaks the mold: <strong>unique, non-commercial, and original sounds</strong> that standard venues often overlook. We bring together incredible independent artists from all corners of the globe.</p>
+        </div>
+        <div class="ab-box ab-elvis">
+          <picture><source srcset="/elvis-lobo/elvis-lobo-photos/photos/elvis-lobo-goa-guitarist-gibson-sg-spotlight-thumb.webp" type="image/webp"><img src="/elvis-lobo/elvis-lobo-photos/photos/elvis-lobo-goa-guitarist-gibson-sg-spotlight-thumb.jpg" alt="Elvis Lobo playing guitar live in Goa" width="92" height="112" loading="lazy"></picture>
+          <div>
+            <p class="ab-tag m">OUR MOST FREQUENT COLLABORATOR</p>
+            <p>Goa's own guitar god, <strong>Elvis Lobo</strong>.</p>
+            <p><a class="page-more" href="/elvis-lobo/" onclick="mapTrack('about_link_click',{to:'elvis'})">His full story &rarr;</a></p>
+          </div>
+        </div>
         <h3>ABOUT THE FOUNDER</h3>
-        <p>Prashant is a filmmaker, advertising veteran, a serial entrepreneur and passionate music promoter. He has directed hundreds of ads and documentaries and been part of many start-ups. He made his feature film debut with Mithai—a Telugu dark comedy tribute to The Big Lebowski. In true Lebowski fashion, the film tanked theatrically across 24 countries, only to later achieve a massive cult following in the digital space garnering more than 10 million views after being taken off from Amazon Prime.</p>
-        <p>Following this "commercial debacle," Prashant relocated to Goa in 2019, pivoting to his first true love: music.</p>
-        <p>A music connoisseur at heart who has been promoting gigs and independent artists since 2003, Prashant founded Moving Arts Program in Goa in 2021. For him, this isn't a career—it's a passion project.</p>
+        <p>Prashant is a filmmaker, advertising veteran, a serial entrepreneur and passionate music promoter. He has directed hundreds of ads and documentaries and been part of many start-ups.</p>
+        <div class="ab-box" style="margin-top:10px">
+          <p class="ab-tag y">THE FILM: MITHAI</p>
+          <p>His feature debut, a Telugu dark comedy tribute to The Big Lebowski. In true Lebowski fashion, it <strong>tanked theatrically across 24 countries</strong>, only to later achieve a massive cult following in the digital space, garnering <strong>more than 10 million views</strong> after being taken off from Amazon Prime.</p>
+        </div>
+        <div class="ab-box">
+          <p class="ab-tag">THE MOVE TO GOA</p>
+          <p>Following this "commercial debacle," Prashant relocated to Goa in <strong>2019</strong>, pivoting to his first true love: music. A music connoisseur at heart who has been promoting gigs and independent artists since 2003, he founded Moving Arts Program in <strong>2021</strong>.</p>
+        </div>
+        <p class="ab-end">For him, this isn't a career. It's a passion project.</p>
+        <div class="ab-ctas"><a class="cta" href="/gigs/" onclick="mapTrack('about_link_click',{to:'gigs'})">UPCOMING GIGS IN GOA</a></div>
         <div class="page-home-end"><button type="button" class="wa-btn" onclick="showPage('home')" aria-label="Home" title="Home">⌂</button></div>
       </div>
 
