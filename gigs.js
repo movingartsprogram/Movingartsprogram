@@ -131,6 +131,18 @@ window.MAP_GIGS = [
     info: "/rock-revival/"
   },
   {
+    id: "the-conversations",
+    name: "The Conversations",
+    date: "2027-01-28", time: "17:30",
+    venue: "People's Beach Shack", area: "Benaulim", board: "Benaulim",
+    who: "Elvis & Peter Tegner",
+    lineup: [{name: "Elvis Lobo", role: "guitar, Goa"}, {name: "Peter Tegner", role: "guitar, Sweden"}],
+    blurb: "The most iconic gig ever in Goa. Two masters, first time together: Elvis Lobo from Goa and Peter Tegner from Sweden, two guitars in conversation as the sun goes down. A sundowner at People's Beach Shack, Waadi / Trinity Beach, Benaulim.",
+    tickets: "free",
+    price: "Free entry · 5.30 PM onwards",
+    images: ["/gigs/img/the-conversations-elvis-lobo-peter-tegner-peoples-beach-shack-benaulim-goa-2027-01-28.jpg"]
+  },
+  {
     id: "the-feni-trail-3",
     name: "The Feni Trail",
     date: "2027-02-06", time: "", endDay: "2027-02-07",
