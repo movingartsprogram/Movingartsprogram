@@ -135,7 +135,7 @@ window.MAP_PAST = [
    blurb: "Friends and guitars for The Boss on his birthday.",
    watch: "https://youtu.be/tsmKt7yXSAU"},
   {id: "karim-vs-tatiana", photo: "jazz-duet-karim-vs-tatiana-saltamontes-anjuna-goa-2026-03-20",
-   name: "Jazz Duet: Karim vs Tatiana", date: "2026-03-20", time: "20:00",
+   name: "Jazz Duet: Karim vs Tatyana", date: "2026-03-20", time: "20:00",
    venue: "Saltamontes", area: "Anjuna",
    lineup: [{name: "Karim Ellaboudi", role: "keys"}, {name: "Tatyana Dichenko", role: "keys"}],
    blurb: "A duel that is really a duet: two keyboards trading jazz. There is no fight in music, only love.",
