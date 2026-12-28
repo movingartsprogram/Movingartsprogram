@@ -83,7 +83,7 @@ const server = http.createServer((req, res) => {
     const ma = "<!-- PAST:START (written by tools/prerender-gigs.js, do not edit by hand) -->", mi = ls.indexOf(ma), mj = ls.indexOf("<!-- PAST:END -->");
     if (mi < 0 || mj < mi) throw new Error("marker missing in llms.txt: PAST");
     fs.writeFileSync(LF, ls.slice(0, mi + ma.length) + "\n" + past.gigs.map(g =>
-      "- [" + g.name + "](" + SITE + "/past-gigs/#" + g.id + "): " + g.when + ". " + g.place + ", Goa." +
+      "- [" + g.name + "](" + SITE + "/past-gigs/#" + g.id + "): " + g.when + ". " + g.place + (/Goa$/.test(g.place) ? "." : ", Goa.") +
       (g.lineup.length ? " " + g.lineup.map(m => m.name).join(", ") + "." : "")).join("\n") + "\n" + ls.slice(mj));
     console.log("past-gigs/index.html: wrote " + past.n + " past gig(s) as plain HTML.");
     console.log("gigs/index.html: wrote " + out.n + " upcoming gig(s) as plain HTML + event data.");

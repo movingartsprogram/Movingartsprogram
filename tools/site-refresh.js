@@ -29,7 +29,7 @@ const gigs = box.window.MAP_GIGS_UPCOMING ? box.window.MAP_GIGS_UPCOMING() : [];
 
 const D = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function day(iso) { const d = new Date(iso + "T00:00:00Z"); return D[d.getUTCDay()] + " " + d.getUTCDate() + " " + M[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
-function clock(t) { if (!t) return ""; const h = +t.slice(0, 2), m = t.slice(3); return ((h % 12) || 12) + (m !== "00" ? "." + m : "") + (h < 12 ? " AM" : " PM"); }
+function clock(t) { if (!t) return ""; const h = +t.slice(0, 2), m = t.slice(3); return ((h % 12) || 12) + (m !== "00" ? ":" + m : "") + (h < 12 ? " AM" : " PM"); }
 function entry(g) {
   const when = g.endDay ? day(g.date) + " – " + day(g.endDay) : day(g.date) + (g.time ? ", " + clock(g.time) : "");
   const area = g.area ? ", " + g.area : "";

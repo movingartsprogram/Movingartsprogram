@@ -10,7 +10,7 @@ MAP runs its own gig series, the Grateful Dead Tribute Festival at Guru Bar, Anj
 Upcoming MAP gigs (from the site's gig list, oldest first):
 
 - **5th Rock Revival**: Sat 16 Jan 2027, 7 PM. Domingos Gazebo, Varca, Goa. With Western Express Highway, Gory and Cream π. Early bird ₹399 (first 75, till 31 Dec) · ₹599 (1–15 Jan) · ₹800 on the day. [Book tickets](https://movingartsprogram.com/gig-bookings/). [Details](https://movingartsprogram.com/gigs/#rock-revival-5). [Gig info & FAQ](https://movingartsprogram.com/rock-revival/).
-- **The Conversations**: Thu 28 Jan 2027, 5.30 PM. People's Beach Shack, Benaulim, Goa. With Elvis Lobo and Peter Tegner. Free entry, no ticket needed. [Details](https://movingartsprogram.com/gigs/#the-conversations).
+- **The Conversations**: Thu 28 Jan 2027, 5:30 PM. People's Beach Shack, Benaulim, Goa. With Elvis Lobo and Peter Tegner. Free entry, no ticket needed. [Details](https://movingartsprogram.com/gigs/#the-conversations).
 - **The Feni Trail**: Sat 6 Feb 2027 – Sun 7 Feb 2027. Dudhsagar Plantation, South Goa. By invitation only. [Details](https://movingartsprogram.com/gigs/#the-feni-trail-3). [About The Feni Trail](https://movingartsprogram.com/the-feni-trail/).
 <!-- UPCOMING:END -->
 
@@ -27,12 +27,12 @@ MAP has put on more than 200 gigs in Goa. These are a selection, newest first:
 - [AtmaSphere](https://movingartsprogram.com/past-gigs/#atmasphere): Wed 23 Dec 2026, 8 PM. D'Gazebo by The Blue Lagoon, Benaulim, Goa. Raul Sengupta, Elvis Lobo.
 - [Solos & Sundowners](https://movingartsprogram.com/past-gigs/#solos-and-sundowners): Tue 15 Dec 2026, 5:30 PM. People's Beach Shack, Benaulim, Goa. Elvis Lobo, Peter.
 - [Space Odyssey](https://movingartsprogram.com/past-gigs/#space-odyssey): Thu 3 Dec 2026, 8 PM. Saltamontes, Anjuna, Goa. Elvis Lobo, DJ Voyager, DJ Lorenz.
-- [The Feni Trail: 2nd edition](https://movingartsprogram.com/past-gigs/#the-feni-trail): Sun 29 Nov – Mon 30 Nov 2026. Dudhsagar Plantation, South Goa, Goa.
+- [The Feni Trail: 2nd edition](https://movingartsprogram.com/past-gigs/#the-feni-trail): Sun 29 Nov – Mon 30 Nov 2026. Dudhsagar Plantation, South Goa.
 - [Bikers Night 2026: Let There Be Guitar](https://movingartsprogram.com/past-gigs/#bikers-night): Fri 27 Nov 2026, 8 PM. Guru Bar, Anjuna, Goa. Elvis Lobo, Ravi Iyer, Darin, Cliffy.
 - [Bombay Rock Xchange](https://movingartsprogram.com/past-gigs/#bombay-rock-xchange): Sat 21 Nov – Sun 22 Nov 2026. Saltamontes, Anjuna (Sat) and Domingos Gazebo, Varca (Sun), Goa. Luke Kenny, Ravi Iyer, Saket Rao, Tejal Varadkar, Kamikaze, Cream π.
 - [Roll Heads](https://movingartsprogram.com/past-gigs/#roll-heads): Sun 1 Nov 2026. Guru Bar, Anjuna, Goa. Roll Heads.
 - [Six String Séance](https://movingartsprogram.com/past-gigs/#six-string-seance): Thu 29 Oct 2026. Saltamontes, Anjuna, Goa. Elvis Lobo, Bobby.
-- [The Feni Trail: 1st edition](https://movingartsprogram.com/past-gigs/#feni-trail-1): Sat 17 Oct – Sun 18 Oct 2026. Dudhsagar Plantation, South Goa, Goa. Elvis Lobo.
+- [The Feni Trail: 1st edition](https://movingartsprogram.com/past-gigs/#feni-trail-1): Sat 17 Oct – Sun 18 Oct 2026. Dudhsagar Plantation, South Goa. Elvis Lobo.
 - [Bombay Lights](https://movingartsprogram.com/past-gigs/#bombay-lights): Thu 24 Sep 2026, 8 PM. Zac's Taverna, Benaulim, Goa. Vinayak Pol, Umesh Warbhuvan, Apoorv Petkar, Niranjan Joshi, Sayar Mitra.
 - [Sanjay Joseph: Unaccompanied](https://movingartsprogram.com/past-gigs/#sanjay-joseph): Thu 10 Sep 2026, 8 PM. Saltamontes, Anjuna, Goa. Sanjay Joseph.
 - [All Shook Up: 2nd Elvis Presley Tribute Festival](https://movingartsprogram.com/past-gigs/#all-shook-up): Wed 2 Sep 2026, 8 PM. Silva Heritage, Benaulim, Goa. Elvis Lobo, Kartik Shirpurkar.
@@ -79,8 +79,8 @@ MAP has put on more than 200 gigs in Goa. These are a selection, newest first:
 - [Elvis Lobo Live](https://movingartsprogram.com/past-gigs/#elvis-lobo-live-domnick): Sat 22 Feb 2025, 8 PM. Domnick Shack, Benaulim, Goa. Elvis Lobo, Joe Ferrao, Graeme Hamilton.
 - [Reggae & Funk: Graeme Hamilton + Satya](https://movingartsprogram.com/past-gigs/#graeme-and-satya): Sat 15 Feb 2025, 8 PM. Domnick Shack, Benaulim, Goa. Graeme Hamilton, Satya.
 - [Let's Dance: Graeme Hamilton](https://movingartsprogram.com/past-gigs/#graeme-domnick-jan-2025): Sat 25 Jan 2025, 8 PM. Domnick Shack, Benaulim, Goa. Graeme Hamilton, Ben.
-- [Sufiana Sakoon: Meer Brothers Live](https://movingartsprogram.com/past-gigs/#sufiana-sakoon): Fri 17 Jan 2025, 8 PM. Domnick Shack, Benaulim, Goa. Meer Brothers.
-- [Sufiana Sakoon: Meer Brothers](https://movingartsprogram.com/past-gigs/#meer-brothers-your-story-2025): Thu 16 Jan 2025, 8 PM. Your Story, Benaulim, Goa. Meer Brothers.
+- [Sufiana Sukoon: Meer Brothers Live](https://movingartsprogram.com/past-gigs/#sufiana-sakoon): Fri 17 Jan 2025, 8 PM. Domnick Shack, Benaulim, Goa. Meer Brothers.
+- [Sufiana Sukoon: Meer Brothers](https://movingartsprogram.com/past-gigs/#meer-brothers-your-story-2025): Thu 16 Jan 2025, 8 PM. Your Story, Benaulim, Goa. Meer Brothers.
 - [Spirit of Reggae: Canacona](https://movingartsprogram.com/past-gigs/#spirit-of-reggae-canacona): Sun 12 Jan 2025, 5:30 PM. Kala Bahia, Canacona, Goa. Elvis Lobo, Graeme Hamilton.
 - [Spirit of Reggae](https://movingartsprogram.com/past-gigs/#spirit-of-reggae): Sat 11 Jan 2025, 8 PM. Cinnamon, Benaulim, Goa. Elvis Lobo, Graeme Hamilton.
 - [Spirit of Reggae: Elvis Lobo & Graeme Hamilton](https://movingartsprogram.com/past-gigs/#elvis-graeme-cinnamon-dec-2024): Mon 23 Dec 2024, 8 PM. Cinnamon, Benaulim, Goa. Elvis Lobo, Graeme Hamilton.
@@ -96,7 +96,7 @@ MAP has put on more than 200 gigs in Goa. These are a selection, newest first:
 - [Elvis Lobo & Friends](https://movingartsprogram.com/past-gigs/#elvis-friends-sep-2024): Sat 7 Sep 2024, 8 PM. The Beach House, Betalbatim, Goa. Elvis Lobo, Cliffy, Darin.
 - [Viom Xaanti: Launch Party](https://movingartsprogram.com/past-gigs/#viom-xaanti): Sat 10 Aug 2024, 9 PM. Club el Camino, The Beach House, Betalbatim, Goa. Saaheel Bhatia, Roy.
 - [Satya & The Kools](https://movingartsprogram.com/past-gigs/#satya-and-the-kools): Sat 27 Jul 2024, 8 PM. The Beach House, Betalbatim, Goa. Satya, Xavier, Duggy, Sagar.
-- [Houses of the Holy Nights](https://movingartsprogram.com/past-gigs/#houses-of-the-holy-nights): Sat 6 Jul 2024, 10 PM. An invite-only house gig, South Goa, Goa. Satya, Sagar, Duggy.
+- [Houses of the Holy Nights](https://movingartsprogram.com/past-gigs/#houses-of-the-holy-nights): Sat 6 Jul 2024, 10 PM. An invite-only house gig, South Goa. Satya, Sagar, Duggy.
 - [All Hail the Boss: Elvis Lobo Solo Live](https://movingartsprogram.com/past-gigs/#all-hail-the-boss): Wed 5 Jun 2024, 9:30 PM. A house in Benaulim, Goa. Elvis Lobo.
 - [Anirban Unplugged](https://movingartsprogram.com/past-gigs/#anirban-unplugged): Sat 25 May 2024, 9 PM. A house in Benaulim, Goa. Anirban Halder.
 - [Shanti Jams: Jamming for Peace](https://movingartsprogram.com/past-gigs/#shanti-jams-19-may-2024): Sun 19 May 2024, 6 PM. Bambolim Beach Resort, Goa. Elvis Lobo, Satya, Ozzie, Roy, Sagar.

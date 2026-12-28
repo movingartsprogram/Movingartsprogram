@@ -27,7 +27,8 @@
      type      optional Google event type, default "MusicEvent" (use "Event" for non-gigs)
      price     optional text, e.g. "₹499 early bird · ₹799 · ₹1000 at the gate"
      lowPrice, highPrice   numbers in ₹, for Google (online and gate gigs)
-     onSale    optional "YYYY-MM-DD" tickets went on sale, for Google (gate gigs default to the gig date)
+     onSale    optional "YYYY-MM-DD" tickets went on sale (free gigs: the day it was announced), for Google
+               (gate and free gigs default to the gig date)
      star      true for the headline gig (glow + "GIG OF THE YEAR")
      images    1 or 2 pictures in /gigs/img/, 240×300 (4:5), about 15–25 KB each.
                Two pictures take turns. (They show small, so bigger files only slow phones.)
@@ -139,7 +140,7 @@ window.MAP_GIGS = [
     lineup: [{name: "Elvis Lobo", role: "guitar, Goa"}, {name: "Peter Tegner", role: "guitar, Sweden"}],
     blurb: "The most iconic gig ever in Goa. Two masters, first time together: Elvis Lobo from Goa and Peter Tegner from Sweden, two guitars in conversation as the sun goes down. A sundowner at People's Beach Shack, Waadi / Trinity Beach, Benaulim.",
     tickets: "free",
-    price: "Free entry · 5.30 PM onwards",
+    price: "Free entry · 5:30 PM onwards", onSale: "2026-12-27",
     images: ["/gigs/img/the-conversations-elvis-lobo-peter-tegner-peoples-beach-shack-benaulim-goa-2027-01-28.jpg"]
   },
   {
