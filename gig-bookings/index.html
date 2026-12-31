@@ -222,6 +222,13 @@ input::placeholder,textarea::placeholder{color:#2c6a2c;}
 /* ---------- confirmation ---------- */
 .confirm{display:none;}
 .confirm.show{display:block;}
+/* ---------- easier to read and tap on a phone (audit, 31 Dec 2026) ---------- */
+.form-field .opt,.poster-cap,.ripple-credit,.rzp-methods{color:#8fbf8f !important;}
+#formWrap input::placeholder,#formWrap textarea::placeholder,#findWrap input::placeholder{color:#6f9f6f;opacity:1;}
+.form-field input,.form-field select{min-height:46px;}
+#submitBtn,#findBtn,#qbBtn{min-height:48px;}
+.form-field .bad{outline:2px solid var(--mag);outline-offset:1px;}
+.err a{color:var(--vu);}
 /* ---------- "hold on, your ticket is coming" (full screen) ---------- */
 .confirm.hold.full.show{position:fixed;inset:0;z-index:9000;display:flex;overflow:auto;padding:20px;margin:0;
   background:radial-gradient(ellipse at center,#16240f 0%,#050805 75%);}
@@ -797,7 +804,7 @@ var FREE_ON = (function(){
 
           <div class="form-field">
             <label for="fSeats">NUMBER OF TICKETS <span class="opt">(EACH PERSON GETS THEIR OWN QR)</span></label>
-            <select id="fSeats"></select>
+            <select id="fSeats"><option value="">Loading…</option></select>
           </div>
 
           <div class="form-field">
@@ -823,9 +830,9 @@ var FREE_ON = (function(){
             <a class="cta cta-block cta-gold" id="inappBtn" hidden>OPEN THIS PAGE IN CHROME</a>
           </div>
 
-          <p class="err" id="formErr"></p>
+          <p class="err" id="formErr" role="alert"></p>
 
-          <button type="button" class="cta cta-block" id="submitBtn">BOOK &amp; PAY SECURELY</button>
+          <button type="button" class="cta cta-block" id="submitBtn" disabled>LOADING…</button>
           <p class="small">Your name and number are used only to manage this booking. We don't share them with anyone.</p>
           <p class="small">You get a full refund if MAP cancels the gig, or postpones it and the new date doesn't suit you. <a href="/policies/#refunds" style="color:var(--vu)">Read our policies</a></p>
 
@@ -1034,7 +1041,7 @@ var FREE_ON = (function(){
             <label for="fdProof">BOOKING REFERENCE <span class="opt">(OR EMAIL, OR UPI TRANSACTION ID)</span></label>
             <input type="text" id="fdProof" autocomplete="off" autocapitalize="characters" placeholder="e.g. MAP-K7M2 or 412345678901" maxlength="100">
           </div>
-          <p class="err" id="findErr"></p>
+          <p class="err" id="findErr" role="alert"></p>
           <button type="button" class="cta cta-block cta-gold" id="findBtn">FIND MY TICKETS</button>
           <div id="findResult"></div>
         </div>
@@ -1230,6 +1237,8 @@ function renderMulti(){
   for(var i = 0; i < EVENTS.length; i++){ if(gigOpen(EVENTS[i])) anyOpen = true; }
   if(!anyOpen){
     btn.disabled = true; btn.textContent = "SOLD OUT";
+  } else if(!BUSY){
+    btn.disabled = false; btn.textContent = CONFIRM_TXT;
   }
 
   var sel = document.getElementById("fSeats");
@@ -1312,19 +1321,23 @@ function loadEvent(){
   var answered = false;
   window[cb] = function(data){
     answered = true;
+    if(multiGig() && EVENT_LIVE){ window[cb] = function(){}; return; }   /* second answer: never undo the guest's pick */
     if(data && data.ok && data.event){ CFG_TRIES = 0; EVENT_LIVE = true; for(var k in data.event){ EVENT[k] = data.event[k]; } }
     if(data && data.ok && data.events && data.events.length > 1){
       EVENTS = data.events;
       buildVenuePicker();
     }
+    if(LAST && LAST.ev){ for(var q in LAST.ev){ if(LAST.ev[q] !== undefined) EVENT[q] = LAST.ev[q]; } }   /* a booking being picked up again keeps its own gig */
     renderEvent();
     window[cb] = function(){};
     if(!(data && data.ok)) retryLoad();
   };
   var s = document.createElement("script");
   s.src = SCRIPT_URL + "?action=config&callback=" + cb;
-  s.onerror = function(){ if(!answered){ renderEvent(); retryLoad(); } };
+  s.onerror = function(){ if(!answered){ answered = true; renderEvent(); retryLoad(); } };
   document.head.appendChild(s);
+  /* no answer at all: ask again (a late answer to the first one still counts) */
+  setTimeout(function(){ if(!answered && !EVENT_LIVE){ answered = true; retryLoad(); } }, 12000);
 }
 /* On a busy launch morning Google can be slow to answer. Try again by
    itself (after 2, 4 and 8 seconds) instead of leaving a dead page. */
@@ -1339,7 +1352,7 @@ function retryLoad(){
   }
   CFG_TRIES++;
   if(!EVENT_LIVE) document.getElementById("eventName").textContent = "LOADING EVENT…";
-  setTimeout(loadEvent, Math.min(8000, 2000 * Math.pow(2, CFG_TRIES - 1)));
+  setTimeout(function(){ if(!EVENT_LIVE) loadEvent(); }, Math.min(8000, 2000 * Math.pow(2, CFG_TRIES - 1)));
 }
 var TICKET_MODE = /[?&]t=[A-Za-z0-9]+/.test(location.search);
 if(!TICKET_MODE && !FREE_ON){
@@ -1387,7 +1400,7 @@ var renderEventLive = renderEvent;
 renderEvent = function(){
   renderEventLive();
   if(EVENT_LIVE){ if(NET_ON){ NET_ON = false; document.getElementById("netNote").setAttribute("hidden", ""); } }
-  else if(NET_ON){ slowScreen(); }
+  else if(SCRIPT_URL && !TICKET_MODE && !FREE_ON){ slowScreen(); }   /* still loading: never say "closed" */
 };
 /* Once the normal tries run out, keep asking every 30 seconds instead of stopping. */
 var retryLoadFirst = retryLoad;
@@ -1425,7 +1438,7 @@ if(!TICKET_MODE && !FREE_ON) setTimeout(showSlowNote, NET_WAIT);
     }
     qb.textContent = off ? btn.textContent : "BOOK NOW ↓";
     qb.classList.toggle("qb-off", off);
-    box.hidden = false;
+    box.hidden = document.getElementById("ticketWrap").classList.contains("show");
   };
   document.getElementById("qbBtn").addEventListener("click", function(e){
     e.preventDefault();
@@ -1436,11 +1449,36 @@ if(!TICKET_MODE && !FREE_ON) setTimeout(showSlowNote, NET_WAIT);
 })();
 
 /* ---------- validation ---------- */
-function showErr(msg){
-  var e = document.getElementById("formErr");
-  e.textContent = msg; e.classList.add("show");
+function showErr(msg, fieldId, withWa){
+  var e = document.getElementById("formErr"), f = fieldId && document.getElementById(fieldId);
+  clearErr();
+  e.textContent = msg;
+  if(withWa){
+    var a = document.createElement("a");
+    a.href = "https://wa.me/" + WA_NUMBER; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "WhatsApp MAP";
+    e.appendChild(document.createTextNode(" ")); e.appendChild(a);
+  }
+  if(f){      /* right under the box that needs fixing */
+    f.parentNode.appendChild(e);
+    f.classList.add("bad"); f.setAttribute("aria-invalid", "true"); f.setAttribute("aria-describedby", "formErr");
+    f.focus();
+  } else {
+    var b = document.getElementById("submitBtn"); b.parentNode.insertBefore(e, b);
+  }
+  e.classList.add("show");
 }
-function clearErr(){ document.getElementById("formErr").classList.remove("show"); }
+function clearErr(){
+  document.getElementById("formErr").classList.remove("show");
+  [].forEach.call(document.querySelectorAll("#formWrap .bad"), function(x){
+    x.classList.remove("bad"); x.removeAttribute("aria-invalid"); x.removeAttribute("aria-describedby");
+  });
+}
+/* +91…, 0091… and 0… are the same number as the plain 10 digits */
+function cleanMobile_(v){
+  var m = String(v || "").replace(/[^0-9]/g, "");
+  if(m.length > 10) m = m.replace(/^(0091|091|91|0)(?=[0-9]{10}$)/, "");
+  return m;
+}
 
 /* ---------- submit ---------- */
 document.getElementById("submitBtn").addEventListener("click", function(){
@@ -1448,7 +1486,7 @@ document.getElementById("submitBtn").addEventListener("click", function(){
 
   var name   = document.getElementById("fName").value.trim();
   var seats  = parseInt(document.getElementById("fSeats").value, 10);
-  var mobile = document.getElementById("fMobile").value.replace(/[^0-9]/g, "");
+  var mobile = cleanMobile_(document.getElementById("fMobile").value);
   var note   = document.getElementById("fSeating").value.trim();
   var email  = document.getElementById("fEmail").value.trim();
   var trap   = document.getElementById("fWebsite").value;
@@ -1459,14 +1497,13 @@ document.getElementById("submitBtn").addEventListener("click", function(){
     document.getElementById("venuePick").scrollIntoView({behavior: "smooth", block: "center"});
     return;
   }
-  if(name.length < 2){ showErr("Please enter your name."); return; }
-  if(!seats || seats < 1){ showErr("Please choose how many tickets you want."); return; }
-  if(mobile.length === 12 && mobile.indexOf("91") === 0){ mobile = mobile.slice(2); }
-  if(mobile.length !== 10){ showErr("Please enter a valid 10-digit mobile number."); return; }
+  if(name.length < 2){ showErr("Please enter your name.", "fName"); return; }
+  if(!seats || seats < 1){ showErr("Please choose how many tickets you want.", "fSeats"); return; }
+  if(mobile.length !== 10){ showErr("Please enter a valid 10-digit mobile number.", "fMobile"); return; }
   /* Email is optional — but if they typed something, it has to look like an
      address, otherwise their ticket would silently go nowhere. */
   if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
-    showErr("That email address doesn't look right. Please check it, or leave the box empty.");
+    showErr("That email address doesn't look right. Please check it, or leave the box empty.", "fEmail");
     return;
   }
 
@@ -1490,8 +1527,21 @@ document.getElementById("submitBtn").addEventListener("click", function(){
   }
 
   var cb = "mapBk" + Date.now();
+  /* No answer: say so instead of leaving the guest on a frozen button. */
+  var gaveUp = false;
+  var slowT = setTimeout(function(){ btn.textContent = "STILL SAVING… PLEASE WAIT"; }, 10000);
+  var stopT = setTimeout(function(){
+    gaveUp = true; BUSY = false;
+    btn.disabled = false; btn.textContent = CONFIRM_TXT;
+    if(multiGig()){ lockPicker(false); }
+    showErr("The booking system is taking too long to answer. Nothing has been charged. Please tap the button to try again.", null, true);
+    mapTrack("booking_submit_timeout", {event_name: EVENT.name});
+  }, 45000);
   window[cb] = function(data){
     delete window[cb];
+    clearTimeout(slowT); clearTimeout(stopT);
+    /* answered after we gave up: free those seats, the guest was told to start again */
+    if(gaveUp){ if(data && data.ok && data.bookingId){ releaseNow(data.bookingId); } return; }
     if(data && data.ok){
       LAST = {id: data.bookingId, seats: seats, amount: data.amount || (seats * EVENT.price),
               name: name, mobile: mobile, email: email, preview: false, paid: false, tickets: null,
@@ -1500,6 +1550,7 @@ document.getElementById("submitBtn").addEventListener("click", function(){
         btn.textContent = "OPENING PAYMENT…";
         openCheckout();
       } else {
+        reloadRazorpay_();
         backToForm("We couldn't open the payment window just now. Nothing has been charged — please tap the button to try again.");
       }
     } else {
@@ -1524,14 +1575,24 @@ document.getElementById("submitBtn").addEventListener("click", function(){
   s.src = SCRIPT_URL + q;
   s.onerror = function(){
     delete window[cb];
+    clearTimeout(slowT); clearTimeout(stopT);
+    if(gaveUp) return;
     BUSY = false;
     btn.disabled = false;
     btn.textContent = CONFIRM_TXT;
     if(multiGig()){ lockPicker(false); }
-    showErr("Couldn't reach the booking system. Please message us on WhatsApp instead.");
+    showErr("Couldn't reach the booking system. Nothing has been charged. Check your internet and tap again, or message us:", null, true);
   };
   document.head.appendChild(s);
 });
+
+/* Razorpay's own script didn't load the first time (weak signal): fetch it again for the next tap. */
+function reloadRazorpay_(){
+  if(window.Razorpay) return;
+  var s = document.createElement("script");
+  s.src = "https://checkout.razorpay.com/v1/checkout.js";
+  document.head.appendChild(s);
+}
 
 /* The payment window closed without a success message. A UPI payment
    can still land a few seconds later, so ask the Sheet once before
@@ -1553,7 +1614,8 @@ function checkThenBack(){
       if(data.tickets && data.tickets.length){ LAST.tickets = data.tickets; }
       trackConfirmed(true);
       showTicket(true);
-    } else if(data && data.ok && data.seen){
+    } else if(!data || (data.ok && data.seen)){
+      /* no answer in time means we don't KNOW it's unpaid: keep checking, same as below */
       /* Razorpay has a payment for this booking that is still going
          through (UPI can take a minute). Don't release the seats or
          invite a second payment: wait for it on this screen. */
@@ -1577,10 +1639,13 @@ function releaseNow(id){
   s.src = SCRIPT_URL + "?action=release&callback=mapRelease&id=" + encodeURIComponent(id) + "&_=" + Date.now();
   document.head.appendChild(s);
 }
-function backToForm(msg){
+function backToForm(msg, maybePaid){
   BUSY = false;
   clearPending_();
-  if(LAST && LAST.id && !LAST.paid){ releaseNow(LAST.id); }
+  /* maybePaid: we never learned whether the money arrived, so don't give those seats away */
+  if(LAST && LAST.id && !LAST.paid && !maybePaid){ releaseNow(LAST.id); }
+  var other = LAST && LAST.ev; if(LAST) LAST.ev = null;
+  if(other && !multiGig()){ loadEvent(); }      /* back to the gig on sale now */
   document.getElementById("confirmWrap").classList.remove("show");
   document.getElementById("verifyWrap").classList.remove("show");
   document.getElementById("formWrap").style.display = "";
@@ -1686,9 +1751,9 @@ function showTicket(confirmed){
     pend.textContent = "Your QR tickets are being prepared — one moment…";
     list.appendChild(pend);
     /* tickets not ready yet: keep the guest on the "hold on" screen until they are */
-    if(SCRIPT_URL && LAST.id && LAST.paymentId){
+    if(SCRIPT_URL && LAST.id){
       holdOn_(true);
-      HOLD_TIMER = setTimeout(holdOff_, 75000);   /* never leave anyone stuck behind it */
+      HOLD_TIMER = setTimeout(ticketsLate_, 75000);   /* never leave anyone stuck behind it */
     }
     pollTickets(0);
   }
@@ -1729,7 +1794,8 @@ function showTicket(confirmed){
   document.getElementById("formWrap").style.display = "none";
   document.getElementById("findWrap").style.display = "none";
   document.getElementById("myWrap").hidden = true;
-  clearPending_();
+  document.getElementById("quickBook").hidden = true;      /* its BOOK NOW leads nowhere once booked */
+  if(LAST.tickets && LAST.tickets.length){ clearPending_(); }   /* until then, reopening the page picks the booking up again */
   document.getElementById("confirmWrap").classList.remove("show");
   document.getElementById("ticketWrap").classList.add("show");
   document.getElementById("ticketWrap").scrollIntoView({behavior:"smooth", block:"start"});
@@ -1843,7 +1909,10 @@ function verifyPayment(resp){
   window[cb] = function(data){
     window[cb] = function(){};
     if(data && data.ok){ trackConfirmed(false); } else { LAST.unverified = true; }
-    if(data && data.tickets && data.tickets.length){ LAST.tickets = data.tickets; }
+    if(data && data.tickets && data.tickets.length){
+      if(settled){ if(!(LAST.tickets && LAST.tickets.length)) ticketsArrived_(data.tickets); return; }   /* the ticket screen is already open */
+      LAST.tickets = data.tickets;
+    }
     finish(true);
   };
   var s = document.createElement("script");
@@ -2063,40 +2132,48 @@ function addTicketArt_(card, row, tk, ev){
   }).catch(function(){});
 }
 
-/* If the confirmation reply was slow, fetch the tickets by payment ID. */
+/* Paid, but the tickets are slow: say so plainly and bring FIND MY TICKETS back. */
+function ticketsLate_(){
+  holdOff_();
+  document.getElementById("findWrap").style.display = "";
+  var list = document.getElementById("ticketList"), p = document.createElement("p");
+  p.className = "pending-note";
+  p.textContent = "Your payment went through (booking " + LAST.id + "). Your tickets are taking longer than usual. Please don't pay again. " +
+    (LAST.email ? "They will also come by email. " : "") + "You can open this page again in a few minutes, or use FIND MY TICKETS below.";
+  list.textContent = ""; list.appendChild(p);
+}
+/* Tickets that arrive after the ticket screen is already open, whichever answer brings them. */
+function ticketsArrived_(tickets){
+  LAST.tickets = tickets;
+  clearPending_();
+  holdOff_();
+  document.getElementById("findWrap").style.display = "none";
+  trackConfirmed(false);
+  var stx = document.getElementById("tStatus");
+  if(stx) stx.textContent = "Payment confirmed. You're in — see you there.";
+  renderTicketList(document.getElementById("ticketList"), LAST.tickets, EVENT);
+  document.getElementById("waBtn2").href = ownWaLink(LAST.mobile, EVENT, LAST.tickets, LAST.id);
+}
+/* If the confirmation reply was slow, fetch the tickets by payment ID
+   (or, when this page never got a payment ID, by asking about the booking). */
 function pollTickets(n){
-  if(!SCRIPT_URL || !LAST.id || !LAST.paymentId || n > 12) {
-    if(n > 12){
-      holdOff_();
-      var list = document.getElementById("ticketList");
-      list.textContent = "";
-      var p = document.createElement("p");
-      p.className = "pending-note";
-      p.textContent = "Your payment went through. Your tickets will be emailed if you gave an email — or tap FIND MY TICKETS below in a minute.";
-      list.appendChild(p);
-    }
-    return;
+  if(!SCRIPT_URL || !LAST.id || (LAST.tickets && LAST.tickets.length)) return;
+  if(n > 12){ ticketsLate_(); return; }
+  var cb = "mapTk" + Date.now(), moved = false;
+  function again(){ if(moved) return; moved = true; setTimeout(function(){ pollTickets(n + 1); }, 3000); }
+  function got(data){                   /* a late answer still counts */
+    if(LAST.tickets && LAST.tickets.length) return;
+    if(data && data.ok && data.tickets && data.tickets.length){ moved = true; ticketsArrived_(data.tickets); }
+    else { again(); }
   }
-  var cb = "mapTk" + Date.now();
-  window[cb] = function(data){
-    delete window[cb];
-    if(data && data.ok && data.tickets && data.tickets.length){
-      LAST.tickets = data.tickets;
-      holdOff_();
-      trackConfirmed(false);
-      var stx = document.getElementById("tStatus");
-      if(stx) stx.textContent = "Payment confirmed. You're in — see you there.";
-      renderTicketList(document.getElementById("ticketList"), LAST.tickets, EVENT);
-      document.getElementById("waBtn2").href = ownWaLink(LAST.mobile, EVENT, LAST.tickets, LAST.id);
-    } else {
-      setTimeout(function(){ pollTickets(n + 1); }, 3000);
-    }
-  };
+  if(!LAST.paymentId){ recheckCall_(LAST.id, LAST.mobile, got); return; }
+  window[cb] = function(data){ window[cb] = function(){}; got(data); };
   var s = document.createElement("script");
   s.src = SCRIPT_URL + "?action=tickets&callback=" + cb + "&id=" + encodeURIComponent(LAST.id) +
           "&payment_id=" + encodeURIComponent(LAST.paymentId);
-  s.onerror = function(){ delete window[cb]; setTimeout(function(){ pollTickets(n + 1); }, 3000); };
+  s.onerror = again;
   document.head.appendChild(s);
+  setTimeout(again, 12000);             /* no answer at all: ask again */
 }
 
 
@@ -2176,9 +2253,11 @@ function waitForPayment_(id, mobile, fromReload){
   function giveUp(seen){
     stopped = true; cancel.hidden = true;
     document.getElementById("verifyWrap").classList.remove("show");
+    var keep = seen ? load_(PENDING_KEY) : null;   /* "open this page again" must work */
+    if(keep){ setTimeout(function(){ if(!load_(PENDING_KEY)) store_(PENDING_KEY, keep); }, 0); }
     backToForm(seen
       ? "We haven't received the payment for booking " + id + " yet. If money left your account, please DON'T pay again — your tickets will come through by themselves within a few minutes: open this page again, or use FIND MY TICKETS below with your mobile number and the 12-digit UPI transaction ID from GPay."
-      : "Booking " + id + " wasn't paid, so nothing was charged. You can book again below. (If money did leave your account, don't pay again — use FIND MY TICKETS below with the UPI transaction ID from GPay.)");
+      : "Booking " + id + " wasn't paid, so nothing was charged. You can book again below. (If money did leave your account, don't pay again — use FIND MY TICKETS below with the UPI transaction ID from GPay.)", seen);
   }
   function tick(){
     if(stopped) return;
@@ -2209,7 +2288,7 @@ function resumePending_(){
   if(!p || !p.id || !p.mobile) return;
   if(Date.now() - (p.at || 0) > 6 * 3600000){ clearPending_(); return; }
   LAST = {id: p.id, seats: p.seats, amount: p.amount, name: p.name, mobile: p.mobile, email: p.email,
-          preview: false, paid: false, tickets: null};
+          preview: false, paid: false, tickets: null, ev: p.ev || null};
   if(p.ev){ for(var k in p.ev){ if(p.ev[k] !== undefined) EVENT[k] = p.ev[k]; } }
   waitForPayment_(p.id, p.mobile, true);
 }
@@ -2320,9 +2399,9 @@ if(!TICKET_MODE){
   wrap.classList.add("show");
 
   if(!SCRIPT_URL){ box.textContent = "Preview mode."; return; }
-  var cb = "mapOne" + Date.now();
+  var cb = "mapOne" + Date.now(), shown = false, tries = 0;
   window[cb] = function(data){
-    delete window[cb];
+    if(shown) return; shown = true;
     box.textContent = "";
     if(!(data && data.ok)){
       var p = document.createElement("p");
@@ -2357,10 +2436,26 @@ if(!TICKET_MODE){
     box.appendChild(how);
     mapTrack("ticket_open", {event_name: ev.name});
   };
-  var s = document.createElement("script");
-  s.src = SCRIPT_URL + "?action=ticket&callback=" + cb + "&t=" + encodeURIComponent(m[1]);
-  s.onerror = function(){ box.textContent = "Couldn't reach the ticket system. Please try again in a moment."; };
-  document.head.appendChild(s);
+  /* Weak signal: try 3 times by itself, then offer a button. A late answer still shows the ticket. */
+  function ask(){
+    var moved = false; tries++;
+    function next(){
+      if(moved || shown) return; moved = true;
+      if(tries < 3){ setTimeout(ask, 1500); return; }
+      box.textContent = "";
+      var p = document.createElement("p"); p.className = "pending-note";
+      p.textContent = "Couldn't reach the ticket system. Your ticket is safe. At the gate, the mobile number you booked with is enough.";
+      var b = document.createElement("button"); b.type = "button"; b.className = "cta cta-block"; b.textContent = "TRY AGAIN";
+      b.addEventListener("click", function(){ tries = 0; box.textContent = "Loading your ticket…"; ask(); });
+      box.appendChild(p); box.appendChild(b);
+    }
+    var s = document.createElement("script");
+    s.src = SCRIPT_URL + "?action=ticket&callback=" + cb + "&t=" + encodeURIComponent(m[1]);
+    s.onerror = next;
+    document.head.appendChild(s);
+    setTimeout(next, 10000);
+  }
+  ask();
 })();
 
 
@@ -2376,22 +2471,23 @@ if(!TICKET_MODE){
   function ferr(msg){ errBox.textContent = msg; errBox.classList.add("show"); }
 
   function call(action, mobile, proof, done){
-    var cb = "mapFd" + Date.now();
-    window[cb] = function(d){ delete window[cb]; done(d); };
+    var cb = "mapFd" + Date.now(), over = false;
+    function end(d){ if(over) return; over = true; done(d); }
+    window[cb] = function(d){ window[cb] = function(){}; end(d); };
+    setTimeout(function(){ end(null); }, 25000);      /* no answer: say so instead of LOOKING… for ever */
     var s = document.createElement("script");
     s.src = SCRIPT_URL + "?action=" + action + "&callback=" + cb +
             "&mobile=" + encodeURIComponent(mobile) + "&proof=" + encodeURIComponent(proof);
-    s.onerror = function(){ delete window[cb]; done(null); };
+    s.onerror = function(){ end(null); };
     document.head.appendChild(s);
   }
 
   btn.addEventListener("click", function(){
     errBox.classList.remove("show");
     out.textContent = "";
-    var mobile = document.getElementById("fdMobile").value.replace(/[^0-9]/g, "");
+    var mobile = cleanMobile_(document.getElementById("fdMobile").value);
     var proof  = document.getElementById("fdProof").value.trim();
-    if(mobile.length === 12 && mobile.indexOf("91") === 0){ mobile = mobile.slice(2); }
-    if(mobile.length !== 10){ ferr("Please enter the 10-digit mobile number you booked with."); return; }
+      if(mobile.length !== 10){ ferr("Please enter the 10-digit mobile number you booked with."); return; }
     if(!proof){ ferr("Please enter your booking reference, or the email you gave us."); return; }
     if(!SCRIPT_URL){ ferr("Preview mode — nothing to find."); return; }
 
