@@ -9,7 +9,7 @@ MAP runs its own gig series, the Grateful Dead Tribute Festival at Guru Bar, Anj
 <!-- UPCOMING:START (written by tools/site-refresh.js from /gigs.js, do not edit by hand) -->
 Upcoming MAP gigs (from the site's gig list, oldest first):
 
-- **5th Rock Revival**: Sat 16 Jan 2027, 7 PM. Domingos Gazebo, Varca, Goa. With Western Express Highway, Gory and Cream π. Early bird ₹399 (first 75, till 31 Dec) · ₹599 (1–15 Jan) · ₹800 on the day. [Book tickets](https://movingartsprogram.com/gig-bookings/). [Details](https://movingartsprogram.com/gigs/#rock-revival-5). [Gig info & FAQ](https://movingartsprogram.com/rock-revival/).
+- **5th Rock Revival**: Sat 16 Jan 2027, 7 PM. Domingos Gazebo, Varca, Goa. With Western Express Highway, Gory and Cream π. ₹599 till 15 Jan · ₹800 on the day. [Book tickets](https://movingartsprogram.com/gig-bookings/). [Details](https://movingartsprogram.com/gigs/#rock-revival-5). [Gig info & FAQ](https://movingartsprogram.com/rock-revival/).
 - **The Conversations**: Thu 28 Jan 2027, 5:30 PM. People's Beach Shack, Benaulim, Goa. With Elvis Lobo and Peter Tegner. Free entry, no ticket needed. [Details](https://movingartsprogram.com/gigs/#the-conversations).
 - **The Feni Trail**: Sat 6 Feb 2027 – Sun 7 Feb 2027. Dudhsagar Plantation, South Goa. By invitation only. [Details](https://movingartsprogram.com/gigs/#the-feni-trail-3). [About The Feni Trail](https://movingartsprogram.com/the-feni-trail/).
 <!-- UPCOMING:END -->
