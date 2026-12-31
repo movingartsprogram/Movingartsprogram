@@ -126,8 +126,8 @@ window.MAP_GIGS = [
     lineup: [{name: "Western Express Highway", role: "headliner"}, {name: "Gory", role: "band"}, {name: "Cream π", role: "band"}],
     blurb: "Back after being postponed in August. Three bands, one hour each, only classic rock: Western Express Highway, Gory and Cream π. Tie up your seat belts: Ooh let me get it back, let me get it back... Curated with WHOLE LOTTA LOVE by Moving Arts Program. Booking 2 or more? You get a table.",
     tickets: "online",
-    price: "₹599 till 15 Jan · ₹800 on the day",
-    lowPrice: 599, highPrice: 800, onSale: "2026-12-16",
+    price: "Early bird ₹399 (first 75, till 31 Dec) · ₹599 (1–15 Jan) · ₹800 on the day",
+    lowPrice: 399, highPrice: 800, onSale: "2026-12-16",
     images: ["/gigs/img/rock-revival.jpg"],
     info: "/rock-revival/"
   },
