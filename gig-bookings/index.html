@@ -399,6 +399,11 @@ input::placeholder,textarea::placeholder{color:#2c6a2c;}
 .tk-used{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:var(--r-pill);
   font-family:Tahoma,Arial,sans-serif;font-size:9px;font-weight:bold;letter-spacing:.5px;color:#1a0010;background:var(--mag);}
 .tk-note{font-family:'VT323',monospace;font-size:14px;color:#8fae8f;margin-top:6px;}
+/* poster-style ticket picture (ticket-art.js) */
+.tk-card.has-art{padding:10px;}
+.tk-card.has-art .tk-head,.tk-card.has-art .tk-name,.tk-card.has-art .tk-qr,.tk-card.has-art .tk-code{display:none;}
+.tk-art{display:block;width:100%;max-width:430px;height:auto;aspect-ratio:9/16;margin:0 auto;border-radius:8px;}
+.tk-save{display:block;width:100%;margin-top:10px;}
 .tk-btns{display:flex;gap:8px;margin-top:10px;}
 .tk-btns .share-btn{font-size:9px;}
 .find-book{margin-top:14px;padding-top:10px;box-shadow:inset 0 1px 0 rgba(124,252,0,.14);}
@@ -491,6 +496,7 @@ body.ticket-mode #tierNote,body.ticket-mode .poster-wrap{display:none !important
   /* Every top-level block of the real page disappears completely —
      display:none, not visibility:hidden, so it occupies no height. */
   body > *{display:none !important;}
+  body::before,body::after{display:none !important;}   /* the page's background layers were printing over the ticket */
 
   #printArea{
     display:block !important;
@@ -510,6 +516,7 @@ body.ticket-mode #tierNote,body.ticket-mode .poster-wrap{display:none !important
   #printArea .pa-note{text-align:center;font-size:9.5pt;margin-top:6mm;line-height:1.6;}
   #printArea .pa-qr{text-align:center;margin-top:6mm;page-break-inside:avoid;}
   #printArea .pa-qr img,#printArea .pa-qr canvas{width:34mm;height:34mm;}
+  #printArea .pa-qr img.pa-art{width:auto;height:245mm;max-width:100%;}
   #printArea .pa-qrcap{text-align:center;font-size:7pt;letter-spacing:1.5px;color:#666;margin-top:2mm;}
   #printArea .pa-foot{text-align:center;font-size:7.5pt;color:#555;margin-top:5mm;line-height:1.7;}
 }
@@ -1037,6 +1044,7 @@ var FREE_ON = (function(){
 <div id="printArea"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/gig-bookings/ticket-art.js"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
@@ -1965,9 +1973,50 @@ function renderTicketList(box, tickets, ev){
       row.appendChild(wa); row.appendChild(cp);
       card.appendChild(row);
       box.appendChild(card);
+      try{ addTicketArt_(card, row, tk, ev); }catch(e){}
     })(tickets[i]);
   }
   box.appendChild(el("p", "tk-note", "Tip: take a screenshot of your QR now — signal at the venue can be weak. Turn your screen brightness up at the gate."));
+}
+
+/* The poster-style picture of a ticket. Only an extra: if the artwork can't be
+   made, the plain QR card above it simply stays. */
+var TICKET_PICS = {};      /* ticket code -> picture, for the print button */
+function addTicketArt_(card, row, tk, ev){
+  if(!window.MAP_TICKET_ART || !MAP_TICKET_ART.has(ev)) return;
+  MAP_TICKET_ART.make(ev, tk, ticketLink(tk.t)).then(function(cv){
+    var src = cv.toDataURL("image/jpeg", 0.9);
+    var im = document.createElement("img");
+    im.className = "tk-art"; im.width = 1080; im.height = 1920;
+    im.alt = "Ticket " + tk.no + " of " + tk.of + " for " + tk.name + ", with its QR code";
+    im.onload = function(){      /* swap only once the picture is really there */
+      TICKET_PICS[tk.t] = src;
+      card.insertBefore(im, card.firstChild);
+      card.classList.add("has-art");
+    };
+    im.src = src;
+    cv.toBlob(function(blob){
+      if(!blob) return;
+      var fname = "MAP-ticket-" + tk.no + "-of-" + tk.of + ".jpg", file = null;
+      try{ file = new File([blob], fname, {type: "image/jpeg"}); }catch(e){}
+      var canShare = false;
+      try{ canShare = !!(file && navigator.canShare && navigator.canShare({files: [file]}) && window.matchMedia("(pointer:coarse)").matches); }catch(e){}
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "share-btn tk-save";
+      b.textContent = canShare ? "SAVE / SEND TICKET PICTURE" : "SAVE TICKET PICTURE";
+      function download(){
+        var a = document.createElement("a"), u = URL.createObjectURL(blob);
+        a.href = u; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 5000);
+      }
+      b.addEventListener("click", function(){
+        mapTrack("ticket_picture", {event_name: ev.name});
+        if(!canShare){ download(); return; }
+        navigator.share({files: [file]}).catch(function(e){ if(!e || e.name !== "AbortError") download(); });
+      });
+      card.insertBefore(b, row);
+    }, "image/jpeg", 0.92);
+  }).catch(function(){});
 }
 
 /* If the confirmation reply was slow, fetch the tickets by payment ID. */
@@ -2392,6 +2441,12 @@ function buildPrintTicket(){
   for(var t = 0; t < tks.length; t++){
     var holder = el("div", "pa-qr");
     area.appendChild(holder);
+    if(TICKET_PICS[tks[t].t]){
+      var pic = document.createElement("img");
+      pic.className = "pa-art"; pic.alt = ""; pic.src = TICKET_PICS[tks[t].t];
+      holder.appendChild(pic);
+      continue;
+    }
     if(drawQr(holder, 300, ticketLink(tks[t].t))){
       area.appendChild(el("div", "pa-qrcap", "TICKET " + tks[t].no + " OF " + tks[t].of + "  ·  " + tks[t].t));
     }
