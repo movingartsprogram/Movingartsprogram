@@ -972,6 +972,17 @@ var FREE_ON = (function(){
         <div class="confirm" id="ticketWrap">
           <h3>YOUR BOOKING</h3>
 
+          <p class="pending-note" id="tStatus">Payment confirmed. You're in — see you there.</p>
+
+          <!-- the ticket comes first (PK, 31 Dec 2026); rules and booking details after it -->
+          <div id="ticketList"></div>
+
+          <!-- ═══ ONE QR PER PERSON ═══ -->
+          <div class="how-box">
+            <strong>ONE QR PER PERSON.</strong> Send each ticket to the person who will use it. At the gate every QR is scanned once and you get a wristband — after that the wristband is your pass, so keep it on. A QR that has already been scanned will not work again.
+          </div>
+          <p class="small mobile-pass">Lost your QR or phone on the day? Just tell the gate the mobile number you booked with — your tickets are saved with it.</p>
+
           <div class="ticket">
             <span class="t-ref" id="tRef">—</span>
             <div class="t-row"><span class="t-k">NAME</span><span class="t-v" id="tName">—</span></div>
@@ -983,15 +994,6 @@ var FREE_ON = (function(){
             <div class="t-row"><span class="t-k">TIME</span><span class="t-v" id="tTime">—</span></div>
             <div class="t-row"><span class="t-k">VENUE</span><span class="t-v" id="tVenue">—</span></div>
           </div>
-
-          <p class="pending-note" id="tStatus">Payment confirmed. You're in — see you there.</p>
-
-          <!-- ═══ ONE QR PER PERSON ═══ -->
-          <div class="how-box">
-            <strong>ONE QR PER PERSON.</strong> Send each ticket below to the person who will use it. At the gate every QR is scanned once and you get a wristband — after that the wristband is your pass, so keep it on. A QR that has already been scanned will not work again.
-          </div>
-          <div id="ticketList"></div>
-          <p class="small mobile-pass">Lost your QR or phone on the day? Just tell the gate the mobile number you booked with — your tickets are saved with it.</p>
 
           <!-- ═══ 5c. TELL YOUR PEOPLE ═══ -->
           <div class="share-block" id="shareBlock">
