@@ -222,6 +222,20 @@ input::placeholder,textarea::placeholder{color:#2c6a2c;}
 /* ---------- confirmation ---------- */
 .confirm{display:none;}
 .confirm.show{display:block;}
+/* ---------- "hold on, your ticket is coming" (full screen) ---------- */
+.confirm.hold.full.show{position:fixed;inset:0;z-index:9000;display:flex;overflow:auto;padding:20px;margin:0;
+  background:radial-gradient(ellipse at center,#16240f 0%,#050805 75%);}
+.hold-in{width:100%;max-width:420px;margin:auto;padding:18px 0;text-align:center;}
+.hold-ok{font-family:'VT323',monospace;font-size:26px;line-height:1.1;color:var(--phos);margin:0 0 22px;text-shadow:0 0 10px rgba(124,252,0,.6);}
+.hold-big{font-family:'Press Start 2P',monospace;font-size:clamp(24px,9vw,38px);line-height:1.3;color:var(--vu);margin:0 0 16px;white-space:nowrap;
+  text-shadow:0 0 14px rgba(255,225,53,.7);animation:hold-flash 1.1s ease-in-out infinite;}
+.hold-sub{font-family:'VT323',monospace;font-size:30px;line-height:1.1;color:#fff;margin:0 0 22px;}
+.hold-bar{height:12px;border-radius:99px;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px rgba(124,252,0,.4);margin:0 0 22px;}
+.hold-bar i{display:block;width:35%;height:100%;border-radius:99px;background:var(--phos);animation:hold-run 1.5s ease-in-out infinite alternate;}
+.hold-note{font-family:'VT323',monospace;font-size:21px;line-height:1.3;color:#d8e8d8;margin:0 0 18px;}
+.hold .cta[hidden],.hold-ok[hidden]{display:none;}
+@keyframes hold-flash{0%,100%{opacity:1;}50%{opacity:.35;}}
+@keyframes hold-run{from{transform:translateX(0);}to{transform:translateX(186%);}}
 .booking-id{
   background:linear-gradient(180deg,#101c10 0%, #070d07 100%);
   border-radius:var(--r-md);padding:16px;text-align:center;margin-top:6px;
@@ -935,11 +949,16 @@ var FREE_ON = (function(){
         </div>
 
         <!-- ═══ 5a-ii. CONFIRMING (a second or two, after Razorpay) ═══ -->
-        <div class="confirm" id="verifyWrap">
-          <h3>CONFIRMING YOUR PAYMENT</h3>
-          <p class="fb-lead" style="text-align:center" id="verifyNote">One moment — we're checking it with the bank.<br>
-            Please don't close this page.</p>
-          <button type="button" class="cta cta-block cta-gold" id="verifyCancel" hidden>I DIDN'T PAY — START AGAIN</button>
+        <!-- after payment this fills the whole screen until the ticket is here, so nobody wanders off -->
+        <div class="confirm hold" id="verifyWrap" role="alert">
+          <div class="hold-in">
+            <p class="hold-ok" id="holdOk" hidden>✓ PAYMENT RECEIVED</p>
+            <p class="hold-big">HOLD ON!</p>
+            <p class="hold-sub" id="holdSub">CHECKING YOUR PAYMENT</p>
+            <div class="hold-bar" aria-hidden="true"><i></i></div>
+            <p class="hold-note" id="verifyNote"></p>
+            <button type="button" class="cta cta-block cta-gold" id="verifyCancel" hidden>I DIDN'T PAY — START AGAIN</button>
+          </div>
         </div>
 
         <!-- ═══ 5b. THE TICKET ═══ -->
@@ -1523,7 +1542,7 @@ function checkThenBack(){
   if(!SCRIPT_URL || !LAST.id){ backToForm(MSG); return; }
   document.getElementById("confirmWrap").classList.remove("show");
   document.getElementById("formWrap").style.display = "none";
-  document.getElementById("verifyWrap").classList.add("show");
+  holdOn_(false);
 
   var settled = false;
   function done(data){
@@ -1666,6 +1685,11 @@ function showTicket(confirmed){
     pend.className = "pending-note";
     pend.textContent = "Your QR tickets are being prepared — one moment…";
     list.appendChild(pend);
+    /* tickets not ready yet: keep the guest on the "hold on" screen until they are */
+    if(SCRIPT_URL && LAST.id && LAST.paymentId){
+      holdOn_(true);
+      HOLD_TIMER = setTimeout(holdOff_, 75000);   /* never leave anyone stuck behind it */
+    }
     pollTickets(0);
   }
 
@@ -1771,13 +1795,33 @@ function resetSubmitBtn(){
 }
 
 
+/* ---------- the full-screen "hold on" message ----------
+   paid = Razorpay has said the payment went through. Words only: changes nothing about a booking. */
+var HOLD_TIMER = null;
+function holdOn_(paid){
+  clearTimeout(HOLD_TIMER);
+  document.getElementById("holdOk").hidden = !paid;
+  document.getElementById("holdSub").textContent = paid ? "YOUR TICKET IS COMING" : "CHECKING YOUR PAYMENT";
+  document.getElementById("verifyNote").innerHTML = paid
+    ? "Stay on this screen. Your QR ticket will open here by itself. It can take up to a minute.<br><b>Please don't close, go back or pay again.</b>"
+    : "Stay on this screen while we check with the bank.<br><b>Please don't close, go back or pay again.</b>";
+  var w = document.getElementById("verifyWrap");
+  w.classList.toggle("full", !!paid);      /* not paid yet: stays inside the page, so FIND MY TICKETS can be reached */
+  w.classList.add("show");
+  if(!paid) w.scrollIntoView({behavior: "smooth", block: "center"});
+}
+function holdOff_(){
+  clearTimeout(HOLD_TIMER);
+  document.getElementById("verifyWrap").classList.remove("show");
+}
+
 /* ---------- hand the result to the Sheet for checking ---------- */
 function verifyPayment(resp){
   document.getElementById("formWrap").style.display = "none";
   document.getElementById("confirmWrap").classList.remove("show");
 
   var wait = document.getElementById("verifyWrap");
-  wait.classList.add("show");
+  holdOn_(true);
 
   /* Razorpay's window says paid. Not counted in GA4 until the Script agrees. */
   mapTrack("booking_payment_reported", {event_name: EVENT.name, booking_id: LAST.id});
@@ -2023,6 +2067,7 @@ function addTicketArt_(card, row, tk, ev){
 function pollTickets(n){
   if(!SCRIPT_URL || !LAST.id || !LAST.paymentId || n > 12) {
     if(n > 12){
+      holdOff_();
       var list = document.getElementById("ticketList");
       list.textContent = "";
       var p = document.createElement("p");
@@ -2037,6 +2082,7 @@ function pollTickets(n){
     delete window[cb];
     if(data && data.ok && data.tickets && data.tickets.length){
       LAST.tickets = data.tickets;
+      holdOff_();
       trackConfirmed(false);
       var stx = document.getElementById("tStatus");
       if(stx) stx.textContent = "Payment confirmed. You're in — see you there.";
@@ -2111,6 +2157,7 @@ function waitForPayment_(id, mobile, fromReload){
   var i = 0, stopped = false;
   document.getElementById("formWrap").style.display = "none";
   document.getElementById("confirmWrap").classList.remove("show");
+  holdOn_(false);
   document.getElementById("verifyNote").innerHTML =
     "Checking your payment for booking <b>" + String(id).replace(/[^A-Z0-9\-]/gi, "") + "</b> with the bank.<br>" +
     "This can take a few minutes with UPI. <b>Please don't pay again.</b>";
