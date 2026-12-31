@@ -230,7 +230,7 @@ h1{
   text-shadow:0 0 10px rgba(124,252,0,.35);
 }
 .kicker{color:#8fc98f;font-size:18px;line-height:1.25;margin:0 0 2px;}
-.updated{color:var(--phos-dim);font-size:15px;line-height:1.25;margin:0 0 2px;}
+.updated{color:#52a052;font-size:15px;line-height:1.25;margin:0 0 2px;}
 
 /* Jump strip — this page is six documents in one, so an index is
    information, not decoration. Razorpay needs a distinct link per policy. */
@@ -266,7 +266,7 @@ h3{
 p,li{font-size:18px;line-height:1.4;margin:0 0 7px;color:#cfe9cf;}
 ul{margin:0 0 7px;padding-left:19px;}
 li{margin-bottom:2px;}
-li::marker{color:var(--phos-dim);}
+li::marker{color:#52a052;}
 a{color:var(--phos);}
 a:focus-visible{outline:2px solid var(--phos);outline-offset:2px;}
 strong{color:var(--phos);font-weight:normal;}
@@ -294,7 +294,7 @@ dd{margin:0;font-size:18px;line-height:1.4;color:#cfe9cf;}
 .foot{
   margin-top:20px;padding-top:12px;
   border-top:1px dashed var(--phos-line);
-  color:var(--phos-dim);font-size:16px;line-height:1.45;
+  color:#52a052;font-size:16px;line-height:1.45;
 }
 /* bigger tap area for the bottom links; the padding doesn't move anything */
 .foot > a{padding:8px 0;}
@@ -455,12 +455,12 @@ details p{margin:0 0 10px;}
 .tools input:focus-visible,.tools select:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
 @media (min-width:620px){.tools{grid-template-columns:2fr 1fr 1fr;}.tools input[type=search]{grid-column:auto;}}
 .fchips{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
-.fchips .fl{font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.4;color:var(--phos-dim);margin-right:2px;}
+.fchips .fl{font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.4;color:#52a052;margin-right:2px;}
 .chip{font:inherit;font-size:16px;line-height:1;color:var(--phos);background:transparent;border:1px solid var(--phos-line);
   border-radius:var(--r-pill);padding:6px 11px;cursor:pointer;}
 .chip[aria-pressed=true]{background:var(--phos);color:#0a1f0a;border-color:var(--phos);}
 .chip:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
-.status{color:var(--phos-dim);font-size:16px;margin:2px 0 8px;display:flex;justify-content:space-between;gap:10px;}
+.status{color:#52a052;font-size:16px;margin:2px 0 8px;display:flex;justify-content:space-between;gap:10px;}
 .status button{all:unset;cursor:pointer;color:var(--phos);text-decoration:underline;}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
 @media (min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}}
@@ -524,7 +524,7 @@ details p{margin:0 0 10px;}
 .pfacts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px;padding:0;list-style:none;}
 .pfacts li{font-size:16px;line-height:1.1;color:#cfe9cf;border:1px solid var(--phos-line);border-radius:var(--r-pill);padding:5px 10px;background:rgba(124,252,0,.05);}
 .pfacts li b{font-weight:normal;color:var(--phos);}
-.pchecked{font-size:15px;color:var(--phos-dim);margin:8px 0 0;}
+.pchecked{font-size:15px;color:#52a052;margin:8px 0 0;}
 .pabout{font-size:18px;line-height:1.4;color:#cfe9cf;margin:0 0 6px;overflow-wrap:anywhere;}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
 .abtn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.5;
@@ -538,7 +538,7 @@ details p{margin:0 0 10px;}
 .pnav a{display:block;text-decoration:none;border:1px solid var(--phos-line);border-radius:var(--r-sm);padding:7px 10px;background:rgba(124,252,0,.04);min-width:0;}
 .pnav a:hover{background:rgba(124,252,0,.1);}
 .pnav a:focus-visible{outline:2px solid var(--vu);outline-offset:2px;}
-.pnav small{display:block;font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.6;color:var(--phos-dim);}
+.pnav small{display:block;font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.6;color:#52a052;}
 .pnav b{display:block;font-weight:normal;font-size:17px;line-height:1.2;color:var(--phos);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pnav .nx{text-align:right;}
 
@@ -1227,7 +1227,10 @@ var MAP_WA = "919849690077";
   if(!SCRIPT_URL){ start([]); return; }
   var CK = "map_artists_v1";
   try { var c = JSON.parse(localStorage.getItem(CK) || "null"); if(c && c.list) start(c.list); } catch(e){}
-  function load(){ return fetch(SCRIPT_URL + "?action=list").then(function(r){ return r.json(); }).then(function(d){ if(!d || !d.ok) throw 0; return d; }); }
+  function load(){   // no answer in 15 seconds counts as a failure, so the page never says "Loading" for ever
+    var c = window.AbortController ? new AbortController() : null, t = c && setTimeout(function(){ c.abort(); }, 15000);
+    return fetch(SCRIPT_URL + "?action=list", c ? {signal:c.signal} : undefined).then(function(r){ return r.json(); }).then(function(d){ clearTimeout(t); if(!d || !d.ok) throw 0; return d; });
+  }
   load().catch(function(){ return new Promise(function(ok){ setTimeout(ok, 2000); }).then(load); }).then(function(d){   // one more try before giving up
     try { localStorage.setItem(CK, JSON.stringify({t:Date.now(), list:d.artists})); } catch(e){}
     if(JSON.stringify(d.artists) === JSON.stringify(all) && startedOnce){ lost(); return; }   // nothing new: leave the billboard running
