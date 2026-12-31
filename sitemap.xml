@@ -3,7 +3,7 @@
 
   <url>
     <loc>https://movingartsprogram.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -191,20 +191,20 @@
     <image:image><image:loc>https://movingartsprogram.com/past-gigs/img/tarantino-night-dj-russell-fernz-jack-rabbit-slims-benaulim-goa-2021-10-01-large.jpg</image:loc></image:image>
     <image:image><image:loc>https://movingartsprogram.com/past-gigs/img/tuesday-night-live-neville-rousseau-jack-rabbit-slims-benaulim-goa-2021-04-20-large.jpg</image:loc></image:image>
     <!-- PAST-IMG:END -->
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://movingartsprogram.com/private-gigs/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://movingartsprogram.com/artists/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -233,7 +233,7 @@
     <image:image><image:loc>https://movingartsprogram.com/grateful-dead/img/art-steal-your-face-mural.jpg</image:loc></image:image>
     <image:image><image:loc>https://movingartsprogram.com/grateful-dead/img/art-steal-your-face-mushroom.jpg</image:loc></image:image>
     <image:image><image:loc>https://movingartsprogram.com/grateful-dead/img/art-bike.jpg</image:loc></image:image>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -271,14 +271,14 @@
   <url>
     <loc>https://movingartsprogram.com/the-goa-sound/</loc>
     <image:image><image:loc>https://movingartsprogram.com/the-goa-sound/the-goa-sound-tape-ifa.jpg</image:loc></image:image>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://movingartsprogram.com/policies/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
