@@ -1285,9 +1285,10 @@ function buildVenuePicker(){
     grid.appendChild(b);
   }
   document.getElementById("venuePick").removeAttribute("hidden");
+  if(PICK_LOCKED) lockPicker(true);
 }
 
-function pickVenue(i){
+function pickVenue(i, quiet){
   if(PICK_LOCKED || !EVENTS[i] || !gigOpen(EVENTS[i])) return;
   PICKED = i;
   var src = EVENTS[i];
@@ -1299,9 +1300,9 @@ function pickVenue(i){
   for(var k = 0; k < btns.length; k++){
     btns[k].setAttribute("aria-pressed", k === i ? "true" : "false");
   }
-  clearErr();
+  if(!quiet) clearErr();
   renderEvent();
-  mapTrack("booking_venue_pick", {event_name: EVENT.name, event_code: EVENT.code, venue: EVENT.venue});
+  if(!quiet) mapTrack("booking_venue_pick", {event_name: EVENT.name, event_code: EVENT.code, venue: EVENT.venue});
 }
 
 function lockPicker(on){
@@ -1313,6 +1314,16 @@ function lockPicker(on){
   }
 }
 
+/* Two gigs, newer answer from the Sheet: take the new prices, keep the guest's own pick. */
+function refreshGigs_(data){
+  if(BUSY || !(data && data.ok && data.events && data.events.length > 1)) return;
+  var code = PICKED >= 0 ? EVENT.code : "";
+  EVENTS = data.events; PICKED = -1;
+  buildVenuePicker();
+  for(var i = 0; i < EVENTS.length; i++){ if(code && EVENTS[i].code === code) pickVenue(i, true); }
+  if(PICKED < 0) renderEvent();
+}
+
 /* ---------- pull live event details from the Sheet ---------- */
 var CFG_TRIES = 0;
 function loadEvent(){
@@ -1321,7 +1332,7 @@ function loadEvent(){
   var answered = false;
   window[cb] = function(data){
     answered = true;
-    if(multiGig() && EVENT_LIVE){ window[cb] = function(){}; return; }   /* second answer: never undo the guest's pick */
+    if(multiGig() && EVENT_LIVE){ window[cb] = function(){}; refreshGigs_(data); return; }
     if(data && data.ok && data.event){ CFG_TRIES = 0; EVENT_LIVE = true; for(var k in data.event){ EVENT[k] = data.event[k]; } }
     if(data && data.ok && data.events && data.events.length > 1){
       EVENTS = data.events;
@@ -1352,7 +1363,7 @@ function retryLoad(){
   }
   CFG_TRIES++;
   if(!EVENT_LIVE) document.getElementById("eventName").textContent = "LOADING EVENT…";
-  setTimeout(function(){ if(!EVENT_LIVE) loadEvent(); }, Math.min(8000, 2000 * Math.pow(2, CFG_TRIES - 1)));
+  setTimeout(loadEvent, Math.min(8000, 2000 * Math.pow(2, CFG_TRIES - 1)));
 }
 var TICKET_MODE = /[?&]t=[A-Za-z0-9]+/.test(location.search);
 if(!TICKET_MODE && !FREE_ON){
@@ -1649,7 +1660,7 @@ function backToForm(msg, maybePaid){
   document.getElementById("confirmWrap").classList.remove("show");
   document.getElementById("verifyWrap").classList.remove("show");
   document.getElementById("formWrap").style.display = "";
-  if(multiGig()){ lockPicker(false); }
+  lockPicker(false);
   renderEvent();
   showErr(msg);
   document.getElementById("formWrap").scrollIntoView({behavior: "smooth", block: "start"});
@@ -1712,6 +1723,8 @@ document.getElementById("waBtn2").addEventListener("click", function(){
 function trackConfirmed(late){
   if(!LAST || LAST.gaDone) return;
   LAST.gaDone = true;
+  if(load_("map_counted_v1") === LAST.id) return;      /* same sale, page opened again */
+  store_("map_counted_v1", LAST.id);
   mapTrack("booking_confirmed", {event_name: EVENT.name, event_code: EVENT.code, seats: LAST.seats,
     value: LAST.amount, currency: "INR", booking_id: LAST.id, tier: EVENT.tierName || "", late: late ? 1 : 0});
 }
@@ -2230,6 +2243,7 @@ function recheckCall_(id, mobile, done){
 var WAIT_TIMER = null;
 function waitForPayment_(id, mobile, fromReload){
   BUSY = true;
+  lockPicker(true);
   var steps = [0, 10000, 15000, 20000, 30000, 30000, 45000, 60000, 60000];
   var i = 0, stopped = false;
   document.getElementById("formWrap").style.display = "none";
