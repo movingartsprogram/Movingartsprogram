@@ -613,7 +613,7 @@ h3{font-size:13px;}
   "@id": "https://movingartsprogram.com/gig-bookings/#rock-revival-5",
   "name": "5th Rock Revival",
   "description": "Classic rock in South Goa: three bands, one hour each. Western Express Highway, Gory and Cream π. Presented by Moving Arts Program at Domingos Gazebo, Varca.",
-  "image": ["https://movingartsprogram.com/gig-bookings/current-event-poster.jpg?v=31"],
+  "image": ["https://movingartsprogram.com/gig-bookings/current-event-poster.jpg?v=32"],
   "startDate": "2027-01-16T19:00:00+05:30", "endDate": "2027-01-16T23:00:00+05:30",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -672,7 +672,7 @@ var FREE_ON = (function(){
    free-gig mode. UPDATE v AND until WITH EACH NEW GIG (same numbers as SLOW below);
    if forgotten, it stops by itself after `until`, and a wrong v only wastes one download. */
 (function(){
-  var v = 29, until = "2027-01-16";
+  var v = 32, until = "2027-01-16";
   if(window.FREE_ON || /[?&]t=[A-Za-z0-9]+/.test(location.search)) return;
   var d; try{ d = new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Kolkata"}); }
   catch(e){ d = new Date(Date.now() + 19800000).toISOString().slice(0, 10); }
@@ -1384,7 +1384,7 @@ if(!TICKET_MODE && !FREE_ON){
    If forgotten, it simply stops after `until`, so an old poster never shows. */
 var NET_WAIT = 20000;
 var SLOW = {
-  posterVersion: 29,
+  posterVersion: 32,
   until: "2027-01-16"   /* last day it may show (India time) */
 };
 var NET_ON = false;
