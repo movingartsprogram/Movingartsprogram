@@ -823,6 +823,51 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .wa-chip.wa-scratch-chip:focus-visible{outline:2px solid #fff;outline-offset:2px;}
 /* (The Scratch chip was taken off the home page on 10 Dec 2026; the side column's
    spacing is back to what it was before the chip, so the LCD panel stays 179px.) */
+
+/* ── Home clean-up, Jan 2027: one big button, then quiet rows ── */
+.wa-toggle.wa-next-btn{
+  display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;min-height:58px;margin-top:11px;padding:8px 12px;
+  text-align:center;color:#221c00;text-shadow:none;letter-spacing:0;
+  background:linear-gradient(180deg,#fff08a 0%,var(--vu) 45%,#c9a900 100%);
+  animation:wa-next-glow 2.4s ease-in-out infinite;
+}
+.wa-next-btn .nx-top{font-size:17px;font-weight:bold;letter-spacing:1px;line-height:1.1;}
+.wa-next-btn .nx-sub{font-size:12px;font-weight:bold;letter-spacing:.3px;line-height:1.2;}
+@keyframes wa-next-glow{
+  0%,100%{box-shadow:0 5px 9px rgba(0,0,0,.42), inset 0 2px 3px rgba(255,255,255,.6), inset 0 -4px 6px rgba(90,70,0,.45), 0 0 14px rgba(255,225,53,.6), 0 0 28px rgba(255,225,53,.25);}
+  50%{box-shadow:0 5px 9px rgba(0,0,0,.42), inset 0 2px 3px rgba(255,255,255,.6), inset 0 -4px 6px rgba(90,70,0,.45), 0 0 5px rgba(255,225,53,.3);}
+}
+/* the other buttons keep their colour and glow, but hold still and never go dark */
+.wa-toggle.wa-boss-glow,.wa-toggle.wa-support-btn,.wa-duo-row .wa-toggle.wa-feni-btn{animation:none;}
+.wa-toggle.wa-boss-glow{text-shadow:0 0 8px rgba(124,252,0,.8);box-shadow:0 5px 9px rgba(0,0,0,.42), var(--clay-face-sm), 0 0 10px rgba(124,252,0,.6);}
+.wa-toggle.wa-support-btn{text-shadow:0 0 8px rgba(255,47,176,.8);box-shadow:0 5px 9px rgba(0,0,0,.42), var(--clay-face-sm), 0 0 10px rgba(255,47,176,.6);}
+.wa-duo-row{gap:10px 8px;}
+.wa-duo-row .wa-toggle.wa-artists-btn,.wa-duo-row .wa-toggle.wa-tape-btn{flex-direction:column;line-height:1;gap:5px;}
+.wa-duo-row .wa-artists-btn .feni-sub{color:#fff;text-shadow:none;}
+.wa-duo-row .wa-tape-btn .feni-sub{color:#1a0c20;text-shadow:none;}
+.wa-support-row .wa-toggle{font-size:12px;min-height:40px;}
+.wa-chip.wa-join-chip{
+  color:#0a1f0a;font-weight:bold;justify-content:center;margin-bottom:5px;
+  background:linear-gradient(180deg,#b8ff66 0%,var(--phos) 45%,#57bd00 100%);
+  box-shadow:0 4px 8px rgba(0,0,0,.45), inset 0 2px 3px rgba(255,255,255,.5), inset 0 -3px 5px rgba(0,60,0,.35);
+}
+.wa-transport{align-items:center;}
+.wa-transport .wa-slider-group{margin-left:6px;}
+.hero-stay-updated .cta{border:0;cursor:pointer;padding:10px 9px;white-space:nowrap;}
+.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 0;}
+.hero-stats .ab-stat:nth-child(2) b{color:var(--mag);text-shadow:0 0 6px rgba(255,47,176,.4);}
+.hero-asks{margin-top:12px;}
+.wa-foot{text-align:center;margin-top:6px;}
+.wa-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-family:Tahoma,Arial,sans-serif;font-size:11px;color:#9fb79f;text-decoration:underline;text-underline-offset:3px;}
+@media (max-width:350px){
+  .wa-transport{flex-wrap:nowrap;gap:4px;}
+  .wa-transport .wa-btn{flex:1 1 0;min-width:0;max-width:44px;}
+  .wa-transport .wa-slider-group{margin-left:2px;}
+  .wa-next-btn .nx-top{font-size:15px;}.wa-next-btn .nx-sub{font-size:11px;}
+  .wa-support-row .wa-toggle{font-size:11px;}
+  .hero-stay-updated .cta{white-space:normal;padding:8px 6px;}
+}
+@media (max-width:319px){.wa-duo-row .wa-tape-btn .feni-sub{letter-spacing:.3px;}.wa-support-row .wa-toggle{font-size:10px;}.wa-next-btn .nx-sub{font-size:10px;}.wa-transport .wa-slider-group input[type=range].wa-vol{width:36px;}}
 </style>
 
 <!-- ═══ GOOGLE ANALYTICS 4 ══════════════════════════════════════════
@@ -1051,7 +1096,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
           </div>
           <div class="wa-side-col">
             <div class="wa-side-default">
-              <a class="wa-chip wa-policy-chip" href="/policies/" title="Terms, privacy, refunds, pricing and contact" onclick="mapTrack('policies_click',{location:'chassis'})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h7M9 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>POLICIES</a>
+              <a class="wa-chip wa-join-chip" href="https://whatsapp.com/channel/0029Va7sKkgGpLHWyrns8J1c" target="_blank" rel="noopener noreferrer" title="Join the MAP community on WhatsApp">JOIN MAP</a>
               <span class="subscribe-label">SUBSCRIBE</span>
               <a class="wa-chip" href="https://www.instagram.com/movingartsprogramgoa?igsh=cnZwYTIwNnZwMHBm" target="_blank" rel="noopener noreferrer" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>Instagram</a>
               <a class="wa-chip" href="https://youtube.com/@movingartsprogramgoa?si=whmiDS0zPQ3VY-Eo" target="_blank" rel="noopener noreferrer" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>YouTube</a>
@@ -1090,27 +1135,25 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
         <button type="button" class="wa-btn" onclick="stopTransport()" aria-label="Stop">■</button>
         <button type="button" class="wa-btn" onclick="nextPage()" aria-label="Next">►►</button>
         <button type="button" class="wa-btn" id="waHomeBtn" onclick="homeOrShare()" title="Share Moving Arts Program" aria-label="Share Moving Arts Program"><svg class="wa-share-ico" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path d="M8.6 13.4l6.8 4M15.4 6.6l-6.8 4" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/></svg></button>
+        <div class="wa-slider-group"><label for="waTextSize">TEXT</label><input type="range" class="wa-vol" id="waTextSize" min="90" max="150" step="10" value="100" aria-label="Text size" aria-valuetext="100%" title="Text size"></div>
       </div>
 
-      <div class="wa-sliders">
-        <div class="wa-slider-group"><label for="waTextSize">TEXT</label><input type="range" class="wa-vol" id="waTextSize" min="90" max="150" step="10" value="100" aria-label="Text size" aria-valuetext="100%" title="Text size"></div>
-        <button type="button" class="wa-toggle on" onclick="showPage('about')">About Us</button>
-        <button type="button" class="wa-toggle on wa-boss-glow" onclick="showPage('boss')">The Boss Den</button>
-        <a class="wa-toggle on" href="/past-gigs/" title="Past gigs: posters and line-ups">Past Gigs</a>
-      </div>
+      <!-- ═══ THE ONE BIG BUTTON: the next gig, filled from /gigs.js by the script at the end of this page.
+           Online tickets open the booking page; free and at-the-gate gigs open the gig list. ═══ -->
+      <a class="wa-toggle wa-next-btn wa-book-btn" id="nextGigBtn" href="/gig-bookings/"><span class="nx-top">&#127915; TICKET TO RIDE</span><span class="nx-sub">BOOK THE NEXT MAP GIG</span></a>
 
       <div class="wa-support-row">
-        <button type="button" class="wa-toggle on wa-green-btn" onclick="showPage('privategigs')">Customised Private Gigs</button>
-        <a class="wa-toggle on wa-book-btn" href="/gig-bookings/" title="Book your seats for the next MAP gig" aria-label="Ticket to Ride: book tickets for the next MAP gig">&#127915; TICKET TO RIDE</a>
-        <button type="button" class="wa-toggle on wa-support-btn" onclick="showPage('money')">Support the Music</button>
+        <a class="wa-toggle on" href="/gigs/" title="All upcoming gigs">All Gigs</a>
+        <a class="wa-toggle on" href="/past-gigs/" title="Past gigs: posters and line-ups">Past Gigs</a>
+        <button type="button" class="wa-toggle on wa-boss-glow" onclick="showPage('boss')">The Boss Den</button>
       </div>
 
       <div class="wa-book-row wa-duo-row">
         <a class="wa-toggle wa-feni-btn" href="/the-feni-trail/" title="The Feni Trail — a private weekend, only on invite"><span class="feni-top">A FARM EXPERIENCE</span><span class="feni-name">THE FENI TRAIL</span><span class="feni-sub">only on invite</span></a>
         <a class="wa-toggle wa-feni-btn wa-dead-btn" href="/grateful-dead/" title="Grateful Dead Tribute Festival — India's first and only, in Goa"><span class="dead-icon" aria-hidden="true"><svg viewBox="0 0 64 26" width="58" height="24"><g fill="#e0284f"><path d="M9 6c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z"/><path d="M55 6c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5z"/></g><g fill="none" stroke="#8a0f2c" stroke-width="1.1" stroke-linecap="round"><path d="M9 8.2c-1.6 0-2.8 1.2-2.8 2.8M9 8.2c1.6 0 2.8 1.2 2.8 2.8M7.6 11.4c.4 1 1.8 1 2.4.2"/><path d="M55 8.2c-1.6 0-2.8 1.2-2.8 2.8M55 8.2c1.6 0 2.8 1.2 2.8 2.8M53.6 11.4c.4 1 1.8 1 2.4.2"/></g><g fill="none" stroke="#3fae3f" stroke-width="1.6" stroke-linecap="round"><path d="M9 16v8M9 20l3-2"/><path d="M55 16v8M55 20l-3-2"/></g><path fill="#f4efe4" d="M32 1C25.4 1 20.5 5.6 20.5 11.6c0 3.4 1.6 6 4 7.6v3.2c0 1.2 1 2.1 2.1 2.1h10.8c1.2 0 2.1-1 2.1-2.1v-3.2c2.4-1.6 4-4.2 4-7.6C43.5 5.6 38.6 1 32 1z"/><g fill="#14141a"><ellipse cx="27.4" cy="12.2" rx="3.3" ry="3.6"/><ellipse cx="36.6" cy="12.2" rx="3.3" ry="3.6"/><path d="M32 15.6l-1.8 3h3.6z"/><rect x="27.6" y="20.6" width="1.3" height="3" rx=".5"/><rect x="30.1" y="20.6" width="1.3" height="3" rx=".5"/><rect x="32.6" y="20.6" width="1.3" height="3" rx=".5"/><rect x="35.1" y="20.6" width="1.3" height="3" rx=".5"/></g><path fill="#2f6bff" d="M33.6 2.2l-3.4 5.2h2.6l-2.2 4.4 4.6-5.6h-2.6z" opacity=".9"/></svg></span><span class="feni-name">GRATEFUL DEAD</span><span class="feni-sub">tribute festival</span></a>
+        <a class="wa-toggle wa-feni-btn wa-artists-btn" href="/artists/" title="Artists Corner: solo acts, duos, bands and DJs list free and get gigs"><span class="feni-name">ARTISTS CORNER</span><span class="feni-sub">list free, get gigs</span></a>
+        <a class="wa-toggle wa-feni-btn wa-tape-btn" href="/the-goa-sound/" title="The Goa Sound: help us make the film with old photos, tapes, videos and stories"><span class="feni-name">THE GOA SOUND</span><span class="feni-sub">help us make the film</span></a>
       </div>
-      <div class="wa-book-row"><a class="wa-toggle on wa-artists-btn" href="/artists/" title="Artists Corner: solo acts, duos, bands and DJs list free and get gigs"><span>&#127928; <span class="ac-zoom">ARTISTS CORNER</span> &middot; LIST FREE, GET GIGS</span></a></div>
-      <div class="wa-book-row"><a class="wa-toggle on wa-tape-btn" href="/the-goa-sound/" title="The Goa Sound: help us make the film with old photos, tapes, videos and stories"><span>&#128252; THE GOA SOUND &middot; HELP US MAKE THE FILM</span></a></div>
     </div>
   </div>
 
@@ -1162,8 +1205,7 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
 })();
 </script>
             <div class="hero-stay-updated">
-              <a class="cta" href="https://whatsapp.com/channel/0029Va7sKkgGpLHWyrns8J1c" target="_blank" rel="noopener noreferrer">Join MAP Community</a>
-              <span class="blink-pink">Stay Updated</span>
+              <button type="button" class="cta" onclick="showPage('about')">OUR STORY</button>
             </div>
           </div>
           <div class="hero-divider"></div>
@@ -1176,6 +1218,14 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
             </h2>
             <p class="sub">CURATING THE SOUND OF THE INDEPENDENT SPIRIT. SIX SERIES. ONE MOVEMENT. NO COMPROMISE.</p>
           </div>
+        </div>
+        <div class="ab-stats hero-stats">
+          <a class="ab-stat" href="/past-gigs/"><b>200+</b><span>gigs, North &amp; South Goa</span><span class="ab-go">See the posters</span></a>
+          <div class="ab-stat"><b>100%</b><span>pro bono.<br>Artists get paid</span></div>
+        </div>
+        <div class="wa-support-row hero-asks">
+          <button type="button" class="wa-toggle on wa-support-btn" onclick="showPage('money')">Support the Music</button>
+          <button type="button" class="wa-toggle on" onclick="showPage('privategigs')">Book a Private Gig</button>
         </div>
       </div>
 
@@ -1414,6 +1464,8 @@ function mapTrack(name, params){ try{ gtag("event", name, params || {}); }catch(
     </ul>
     <div class="pl-foot"><a href="/gigs/" onclick="mapTrack('all_gigs_click',{from:'home_programs'})">&#128197; ALL UPCOMING GIGS IN GOA &rarr;</a></div>
   </div>
+
+  <div class="wa-foot"><a href="/policies/" onclick="mapTrack('policies_click',{location:'footer'})">Policies, refunds &amp; contact</a></div>
 </div>
 
 <script>
@@ -1998,6 +2050,15 @@ function prevPage(forcePage){
   showPage(order[(order.indexOf(current)-1+order.length) % order.length]);
 }
 
+/* After a tap, bring what changed into view: the video screen and Home are at the top, text sections are in the
+   green window below the player. Only moves when that part is off screen. The ◄◄ ►► keys don't scroll. */
+document.addEventListener("click", function(e){
+  if(!e.target.closest("#waPlaylist li, .wa-toggle[onclick], .hero-stay-updated .cta, .page-home-end .wa-btn")) return;
+  const el = (current === "home" || CORE_VIDEO_PAGES.includes(current)) ? document.getElementById("winampRoot") : document.querySelector(".wa-content-window");
+  const y = el.getBoundingClientRect().top;
+  if(y < 0 || y > window.innerHeight * .35) window.scrollTo({top: Math.max(0, window.scrollY + y - 10), behavior: REDUCED ? "auto" : "smooth"});
+});
+
 /* keyboard activation for playlist items */
 document.querySelectorAll('.wa-pl-list').forEach(ul=>{ ul.setAttribute('role','listbox'); ul.setAttribute('aria-label','Playlist'); });
 document.querySelectorAll('.wa-pl-list li[tabindex]').forEach(li=>{
@@ -2226,6 +2287,21 @@ var mapTicker = setInterval(function(){
 showPage('home');
 </script>
 <script src="/gigs.js"></script>
+<script>
+/* The big button: the next gig with online tickets, else the next open gig, else the gig list. */
+(function(){
+  var b = document.getElementById("nextGigBtn"); if(!b) return;
+  var gigs = (window.MAP_GIGS_UPCOMING ? window.MAP_GIGS_UPCOMING() : []).filter(function(g){ return g.tickets !== "invite"; });
+  var g = gigs.filter(function(x){ return x.tickets === "online"; })[0] || gigs[0], online = !!g && g.tickets === "online";
+  var top = b.querySelector(".nx-top"), sub = b.querySelector(".nx-sub");
+  if(!online){
+    b.classList.remove("wa-book-btn");   /* so a tap isn't counted as a booking-page tap */
+    b.href = g ? "/gigs/#" + g.id : "/gigs/";
+    top.textContent = g ? "🎸 NEXT GIG" : "🎸 LIVE MUSIC IN GOA";
+  }
+  sub.textContent = g ? g.name.toUpperCase() + " · " + g.day + (online ? " · BOOK NOW" : g.tickets === "free" ? " · FREE ENTRY" : "") : "SEE WHAT'S COMING UP";
+})();
+</script>
 <script>
 /* Gig billboard in the LCD: built from /gigs.js, rotates slides. The Past Gigs poster wall is always the last slide. */
 (function(){
