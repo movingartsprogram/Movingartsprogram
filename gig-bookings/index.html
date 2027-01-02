@@ -808,7 +808,7 @@ var FREE_ON = (function(){
 
           <div class="form-field">
             <label for="fMobile">MOBILE NUMBER</label>
-            <input type="tel" id="fMobile" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" maxlength="15">
+            <input type="tel" id="fMobile" inputmode="tel" autocomplete="tel" placeholder="10 digits, or +44… if not Indian" maxlength="24">
           </div>
 
           <div class="form-field">
@@ -1036,7 +1036,7 @@ var FREE_ON = (function(){
           <p class="small" style="margin-top:0">Enter the mobile number you booked with, plus ONE of these: your booking reference, the email you gave us, or the 12-digit UPI transaction ID of your payment (in GPay: open the payment, it's under "UPI transaction ID"). At the gate, your mobile number is enough.</p>
           <div class="form-field">
             <label for="fdMobile">MOBILE NUMBER</label>
-            <input type="tel" id="fdMobile" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" maxlength="15">
+            <input type="tel" id="fdMobile" inputmode="tel" autocomplete="tel" placeholder="10 digits, or +44… if not Indian" maxlength="24">
           </div>
           <div class="form-field">
             <label for="fdProof">BOOKING REFERENCE <span class="opt">(OR EMAIL, OR UPI TRANSACTION ID)</span></label>
@@ -1489,7 +1489,19 @@ function clearErr(){
 function cleanMobile_(v){
   var m = String(v || "").replace(/[^0-9]/g, "");
   if(m.length > 10) m = m.replace(/^(0091|091|91|0)(?=[0-9]{10}$)/, "");
+  var f = intlMobile_(v);
+  /* The booking script only takes 10 digits: a foreign number goes as its last 10
+     (short ones get zeros in front). The full number travels in the note. */
+  if(f) m = ("0000000000" + f.slice(1)).slice(-10);
   return m;
+}
+/* "+447911123456" for a number outside India typed with + or 00 in front, else "" */
+function intlMobile_(v){
+  var s = String(v || "").trim().replace(/\(0\)/g, "");
+  if(!/^[^0-9+]*(\+|00)/.test(s)) return "";
+  var d = s.replace(/[^0-9]/g, "").replace(/^00/, "");
+  if(/^[789][0-9]{9}$/.test(d)) return "";      /* "+98765 43210": an Indian number, 91 forgotten */
+  return /^(?!91)[1-9][0-9]{7,14}$/.test(d) ? "+" + d : "";
 }
 
 /* ---------- submit ---------- */
@@ -1499,7 +1511,9 @@ document.getElementById("submitBtn").addEventListener("click", function(){
   var name   = document.getElementById("fName").value.trim();
   var seats  = parseInt(document.getElementById("fSeats").value, 10);
   var mobile = cleanMobile_(document.getElementById("fMobile").value);
+  var intl   = intlMobile_(document.getElementById("fMobile").value);
   var note   = document.getElementById("fSeating").value.trim();
+  if(intl) note = "Phone " + intl + (note ? " | " + note : "");
   var email  = document.getElementById("fEmail").value.trim();
   var trap   = document.getElementById("fWebsite").value;
 
@@ -1511,7 +1525,7 @@ document.getElementById("submitBtn").addEventListener("click", function(){
   }
   if(name.length < 2){ showErr("Please enter your name.", "fName"); return; }
   if(!seats || seats < 1){ showErr("Please choose how many tickets you want.", "fSeats"); return; }
-  if(mobile.length !== 10){ showErr("Please enter a valid 10-digit mobile number.", "fMobile"); return; }
+  if(mobile.length !== 10){ showErr("Please enter a 10-digit Indian mobile number. Number from another country? Start with + and the country code, like +44.", "fMobile"); return; }
   /* Email is optional — but if they typed something, it has to look like an
      address, otherwise their ticket would silently go nowhere. */
   if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
@@ -1532,7 +1546,7 @@ document.getElementById("submitBtn").addEventListener("click", function(){
   if(!SCRIPT_URL){
     /* PREVIEW MODE — nothing is saved anywhere */
     setTimeout(function(){
-      LAST.email = email;
+      LAST.email = email; LAST.intl = intl;
       showConfirm(EVENT.code + "-PREV", seats, true, name, mobile);
     }, 500);
     return;
@@ -1556,7 +1570,7 @@ document.getElementById("submitBtn").addEventListener("click", function(){
     if(gaveUp){ if(data && data.ok && data.bookingId){ releaseNow(data.bookingId); } return; }
     if(data && data.ok){
       LAST = {id: data.bookingId, seats: seats, amount: data.amount || (seats * EVENT.price),
-              name: name, mobile: mobile, email: email, preview: false, paid: false, tickets: null,
+              name: name, mobile: mobile, intl: intl, email: email, preview: false, paid: false, tickets: null,
               orderId: data.orderId || null, keyId: data.rzpKeyId || ""};
       if(LAST.orderId && LAST.keyId && window.Razorpay){
         btn.textContent = "OPENING PAYMENT…";
@@ -1738,7 +1752,7 @@ function showTicket(confirmed){
   document.getElementById("tRef").textContent    = LAST.id;
   document.getElementById("tName").textContent   = LAST.name || "—";
   document.getElementById("tSeats").textContent  = LAST.seats + (LAST.seats === 1 ? " (own QR)" : " (one QR each)");
-  document.getElementById("tMobile").textContent = LAST.mobile || "—";
+  document.getElementById("tMobile").textContent = LAST.intl || LAST.mobile || "—";
   document.getElementById("tAmount").textContent = "₹" + LAST.amount;
   document.getElementById("tEvent").textContent  = EVENT.name;
   document.getElementById("tDate").textContent   = EVENT.date;
@@ -1787,7 +1801,7 @@ function showTicket(confirmed){
      it leaves the guest holding something.
      ────────────────────────────────────────────────────────────── */
   var waBtn = document.getElementById("waBtn2");
-  waBtn.href = ownWaLink(LAST.mobile, EVENT, LAST.tickets || [], LAST.id);
+  waBtn.href = ownWaLink(LAST.intl || LAST.mobile, EVENT, LAST.tickets || [], LAST.id);
 
   /* No email given — WhatsApp is this guest's only copy, so say so
      plainly and make it the thing they act on. */
@@ -1840,7 +1854,7 @@ function openCheckout(){
     name:        "Moving Arts Program",
     description: EVENT.name + " — " + LAST.seats + (LAST.seats === 1 ? " ticket" : " tickets"),
     image:       "https://movingartsprogram.com/apple-touch-icon.png",
-    prefill:     {name: LAST.name, email: LAST.email || "", contact: LAST.mobile},
+    prefill:     {name: LAST.name, email: LAST.email || "", contact: LAST.intl || LAST.mobile},
     notes:       {booking_id: LAST.id},
     theme:       {color: "#7CFC00"},
     retry:       {enabled: true},
@@ -2058,7 +2072,7 @@ function allTicketsText(ev, tickets, ref){
 
 function ownWaLink(mobile, ev, tickets, ref){
   var num = String(mobile || "").replace(/[^0-9]/g, "");
-  if(num.length === 10) num = "91" + num;
+  if(num.length === 10 && String(mobile).charAt(0) !== "+") num = "91" + num;
   return "https://wa.me/" + num + "?text=" + encodeURIComponent(allTicketsText(ev, tickets, ref));
 }
 
@@ -2166,7 +2180,7 @@ function ticketsArrived_(tickets){
   var stx = document.getElementById("tStatus");
   if(stx) stx.textContent = "Payment confirmed. You're in — see you there.";
   renderTicketList(document.getElementById("ticketList"), LAST.tickets, EVENT);
-  document.getElementById("waBtn2").href = ownWaLink(LAST.mobile, EVENT, LAST.tickets, LAST.id);
+  document.getElementById("waBtn2").href = ownWaLink(LAST.intl || LAST.mobile, EVENT, LAST.tickets, LAST.id);
 }
 /* If the confirmation reply was slow, fetch the tickets by payment ID
    (or, when this page never got a payment ID, by asking about the booking). */
@@ -2210,7 +2224,7 @@ function load_(k){ try{ return JSON.parse(localStorage.getItem(k) || "null"); }c
 
 function savePending_(){
   if(!SCRIPT_URL || !LAST || !LAST.id || LAST.preview) return;
-  store_(PENDING_KEY, {id: LAST.id, mobile: LAST.mobile, name: LAST.name, seats: LAST.seats,
+  store_(PENDING_KEY, {id: LAST.id, mobile: LAST.mobile, intl: LAST.intl || "", name: LAST.name, seats: LAST.seats,
     amount: LAST.amount, email: LAST.email || "", at: Date.now(),
     ev: {name: EVENT.name, shareName: EVENT.shareName, code: EVENT.code, date: EVENT.date, time: EVENT.time, venue: EVENT.venue}});
 }
@@ -2302,7 +2316,7 @@ function resumePending_(){
   var p = load_(PENDING_KEY);
   if(!p || !p.id || !p.mobile) return;
   if(Date.now() - (p.at || 0) > 6 * 3600000){ clearPending_(); return; }
-  LAST = {id: p.id, seats: p.seats, amount: p.amount, name: p.name, mobile: p.mobile, email: p.email,
+  LAST = {id: p.id, seats: p.seats, amount: p.amount, name: p.name, mobile: p.mobile, intl: p.intl || "", email: p.email,
           preview: false, paid: false, tickets: null, ev: p.ev || null};
   if(p.ev){ for(var k in p.ev){ if(p.ev[k] !== undefined) EVENT[k] = p.ev[k]; } }
   waitForPayment_(p.id, p.mobile, true);
@@ -2502,7 +2516,7 @@ if(!TICKET_MODE){
     out.textContent = "";
     var mobile = cleanMobile_(document.getElementById("fdMobile").value);
     var proof  = document.getElementById("fdProof").value.trim();
-      if(mobile.length !== 10){ ferr("Please enter the 10-digit mobile number you booked with."); return; }
+      if(mobile.length !== 10){ ferr("Please enter the mobile number you booked with. Number from another country? Start with + and the country code, like +44."); return; }
     if(!proof){ ferr("Please enter your booking reference, or the email you gave us."); return; }
     if(!SCRIPT_URL){ ferr("Preview mode — nothing to find."); return; }
 
@@ -2524,7 +2538,7 @@ if(!TICKET_MODE){
           var wa = document.createElement("a");
           wa.className = "cta cta-block cta-pink"; wa.target = "_blank"; wa.rel = "noopener noreferrer";
           wa.textContent = "📲 SEND ALL TO MY WHATSAPP";
-          wa.href = ownWaLink(mobile, bk.event, bk.tickets, bk.bookingId);
+          wa.href = ownWaLink(intlMobile_(document.getElementById("fdMobile").value) || mobile, bk.event, bk.tickets, bk.bookingId);
           sec.appendChild(wa);
 
           if(bk.email){
@@ -2575,7 +2589,7 @@ function buildPrintTicket(){
   var rows = [
     ["NAME",    LAST.name || "—"],
     ["TICKETS", String(LAST.seats || "—")],
-    ["MOBILE",  LAST.mobile || "—"],
+    ["MOBILE",  LAST.intl || LAST.mobile || "—"],
     ["AMOUNT",  "\u20B9" + (LAST.amount || 0)],
     ["EVENT",   EVENT.name],
     ["DATE",    EVENT.date],
